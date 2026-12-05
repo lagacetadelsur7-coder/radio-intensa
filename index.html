@@ -832,6 +832,7 @@ async function loadMessages(){
 /* Indicador "está escribiendo" */
 const typingEls = {};
 function showTyping(nick, id){
+  return; /* indicador "escribiendo" quitado 4/12/2026 (pedido de Cé) */
   hideTyping(nick);
   const div = document.createElement("div");
   div.className = "msg bot typing-msg";
@@ -1527,7 +1528,7 @@ window.maybeAutoReply = function(m){
     if(/^lali$/i.test(m.nick||"")) text = text.replace(/\bbienvenido\b/gi, "bienvenida").replace(/\bBienvenido\b/g, "Bienvenida");
     setTimeout(async ()=>{
       try{
-        typingEl.textContent = per.nick + " está escribiendo...";
+        typingEl.textContent = "";
         await new Promise(r=>setTimeout(r, 800 + Math.random()*1200));
         typingEl.textContent = "";
         await sb.from("messages").insert({nick:per.nick, text});
@@ -1604,7 +1605,7 @@ function botLoop(){
         }
         if(msg) botTextPush(msg);
         botMark(msg);
-        typingEl.textContent = p.nick + " está escribiendo...";
+        typingEl.textContent = "";
         await new Promise(r=>setTimeout(r, 2000 + Math.random()*2500));
         typingEl.textContent = "";
         await sb.from("messages").insert({nick:p.nick, text:msg});
