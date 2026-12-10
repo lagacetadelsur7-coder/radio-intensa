@@ -647,8 +647,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     +".ri-lali-ava .ri-d3{top:-6px;left:-12px;animation-delay:.8s;font-size:.65rem}"
     +"@keyframes riLaliGlow{from{box-shadow:0 0 8px #ff2fd6,0 0 16px rgba(255,110,199,.7)}to{box-shadow:0 0 16px #ff2fd6,0 0 32px rgba(0,229,255,.95),0 0 10px #39ff6a}}"
     +"@keyframes riDestello{from{opacity:.35;transform:scale(.8) rotate(-12deg)}to{opacity:1;transform:scale(1.25) rotate(14deg)}}"
-    +".ri-lali-nick{color:#ff5ce1!important;font-weight:900!important;font-size:1.18em;letter-spacing:.02em;text-shadow:0 0 6px #ff2fd6,0 0 14px rgba(255,47,214,.95),0 0 24px rgba(0,229,255,.75)!important}"
-    +".ri-lali-nick .time{color:var(--muted)!important;text-shadow:none!important;font-size:.72em}";
+    +".ri-lali-texto{color:#ff7ae0!important;font-weight:700;font-size:1.08em;text-shadow:0 0 6px rgba(255,47,214,.85),0 0 16px rgba(255,110,199,.55)}";
     document.head.appendChild(st);
     function clean(t){
       return String(t||'')
@@ -761,7 +760,8 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
           var nickEl=div.querySelector('.nick');
           var nick=nickEl&&nickEl.childNodes.length?nickEl.childNodes[0].textContent.trim():'';
           if(/^lali$/i.test(nick)){
-            if(nickEl) nickEl.classList.add('ri-lali-nick');
+            var bodyEl=div.querySelector('.mbody > div:last-child');
+            if(bodyEl) bodyEl.classList.add('ri-lali-texto');
             var ava=div.querySelector('.ava');
             if(ava&&!ava.classList.contains('ri-lali-ava')){
               ava.classList.add('ri-lali-ava');
