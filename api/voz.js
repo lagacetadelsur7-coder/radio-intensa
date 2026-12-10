@@ -18,7 +18,10 @@ module.exports = async (req, res) => {
     + '&ConnectionId=' + connId;
   try {
     const audio = await new Promise((resolve, reject) => {
-      const ws = new WebSocket(url);
+      const ws = new WebSocket(url, { headers: {
+        'Origin': 'chrome-extension://jdiccldimpdaibmpdkjnbmckianbfold',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 Edg/130.0.0.0'
+      } });
       const chunks = [];
       const timer = setTimeout(() => { try { ws.close(); } catch (e) {} reject(new Error('timeout')); }, 20000);
       ws.binaryType = 'arraybuffer';
@@ -53,6 +56,6 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'public, max-age=86400');
     res.status(200).send(audio);
   } catch (e) {
-    res.status(502).send('voz no disponible');
+    res.status(502).send('voz no disponible: ' + (e && e.message));
   }
 };
