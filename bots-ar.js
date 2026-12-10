@@ -640,6 +640,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     +".ri-voz-btn.ri-sonando{background:linear-gradient(135deg,#39ff6a,#00e5ff);border-color:#ff2fd6;box-shadow:0 0 14px #39ff6a,0 0 24px rgba(0,229,255,.9),0 0 8px #ff2fd6;animation:riPulso .8s ease-in-out infinite alternate}"
     +".ri-voz-btn.ri-pausado{background:linear-gradient(135deg,#ffd23f,#ff7a1a);border-color:#ff2fd6;box-shadow:0 0 12px #ffd23f,0 0 20px rgba(255,122,26,.9)}"
     +"@keyframes riPulso{from{transform:scale(1)}to{transform:scale(1.15)}}"
+    +".ri-tilde{color:#39ff6a;font-size:1.3rem;font-weight:900;margin-left:4px;flex:0 0 auto;text-shadow:0 0 8px #39ff6a,0 0 16px rgba(57,255,106,.8)}"
     +".ri-lali-ava{position:relative;overflow:visible!important;box-shadow:0 0 12px #ff2fd6,0 0 24px rgba(255,110,199,.9),0 0 8px #00e5ff;animation:riLaliGlow 1.6s ease-in-out infinite alternate}"
     +".ri-lali-ava .ri-destello{position:absolute;font-size:.85rem;pointer-events:none;animation:riDestello 1.2s ease-in-out infinite alternate;text-shadow:0 0 8px #ff2fd6,0 0 14px #00e5ff}"
     +".ri-lali-ava .ri-d1{top:-10px;right:-8px}"
@@ -647,7 +648,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     +".ri-lali-ava .ri-d3{top:-6px;left:-12px;animation-delay:.8s;font-size:.65rem}"
     +"@keyframes riLaliGlow{from{box-shadow:0 0 8px #ff2fd6,0 0 16px rgba(255,110,199,.7)}to{box-shadow:0 0 16px #ff2fd6,0 0 32px rgba(0,229,255,.95),0 0 10px #39ff6a}}"
     +"@keyframes riDestello{from{opacity:.35;transform:scale(.8) rotate(-12deg)}to{opacity:1;transform:scale(1.25) rotate(14deg)}}"
-    +".ri-lali-texto{color:#2ee6ff!important;font-weight:700;font-size:1.08em;text-shadow:0 0 6px rgba(0,229,255,.9),0 0 16px rgba(0,229,255,.55)}";
+    +".ri-lali-texto{font-weight:800;font-size:1.1em;background:linear-gradient(90deg,#00e5ff,#39ff6a,#ffd23f);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 0 5px rgba(0,229,255,.75))}";
     document.head.appendChild(st);
     function clean(t){
       return String(t||'')
@@ -711,6 +712,12 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       (function next(){
         if(myToken!==token) return;
         if(i>=parts.length){
+          if(btn&&!div.querySelector('.ri-tilde')){
+            var tilde=document.createElement('span');
+            tilde.className='ri-tilde'; tilde.textContent='\u2713';
+            tilde.title='Ya escuchado';
+            btn.parentNode.insertBefore(tilde, btn.nextSibling);
+          }
           stopAll();
           return;
         }
