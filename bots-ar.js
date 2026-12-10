@@ -623,3 +623,139 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     nav.appendChild(b);upd();
   }catch(e){}
 })();
+
+/* Chat a voz para locutores (Cé 9/12/2026): solo Cé y Lali.
+   Se desbloquea con la misma clave de los nicks protegidos:
+   triple toque en el título CHAT EN VIVO, o abrir la página con ?locutor=1.
+   Una vez desbloqueado en un aparato, queda guardado en ese aparato. */
+(function(){
+  try{
+    if(!('speechSynthesis' in window)) return;
+    var unlocked=false;
+    try{ unlocked = !!(localStorage.getItem('rlo')||localStorage.getItem('rce')||localStorage.getItem('ri-voz')); }catch(e){}
+    var auto=false, queue=[], speaking=false, rate=1;
+    var bar=null, autoBtn=null, pauseBtn=null;
+    var st=document.createElement('style');
+    st.textContent="#ri-voz-bar{display:none;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;border-bottom:1px solid var(--border)}"
+    +"#ri-voz-bar button{background:#ff2fd6;color:#fff;border:0;border-radius:999px;padding:.55rem 1rem;font-size:1rem;cursor:pointer;font-family:inherit;font-weight:700}"
+    +"#ri-voz-bar button.sec{background:transparent;color:var(--text);border:1px solid var(--border);font-weight:400}"
+    +"#ri-voz-bar select{font-size:1rem;padding:.45rem;border-radius:10px}"
+    +".ri-voz-btn{background:transparent;border:1px solid var(--border);border-radius:999px;cursor:pointer;font-size:.95rem;padding:.15rem .5rem;margin-left:auto;flex:0 0 auto}"
+    +".msg.ri-leido{opacity:.55}";
+    document.head.appendChild(st);
+    function pickVoice(){
+      var vs=speechSynthesis.getVoices()||[];
+      for(var i=0;i<vs.length;i++){ if(/^es[-_]AR/i.test(vs[i].lang)) return vs[i]; }
+      for(var j=0;j<vs.length;j++){ if(/^es/i.test(vs[j].lang)) return vs[j]; }
+      return null;
+    }
+    function clean(t){
+      return String(t||'').replace(/https?:\/\/\S+/g,'').replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim();
+    }
+    function speakNext(){
+      if(speaking||!queue.length) return;
+      var item=queue.shift(); speaking=true;
+      var u=new SpeechSynthesisUtterance(item.text);
+      u.lang='es-AR'; u.rate=rate;
+      var v=pickVoice(); if(v) u.voice=v;
+      u.onend=u.onerror=function(){ speaking=false; if(item.el) item.el.classList.add('ri-leido'); speakNext(); };
+      speechSynthesis.speak(u);
+    }
+    function enqueue(text, el){
+      text=clean(text); if(!text) return;
+      queue.push({text:text, el:el||null}); speakNext();
+    }
+    function msgData(div){
+      var nickEl=div.querySelector('.nick');
+      var bodyEl=div.querySelector('.mbody > div:last-child');
+      if(!nickEl||!bodyEl) return null;
+      var nick=nickEl.childNodes.length?nickEl.childNodes[0].textContent.trim():'';
+      var text=clean(bodyEl.textContent);
+      if(!nick||!text) return null;
+      if(/^radio intensa$/i.test(nick)) return null;
+      if(/^\[/.test(bodyEl.textContent.trim())) return null;
+      return {nick:nick, text:text};
+    }
+    function decorate(div){
+      if(!unlocked||div.dataset.riVoz) return;
+      div.dataset.riVoz='1';
+      var d=msgData(div); if(!d) return;
+      var b=document.createElement('button');
+      b.type='button'; b.className='ri-voz-btn'; b.textContent='\uD83D\uDD0A';
+      b.title='Escuchar este mensaje';
+      b.addEventListener('click',function(){ enqueue(d.nick+' dice: '+d.text, div); });
+      div.appendChild(b);
+    }
+    function buildBar(){
+      if(bar) return;
+      var head=document.querySelector('.chat-head');
+      if(!head) return;
+      bar=document.createElement('div'); bar.id='ri-voz-bar';
+      autoBtn=document.createElement('button'); autoBtn.type='button';
+      autoBtn.textContent='\uD83D\uDD0A Escuchar mensajes: apagado';
+      autoBtn.addEventListener('click',function(){
+        auto=!auto;
+        autoBtn.textContent=auto?'\uD83D\uDD0A Escuchando mensajes nuevos':'\uD83D\uDD0A Escuchar mensajes: apagado';
+        if(auto){ try{ speechSynthesis.resume(); }catch(e){} }
+      });
+      pauseBtn=document.createElement('button'); pauseBtn.type='button'; pauseBtn.className='sec';
+      pauseBtn.textContent='\u23F8 Pausa';
+      pauseBtn.addEventListener('click',function(){
+        if(speechSynthesis.paused){ speechSynthesis.resume(); pauseBtn.textContent='\u23F8 Pausa'; }
+        else { speechSynthesis.pause(); pauseBtn.textContent='\u25B6 Seguir'; }
+      });
+      var stopBtn=document.createElement('button'); stopBtn.type='button'; stopBtn.className='sec';
+      stopBtn.textContent='\u23F9 Detener';
+      stopBtn.addEventListener('click',function(){ queue=[]; speaking=false; speechSynthesis.cancel(); });
+      var sel=document.createElement('select'); sel.title='Velocidad de la voz';
+      [['0.9','Lenta'],['1','Normal'],['1.15','Rápida']].forEach(function(o){
+        var op=document.createElement('option'); op.value=o[0]; op.textContent=o[1];
+        if(o[0]==='1') op.selected=true; sel.appendChild(op);
+      });
+      sel.addEventListener('change',function(){ rate=parseFloat(sel.value)||1; });
+      bar.appendChild(autoBtn); bar.appendChild(pauseBtn); bar.appendChild(stopBtn); bar.appendChild(sel);
+      head.parentNode.insertBefore(bar, head.nextSibling);
+    }
+    function show(){
+      unlocked=true;
+      try{ localStorage.setItem('ri-voz','1'); }catch(e){}
+      buildBar();
+      if(bar) bar.style.display='flex';
+      document.querySelectorAll('#messages .msg').forEach(decorate);
+    }
+    function tryUnlock(){
+      if(unlocked){ show(); return; }
+      try{
+        if(typeof lk==='function' && lk('Lali')) show();
+      }catch(e){}
+    }
+    var title=document.querySelector('h2.sec');
+    if(title){
+      var taps=0, tapTimer=null;
+      title.addEventListener('click',function(){
+        taps++; clearTimeout(tapTimer);
+        tapTimer=setTimeout(function(){ taps=0; },900);
+        if(taps>=3){ taps=0; tryUnlock(); }
+      });
+    }
+    var msgs=document.getElementById('messages');
+    if(msgs){
+      var obs=new MutationObserver(function(muts){
+        muts.forEach(function(m){
+          m.addedNodes.forEach(function(n){
+            if(n.nodeType!==1||!n.classList||!n.classList.contains('msg')) return;
+            decorate(n);
+            if(auto&&unlocked){
+              var d=msgData(n);
+              if(d) enqueue(d.nick+' dice: '+d.text, n);
+            }
+          });
+        });
+      });
+      obs.observe(msgs,{childList:true});
+    }
+    if(unlocked) show();
+    else if(/[?&]locutor=1/.test(location.search)) setTimeout(tryUnlock,600);
+    if(speechSynthesis.onvoiceschanged!==undefined) speechSynthesis.onvoiceschanged=function(){};
+  }catch(e){}
+})();
