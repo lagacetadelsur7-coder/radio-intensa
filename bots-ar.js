@@ -636,6 +636,9 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     st.textContent="#ri-voz-info{padding:14px 12px;border-bottom:2px solid #ff2fd6;font-size:1.35rem;line-height:1.35;text-align:center;font-weight:800;background:linear-gradient(90deg,rgba(255,47,214,.16),rgba(0,229,255,.16),rgba(57,255,106,.16))}"
     +"#ri-voz-info .ri-voz-txt{background:linear-gradient(90deg,#ff2fd6,#00e5ff,#39ff6a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 6px rgba(255,47,214,.55))}"
     +"#ri-voz-info b{color:#ffd23f;-webkit-text-fill-color:#ffd23f}"
+    +"#ri-personaliza{padding:12px;border-bottom:2px solid #00e5ff;font-size:1.2rem;line-height:1.35;text-align:center;font-weight:800;background:linear-gradient(90deg,rgba(0,229,255,.16),rgba(57,255,106,.16),rgba(255,210,63,.16))}"
+    +"#ri-personaliza .ri-pers-txt{background:linear-gradient(90deg,#00e5ff,#39ff6a,#ffd23f);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}"
+    +"#ri-personaliza b{color:#ff5ce1;-webkit-text-fill-color:#ff5ce1}"
     +".ri-voz-btn{background:linear-gradient(135deg,#ff2fd6,#00e5ff);border:2px solid #39ff6a;border-radius:999px;cursor:pointer;font-size:1.15rem;padding:.3rem .7rem;margin-left:auto;flex:0 0 auto;box-shadow:0 0 10px #ff2fd6,0 0 18px rgba(0,229,255,.8),0 0 6px #39ff6a}"
     +".ri-voz-btn.ri-sonando{background:linear-gradient(135deg,#39ff6a,#00e5ff);border-color:#ff2fd6;box-shadow:0 0 14px #39ff6a,0 0 24px rgba(0,229,255,.9),0 0 8px #ff2fd6;animation:riPulso .8s ease-in-out infinite alternate}"
     +".ri-voz-btn.ri-pausado{background:linear-gradient(135deg,#ffd23f,#ff7a1a);border-color:#ff2fd6;box-shadow:0 0 12px #ffd23f,0 0 20px rgba(255,122,26,.9)}"
@@ -794,6 +797,13 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       var info=document.createElement('div'); info.id='ri-voz-info';
       info.innerHTML='\uD83D\uDD0A <span class="ri-voz-txt">Tocá el <b>parlantito</b> de cada mensaje y la voz del bot de la sala te lo lee en voz alta.</span>';
       head.parentNode.insertBefore(info, head.nextSibling);
+    }
+    if(head&&!document.getElementById('ri-personaliza')){
+      var pers=document.createElement('div'); pers.id='ri-personaliza';
+      pers.innerHTML='\u2728 <span class="ri-pers-txt">\u00BFQuer\u00E9s personalizar tu <b>nick</b> y tu <b>avatar</b> con colores y destellos? Pedilo ac\u00E1 en el chat, \u00A1siempre te leemos!</span>';
+      var vozInfo=document.getElementById('ri-voz-info');
+      if(vozInfo) vozInfo.parentNode.insertBefore(pers, vozInfo.nextSibling);
+      else head.parentNode.insertBefore(pers, head.nextSibling);
     }
     decorateAll();
     setInterval(decorateAll, 3000);
