@@ -626,10 +626,12 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
 
 /* Chat a voz (Cé 9/12/2026): solo parlantitos neón en cada mensaje.
    Una sola voz humana para todos (gratis, sin límite): voz en español
-   de Google; si falla, usa la mejor voz del aparato. */
+   de Google; si falla, usa la mejor voz del aparato.
+   Clic en el parlantito lee; clic de nuevo pausa; otro clic sigue.
+   Clic en otro mensaje corta el anterior y lee ese. */
 (function(){
   try{
-    var queue=[], playing=false, audio=null, currentEl=null, paused=false;
+    var audio=null, currentDiv=null, currentBtn=null, paused=false, token=0;
     var st=document.createElement('style');
     st.textContent="#ri-voz-info{padding:10px 12px;border-bottom:1px solid var(--border);font-size:1rem;text-align:center}"
     +"#ri-voz-info b{color:#ff6ec7}"
@@ -637,7 +639,11 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     +".msg.ri-leido{opacity:.55}";
     document.head.appendChild(st);
     function clean(t){
-      return String(t||'').replace(/https?:\/\/\S+/g,'').replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim();
+      return String(t||'')
+        .replace(/https?:\/\/\S+/g,'')
+        .replace(/\[[^\]]*\]/g,'')
+        .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'')
+        .replace(/\s+/g,' ').trim();
     }
     function chunks(text){
       var parts=[], rest=text;
@@ -652,7 +658,14 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       if(rest) parts.push(rest);
       return parts;
     }
-    function deviceSpeak(text, done){
+    function stopAll(){
+      token++;
+      if(audio){ try{ audio.pause(); }catch(e){} audio=null; }
+      if('speechSynthesis' in window){ try{ speechSynthesis.cancel(); }catch(e){} }
+      if(currentBtn) currentBtn.textContent='\uD83D\uDD0A';
+      currentDiv=null; currentBtn=null; paused=false;
+    }
+    function deviceSpeak(text, myToken, done){
       if(!('speechSynthesis' in window)){ done(); return; }
       var u=new SpeechSynthesisUtterance(text);
       u.lang='es-AR';
@@ -661,35 +674,38 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
         if(/^es/i.test(vs[i].lang)&&(!best||/google|natural|neural/i.test(vs[i].name))) best=vs[i];
       }
       if(best){ u.voice=best; u.lang=best.lang; }
-      u.onend=u.onerror=function(){ done(); };
+      var finished=false;
+      function fin(){ if(!finished){ finished=true; done(); } }
+      u.onend=u.onerror=fin;
+      setTimeout(fin, 30000);
       speechSynthesis.speak(u);
     }
-    function playChunk(text, done){
+    function playChunk(text, myToken, done){
       var url='https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=es&q='+encodeURIComponent(text);
       audio=new Audio(url);
       var finished=false;
-      function fin(){ if(!finished){ finished=true; done(); } }
+      function fin(){ if(!finished){ finished=true; if(myToken===token) done(); } }
       audio.onended=fin;
-      audio.onerror=function(){ deviceSpeak(text, fin); };
+      audio.onerror=function(){ if(myToken===token) deviceSpeak(text, myToken, fin); };
+      setTimeout(fin, 30000);
       var p=audio.play();
-      if(p&&p.catch) p.catch(function(){ deviceSpeak(text, fin); });
+      if(p&&p.catch) p.catch(function(){ if(myToken===token) deviceSpeak(text, myToken, fin); });
     }
-    function playNext(){
-      if(playing||paused||!queue.length) return;
-      var item=queue.shift(); playing=true; currentEl=item.el;
-      var parts=chunks(item.text), i=0;
+    function speak(div, btn, text){
+      stopAll();
+      var myToken=token;
+      currentDiv=div; currentBtn=btn; paused=false;
+      btn.textContent='\u23F8';
+      var parts=chunks(text), i=0;
       (function next(){
+        if(myToken!==token) return;
         if(i>=parts.length){
-          playing=false; currentEl=null;
-          if(item.el) item.el.classList.add('ri-leido');
-          playNext(); return;
+          div.classList.add('ri-leido');
+          stopAll();
+          return;
         }
-        playChunk(parts[i++], next);
+        playChunk(parts[i++], myToken, next);
       })();
-    }
-    function enqueue(text, el){
-      text=clean(text); if(!text) return;
-      queue.push({text:text, el:el||null}); playNext();
     }
     function msgData(div){
       var nickEl=div.querySelector('.nick');
@@ -704,15 +720,16 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     }
     function decorate(div){
       if(div.dataset.riVoz) return;
+      var d=msgData(div);
+      if(!d) return;
       div.dataset.riVoz='1';
-      var d=msgData(div); if(!d) return;
       var b=document.createElement('button');
       b.type='button'; b.className='ri-voz-btn'; b.textContent='\uD83D\uDD0A';
       b.title='Escuchar este mensaje';
       b.addEventListener('click',function(){
-        if(currentEl===div&&playing){
+        if(currentDiv===div){
           if(paused){
-            paused=false; b.textContent='\uD83D\uDD0A';
+            paused=false; b.textContent='\u23F8';
             if(audio) audio.play();
             if('speechSynthesis' in window) speechSynthesis.resume();
           } else {
@@ -722,17 +739,21 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
           }
           return;
         }
-        enqueue(d.nick+' dice: '+d.text, div);
+        speak(div, b, d.nick+' dice: '+d.text);
       });
       div.appendChild(b);
     }
+    function decorateAll(){
+      document.querySelectorAll('#messages .msg').forEach(decorate);
+    }
     var head=document.querySelector('.chat-head');
-    if(head){
+    if(head&&!document.getElementById('ri-voz-info')){
       var info=document.createElement('div'); info.id='ri-voz-info';
       info.innerHTML='\uD83D\uDD0A Tocá el <b>parlantito</b> de cada mensaje y la voz del bot de la sala te lo lee en voz alta.';
       head.parentNode.insertBefore(info, head.nextSibling);
     }
-    document.querySelectorAll('#messages .msg').forEach(decorate);
+    decorateAll();
+    setInterval(decorateAll, 3000);
     var msgs=document.getElementById('messages');
     if(msgs){
       var obs=new MutationObserver(function(muts){
