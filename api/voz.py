@@ -4,7 +4,7 @@ from urllib.parse import urlparse, parse_qs
 import edge_tts
 
 async def synth(text):
-    communicate = edge_tts.Communicate(text, "es-AR-ElenaNeural")
+    communicate = edge_tts.Communicate(text, "es-AR-ElenaNeural", rate="-6%", pitch="+12Hz")
     audio = b""
     async for chunk in communicate.stream():
         if chunk["type"] == "audio":
