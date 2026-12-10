@@ -633,8 +633,9 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
   try{
     var audio=null, currentDiv=null, currentBtn=null, paused=false, token=0;
     var st=document.createElement('style');
-    st.textContent="#ri-voz-info{padding:10px 12px;border-bottom:1px solid var(--border);font-size:1rem;text-align:center}"
-    +"#ri-voz-info b{color:#ff6ec7}"
+    st.textContent="#ri-voz-info{padding:14px 12px;border-bottom:2px solid #ff2fd6;font-size:1.35rem;line-height:1.35;text-align:center;font-weight:800;background:linear-gradient(90deg,rgba(255,47,214,.16),rgba(0,229,255,.16),rgba(57,255,106,.16))}"
+    +"#ri-voz-info .ri-voz-txt{background:linear-gradient(90deg,#ff2fd6,#00e5ff,#39ff6a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 6px rgba(255,47,214,.55))}"
+    +"#ri-voz-info b{color:#ffd23f;-webkit-text-fill-color:#ffd23f}"
     +".ri-voz-btn{background:linear-gradient(135deg,#ff2fd6,#00e5ff);border:2px solid #39ff6a;border-radius:999px;cursor:pointer;font-size:1.15rem;padding:.3rem .7rem;margin-left:auto;flex:0 0 auto;box-shadow:0 0 10px #ff2fd6,0 0 18px rgba(0,229,255,.8),0 0 6px #39ff6a}"
     +".msg.ri-leido{opacity:.55}"
     +".ri-voz-btn.ri-sonando{background:linear-gradient(135deg,#39ff6a,#00e5ff);border-color:#ff2fd6;box-shadow:0 0 14px #39ff6a,0 0 24px rgba(0,229,255,.9),0 0 8px #ff2fd6;animation:riPulso .8s ease-in-out infinite alternate}"
@@ -752,7 +753,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     var head=document.querySelector('.chat-head');
     if(head&&!document.getElementById('ri-voz-info')){
       var info=document.createElement('div'); info.id='ri-voz-info';
-      info.innerHTML='\uD83D\uDD0A Tocá el <b>parlantito</b> de cada mensaje y la voz del bot de la sala te lo lee en voz alta.';
+      info.innerHTML='<span class="ri-voz-txt">\uD83D\uDD0A Tocá el <b>parlantito</b> de cada mensaje y la voz del bot de la sala te lo lee en voz alta.</span>';
       head.parentNode.insertBefore(info, head.nextSibling);
     }
     decorateAll();
