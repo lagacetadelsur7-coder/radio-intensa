@@ -648,7 +648,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     +".ri-lali-ava .ri-d3{top:-6px;left:-12px;animation-delay:.8s;font-size:.65rem}"
     +"@keyframes riLaliGlow{from{box-shadow:0 0 8px #ff2fd6,0 0 16px rgba(255,110,199,.7)}to{box-shadow:0 0 16px #ff2fd6,0 0 32px rgba(0,229,255,.95),0 0 10px #39ff6a}}"
     +"@keyframes riDestello{from{opacity:.35;transform:scale(.8) rotate(-12deg)}to{opacity:1;transform:scale(1.25) rotate(14deg)}}"
-    +".ri-lali-texto{font-weight:800;font-size:1.1em;background:linear-gradient(90deg,#00e5ff,#39ff6a,#ffd23f);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 5px rgba(0,229,255,.75))}";
+    +".ri-lali-texto{font-weight:800;font-size:1.1em;background:linear-gradient(90deg,#00e5ff,#39ff6a,#ffd23f);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}";
     document.head.appendChild(st);
     function clean(t){
       return String(t||'')
