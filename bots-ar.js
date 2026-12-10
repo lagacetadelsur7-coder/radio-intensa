@@ -693,15 +693,22 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       speechSynthesis.speak(u);
     }
     function playChunk(text, myToken, done){
-      var url='https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=es&q='+encodeURIComponent(text);
-      audio=new Audio(url);
       var finished=false;
       function fin(){ if(!finished){ finished=true; if(myToken===token) done(); } }
-      audio.onended=fin;
-      audio.onerror=function(){ if(myToken===token) deviceSpeak(text, myToken, fin); };
       setTimeout(fin, 30000);
-      var p=audio.play();
-      if(p&&p.catch) p.catch(function(){ if(myToken===token) deviceSpeak(text, myToken, fin); });
+      function tryUrl(url, next){
+        if(myToken!==token) return;
+        audio=new Audio(url);
+        audio.onended=fin;
+        audio.onerror=function(){ if(myToken===token) next(); };
+        var p=audio.play();
+        if(p&&p.catch) p.catch(function(){ if(myToken===token) next(); });
+      }
+      tryUrl('/api/voz?q='+encodeURIComponent(text), function(){
+        tryUrl('https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=es&q='+encodeURIComponent(text), function(){
+          deviceSpeak(text, myToken, fin);
+        });
+      });
     }
     function speak(div, btn, text){
       stopAll();
