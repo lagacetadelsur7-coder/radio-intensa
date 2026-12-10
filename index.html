@@ -17,7 +17,7 @@
 <link rel="preload" as="script" href="img-fix.js?v=3">
 <link rel="preload" as="script" href="bots-extra.js?v=12">
 <link rel="preload" as="script" href="bots-extra2.js?v=1">
-<link rel="preload" as="script" href="bots-ar.js?v=17">
+<link rel="preload" as="script" href="bots-ar.js?v=18">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
 <script>try{var _t=localStorage.getItem('ri-theme');if(_t==='day')document.documentElement.setAttribute('data-theme','day');}catch(e){}</script>
@@ -1839,6 +1839,6 @@ function vc(v){document.getElementById("visitCount").textContent=Number(v).toLoc
 sb.channel("visits-live").on("postgres_changes",{event:"UPDATE",schema:"public",table:"visits"},p=>{if(p.new&&p.new.count!=null)vc(p.new.count)}).subscribe();
 setInterval(async()=>{try{const{data}=await sb.from("visits").select("count").eq("id",1).single();if(data&&data.count!=null)vc(data.count)}catch(e){}},30000);
 </script>
-<script src="bots-ar.js?v=17"></script>
+<script src="bots-ar.js?v=18"></script>
 </body>
 </html>

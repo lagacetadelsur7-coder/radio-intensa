@@ -637,7 +637,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     +"#ri-voz-bar button{background:#ff2fd6;color:#fff;border:0;border-radius:999px;padding:.55rem 1rem;font-size:1rem;cursor:pointer;font-family:inherit;font-weight:700}"
     +"#ri-voz-bar button.sec{background:transparent;color:var(--text);border:1px solid var(--border);font-weight:400}"
     +"#ri-voz-bar select{font-size:.95rem;padding:.45rem;border-radius:10px;max-width:46vw}"
-    +".ri-voz-btn{background:transparent;border:1px solid var(--border);border-radius:999px;cursor:pointer;font-size:.95rem;padding:.15rem .5rem;margin-left:auto;flex:0 0 auto}"
+    +".ri-voz-btn{background:linear-gradient(135deg,#ff2fd6,#00e5ff);border:2px solid #39ff6a;border-radius:999px;cursor:pointer;font-size:1.15rem;padding:.3rem .7rem;margin-left:auto;flex:0 0 auto;box-shadow:0 0 10px #ff2fd6,0 0 18px rgba(0,229,255,.8),0 0 6px #39ff6a}"
     +".msg.ri-leido{opacity:.55}";
     document.head.appendChild(st);
     function scoreVoice(v){
