@@ -625,56 +625,74 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
 })();
 
 /* Chat a voz (Cé 9/12/2026): botón visible para todos arriba del chat.
-   Cada oyente elige qué mensajes escuchar (parlantito) o prende el automático.
-   Voz: la más humana gratuita disponible en el aparato (voces neuronales
-   de Google/Microsoft si están), con selector para cambiarla. */
+   Una sola voz humana para todos los mensajes (gratis, sin límite):
+   voz en español de Google; si falla, usa la mejor voz del aparato. */
 (function(){
   try{
-    if(!('speechSynthesis' in window)) return;
-    var auto=false, queue=[], speaking=false, rate=0.98, chosenVoice=null;
+    var auto=false, queue=[], playing=false, rate=1, audio=null, paused=false;
     var st=document.createElement('style');
     st.textContent="#ri-voz-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;border-bottom:1px solid var(--border)}"
     +"#ri-voz-bar button{background:#ff2fd6;color:#fff;border:0;border-radius:999px;padding:.55rem 1rem;font-size:1rem;cursor:pointer;font-family:inherit;font-weight:700}"
     +"#ri-voz-bar button.sec{background:transparent;color:var(--text);border:1px solid var(--border);font-weight:400}"
-    +"#ri-voz-bar select{font-size:.95rem;padding:.45rem;border-radius:10px;max-width:46vw}"
+    +"#ri-voz-bar select{font-size:.95rem;padding:.45rem;border-radius:10px}"
     +".ri-voz-btn{background:linear-gradient(135deg,#ff2fd6,#00e5ff);border:2px solid #39ff6a;border-radius:999px;cursor:pointer;font-size:1.15rem;padding:.3rem .7rem;margin-left:auto;flex:0 0 auto;box-shadow:0 0 10px #ff2fd6,0 0 18px rgba(0,229,255,.8),0 0 6px #39ff6a}"
     +".msg.ri-leido{opacity:.55}";
     document.head.appendChild(st);
-    function scoreVoice(v){
-      var n=(v.name||'').toLowerCase(), sc=0;
-      if(/^es[-_]ar/i.test(v.lang)) sc+=40;
-      else if(/^es[-_](419|mx|us)/i.test(v.lang)) sc+=30;
-      else if(/^es/i.test(v.lang)) sc+=20; else return -1;
-      if(/natural|neural|online/.test(n)) sc+=50;
-      if(/google/.test(n)) sc+=35;
-      if(/microsoft/.test(n)) sc+=25;
-      if(/sabina|helena|laura|paulina|monica|mónica|elvira|dalia|zira/.test(n)) sc+=10;
-      if(v.localService===false) sc+=15;
-      return sc;
-    }
-    function spanishVoices(){
-      return (speechSynthesis.getVoices()||[])
-        .map(function(v){ return {v:v, sc:scoreVoice(v)}; })
-        .filter(function(x){ return x.sc>=0; })
-        .sort(function(a,b){ return b.sc-a.sc; })
-        .map(function(x){ return x.v; });
-    }
     function clean(t){
       return String(t||'').replace(/https?:\/\/\S+/g,'').replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim();
     }
-    function speakNext(){
-      if(speaking||!queue.length) return;
-      var item=queue.shift(); speaking=true;
-      var u=new SpeechSynthesisUtterance(item.text);
-      u.lang='es-AR'; u.rate=rate; u.pitch=1;
-      var v=chosenVoice||spanishVoices()[0];
-      if(v){ u.voice=v; u.lang=v.lang; }
-      u.onend=u.onerror=function(){ speaking=false; if(item.el) item.el.classList.add('ri-leido'); speakNext(); };
+    function chunks(text){
+      var parts=[], rest=text;
+      while(rest.length>180){
+        var cut=rest.lastIndexOf('. ',180);
+        if(cut<60) cut=rest.lastIndexOf(', ',180);
+        if(cut<60) cut=rest.lastIndexOf(' ',180);
+        if(cut<60) cut=180;
+        parts.push(rest.slice(0,cut+1).trim());
+        rest=rest.slice(cut+1).trim();
+      }
+      if(rest) parts.push(rest);
+      return parts;
+    }
+    function deviceSpeak(text, done){
+      if(!('speechSynthesis' in window)){ done(); return; }
+      var u=new SpeechSynthesisUtterance(text);
+      u.lang='es-AR'; u.rate=rate;
+      var vs=speechSynthesis.getVoices()||[], best=null;
+      for(var i=0;i<vs.length;i++){
+        if(/^es/i.test(vs[i].lang)&&(!best||/google|natural|neural/i.test(vs[i].name))) best=vs[i];
+      }
+      if(best){ u.voice=best; u.lang=best.lang; }
+      u.onend=u.onerror=function(){ done(); };
       speechSynthesis.speak(u);
+    }
+    function playChunk(text, done){
+      var url='https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=es&q='+encodeURIComponent(text);
+      audio=new Audio(url);
+      audio.playbackRate=rate;
+      var finished=false;
+      function fin(){ if(!finished){ finished=true; done(); } }
+      audio.onended=fin;
+      audio.onerror=function(){ deviceSpeak(text, fin); };
+      var p=audio.play();
+      if(p&&p.catch) p.catch(function(){ deviceSpeak(text, fin); });
+    }
+    function playNext(){
+      if(playing||paused||!queue.length) return;
+      var item=queue.shift(); playing=true;
+      var parts=chunks(item.text), i=0;
+      (function next(){
+        if(i>=parts.length){
+          playing=false;
+          if(item.el) item.el.classList.add('ri-leido');
+          playNext(); return;
+        }
+        playChunk(parts[i++], next);
+      })();
     }
     function enqueue(text, el){
       text=clean(text); if(!text) return;
-      queue.push({text:text, el:el||null}); speakNext();
+      queue.push({text:text, el:el||null}); playNext();
     }
     function msgData(div){
       var nickEl=div.querySelector('.nick');
@@ -705,45 +723,39 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     autoBtn.addEventListener('click',function(){
       auto=!auto;
       autoBtn.textContent=auto?'\uD83D\uDD0A Escuchando mensajes nuevos':'\uD83D\uDD0A Escuchar mensajes';
-      if(auto){ try{ speechSynthesis.resume(); }catch(e){} }
     });
     var pauseBtn=document.createElement('button'); pauseBtn.type='button'; pauseBtn.className='sec';
     pauseBtn.textContent='\u23F8 Pausa';
     pauseBtn.addEventListener('click',function(){
-      if(speechSynthesis.paused){ speechSynthesis.resume(); pauseBtn.textContent='\u23F8 Pausa'; }
-      else { speechSynthesis.pause(); pauseBtn.textContent='\u25B6 Seguir'; }
+      if(paused){
+        paused=false; pauseBtn.textContent='\u23F8 Pausa';
+        if(audio) audio.play();
+        if('speechSynthesis' in window) speechSynthesis.resume();
+        playNext();
+      } else {
+        paused=true; pauseBtn.textContent='\u25B6 Seguir';
+        if(audio) audio.pause();
+        if('speechSynthesis' in window) speechSynthesis.pause();
+      }
     });
     var stopBtn=document.createElement('button'); stopBtn.type='button'; stopBtn.className='sec';
     stopBtn.textContent='\u23F9 Detener';
-    stopBtn.addEventListener('click',function(){ queue=[]; speaking=false; speechSynthesis.cancel(); });
-    var voiceSel=document.createElement('select'); voiceSel.title='Voz';
-    function fillVoices(){
-      var vs=spanishVoices();
-      voiceSel.innerHTML='';
-      vs.forEach(function(v,i){
-        var op=document.createElement('option'); op.value=String(i);
-        op.textContent='\uD83C\uDF99 '+v.name.replace(/^(Microsoft|Google)\s+/i,'');
-        voiceSel.appendChild(op);
-      });
-      if(vs.length&&!chosenVoice) chosenVoice=vs[0];
-      voiceSel.style.display=vs.length>1?'':'none';
-    }
-    voiceSel.addEventListener('change',function(){
-      var vs=spanishVoices();
-      chosenVoice=vs[parseInt(voiceSel.value,10)]||null;
-      enqueue('Hola, soy la voz del chat de Radio Intensa.', null);
+    stopBtn.addEventListener('click',function(){
+      queue=[]; playing=false; paused=false; pauseBtn.textContent='\u23F8 Pausa';
+      if(audio){ audio.pause(); audio=null; }
+      if('speechSynthesis' in window) speechSynthesis.cancel();
     });
     var rateSel=document.createElement('select'); rateSel.title='Velocidad de la voz';
-    [['0.9','Lenta'],['0.98','Normal'],['1.12','Rápida']].forEach(function(o){
+    [['0.9','Lenta'],['1','Normal'],['1.12','Rápida']].forEach(function(o){
       var op=document.createElement('option'); op.value=o[0]; op.textContent=o[1];
-      if(o[0]==='0.98') op.selected=true; rateSel.appendChild(op);
+      if(o[0]==='1') op.selected=true; rateSel.appendChild(op);
     });
-    rateSel.addEventListener('change',function(){ rate=parseFloat(rateSel.value)||0.98; });
-    bar.appendChild(autoBtn); bar.appendChild(pauseBtn); bar.appendChild(stopBtn);
-    bar.appendChild(voiceSel); bar.appendChild(rateSel);
+    rateSel.addEventListener('change',function(){
+      rate=parseFloat(rateSel.value)||1;
+      if(audio) audio.playbackRate=rate;
+    });
+    bar.appendChild(autoBtn); bar.appendChild(pauseBtn); bar.appendChild(stopBtn); bar.appendChild(rateSel);
     head.parentNode.insertBefore(bar, head.nextSibling);
-    fillVoices();
-    if(speechSynthesis.onvoiceschanged!==undefined) speechSynthesis.onvoiceschanged=fillVoices;
     document.querySelectorAll('#messages .msg').forEach(decorate);
     var msgs=document.getElementById('messages');
     if(msgs){
