@@ -624,17 +624,15 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
   }catch(e){}
 })();
 
-/* Chat a voz (Cé 9/12/2026): botón visible para todos arriba del chat.
-   Una sola voz humana para todos los mensajes (gratis, sin límite):
-   voz en español de Google; si falla, usa la mejor voz del aparato. */
+/* Chat a voz (Cé 9/12/2026): solo parlantitos neón en cada mensaje.
+   Una sola voz humana para todos (gratis, sin límite): voz en español
+   de Google; si falla, usa la mejor voz del aparato. */
 (function(){
   try{
-    var auto=false, queue=[], playing=false, rate=1, audio=null, paused=false;
+    var queue=[], playing=false, audio=null;
     var st=document.createElement('style');
-    st.textContent="#ri-voz-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;border-bottom:1px solid var(--border)}"
-    +"#ri-voz-bar button{background:#ff2fd6;color:#fff;border:0;border-radius:999px;padding:.55rem 1rem;font-size:1rem;cursor:pointer;font-family:inherit;font-weight:700}"
-    +"#ri-voz-bar button.sec{background:transparent;color:var(--text);border:1px solid var(--border);font-weight:400}"
-    +"#ri-voz-bar select{font-size:.95rem;padding:.45rem;border-radius:10px}"
+    st.textContent="#ri-voz-info{padding:10px 12px;border-bottom:1px solid var(--border);font-size:1rem;text-align:center}"
+    +"#ri-voz-info b{color:#ff6ec7}"
     +".ri-voz-btn{background:linear-gradient(135deg,#ff2fd6,#00e5ff);border:2px solid #39ff6a;border-radius:999px;cursor:pointer;font-size:1.15rem;padding:.3rem .7rem;margin-left:auto;flex:0 0 auto;box-shadow:0 0 10px #ff2fd6,0 0 18px rgba(0,229,255,.8),0 0 6px #39ff6a}"
     +".msg.ri-leido{opacity:.55}";
     document.head.appendChild(st);
@@ -657,7 +655,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     function deviceSpeak(text, done){
       if(!('speechSynthesis' in window)){ done(); return; }
       var u=new SpeechSynthesisUtterance(text);
-      u.lang='es-AR'; u.rate=rate;
+      u.lang='es-AR';
       var vs=speechSynthesis.getVoices()||[], best=null;
       for(var i=0;i<vs.length;i++){
         if(/^es/i.test(vs[i].lang)&&(!best||/google|natural|neural/i.test(vs[i].name))) best=vs[i];
@@ -669,7 +667,6 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     function playChunk(text, done){
       var url='https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=es&q='+encodeURIComponent(text);
       audio=new Audio(url);
-      audio.playbackRate=rate;
       var finished=false;
       function fin(){ if(!finished){ finished=true; done(); } }
       audio.onended=fin;
@@ -678,7 +675,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       if(p&&p.catch) p.catch(function(){ deviceSpeak(text, fin); });
     }
     function playNext(){
-      if(playing||paused||!queue.length) return;
+      if(playing||!queue.length) return;
       var item=queue.shift(); playing=true;
       var parts=chunks(item.text), i=0;
       (function next(){
@@ -716,46 +713,11 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       div.appendChild(b);
     }
     var head=document.querySelector('.chat-head');
-    if(!head) return;
-    var bar=document.createElement('div'); bar.id='ri-voz-bar';
-    var autoBtn=document.createElement('button'); autoBtn.type='button';
-    autoBtn.textContent='\uD83D\uDD0A Escuchar mensajes';
-    autoBtn.addEventListener('click',function(){
-      auto=!auto;
-      autoBtn.textContent=auto?'\uD83D\uDD0A Escuchando mensajes nuevos':'\uD83D\uDD0A Escuchar mensajes';
-    });
-    var pauseBtn=document.createElement('button'); pauseBtn.type='button'; pauseBtn.className='sec';
-    pauseBtn.textContent='\u23F8 Pausa';
-    pauseBtn.addEventListener('click',function(){
-      if(paused){
-        paused=false; pauseBtn.textContent='\u23F8 Pausa';
-        if(audio) audio.play();
-        if('speechSynthesis' in window) speechSynthesis.resume();
-        playNext();
-      } else {
-        paused=true; pauseBtn.textContent='\u25B6 Seguir';
-        if(audio) audio.pause();
-        if('speechSynthesis' in window) speechSynthesis.pause();
-      }
-    });
-    var stopBtn=document.createElement('button'); stopBtn.type='button'; stopBtn.className='sec';
-    stopBtn.textContent='\u23F9 Detener';
-    stopBtn.addEventListener('click',function(){
-      queue=[]; playing=false; paused=false; pauseBtn.textContent='\u23F8 Pausa';
-      if(audio){ audio.pause(); audio=null; }
-      if('speechSynthesis' in window) speechSynthesis.cancel();
-    });
-    var rateSel=document.createElement('select'); rateSel.title='Velocidad de la voz';
-    [['0.9','Lenta'],['1','Normal'],['1.12','Rápida']].forEach(function(o){
-      var op=document.createElement('option'); op.value=o[0]; op.textContent=o[1];
-      if(o[0]==='1') op.selected=true; rateSel.appendChild(op);
-    });
-    rateSel.addEventListener('change',function(){
-      rate=parseFloat(rateSel.value)||1;
-      if(audio) audio.playbackRate=rate;
-    });
-    bar.appendChild(autoBtn); bar.appendChild(pauseBtn); bar.appendChild(stopBtn); bar.appendChild(rateSel);
-    head.parentNode.insertBefore(bar, head.nextSibling);
+    if(head){
+      var info=document.createElement('div'); info.id='ri-voz-info';
+      info.innerHTML='\uD83D\uDD0A Tocá el <b>parlantito</b> de cada mensaje y la voz del bot de la sala te lo lee en voz alta.';
+      head.parentNode.insertBefore(info, head.nextSibling);
+    }
     document.querySelectorAll('#messages .msg').forEach(decorate);
     var msgs=document.getElementById('messages');
     if(msgs){
@@ -764,10 +726,6 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
           m.addedNodes.forEach(function(n){
             if(n.nodeType!==1||!n.classList||!n.classList.contains('msg')) return;
             decorate(n);
-            if(auto){
-              var d=msgData(n);
-              if(d) enqueue(d.nick+' dice: '+d.text, n);
-            }
           });
         });
       });
