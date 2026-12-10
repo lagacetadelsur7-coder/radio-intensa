@@ -629,7 +629,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
    de Google; si falla, usa la mejor voz del aparato. */
 (function(){
   try{
-    var queue=[], playing=false, audio=null;
+    var queue=[], playing=false, audio=null, currentEl=null, paused=false;
     var st=document.createElement('style');
     st.textContent="#ri-voz-info{padding:10px 12px;border-bottom:1px solid var(--border);font-size:1rem;text-align:center}"
     +"#ri-voz-info b{color:#ff6ec7}"
@@ -675,12 +675,12 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       if(p&&p.catch) p.catch(function(){ deviceSpeak(text, fin); });
     }
     function playNext(){
-      if(playing||!queue.length) return;
-      var item=queue.shift(); playing=true;
+      if(playing||paused||!queue.length) return;
+      var item=queue.shift(); playing=true; currentEl=item.el;
       var parts=chunks(item.text), i=0;
       (function next(){
         if(i>=parts.length){
-          playing=false;
+          playing=false; currentEl=null;
           if(item.el) item.el.classList.add('ri-leido');
           playNext(); return;
         }
@@ -709,7 +709,21 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       var b=document.createElement('button');
       b.type='button'; b.className='ri-voz-btn'; b.textContent='\uD83D\uDD0A';
       b.title='Escuchar este mensaje';
-      b.addEventListener('click',function(){ enqueue(d.nick+' dice: '+d.text, div); });
+      b.addEventListener('click',function(){
+        if(currentEl===div&&playing){
+          if(paused){
+            paused=false; b.textContent='\uD83D\uDD0A';
+            if(audio) audio.play();
+            if('speechSynthesis' in window) speechSynthesis.resume();
+          } else {
+            paused=true; b.textContent='\u25B6';
+            if(audio) audio.pause();
+            if('speechSynthesis' in window) speechSynthesis.pause();
+          }
+          return;
+        }
+        enqueue(d.nick+' dice: '+d.text, div);
+      });
       div.appendChild(b);
     }
     var head=document.querySelector('.chat-head');
