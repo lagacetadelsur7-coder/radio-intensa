@@ -800,7 +800,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     }
     if(head&&!document.getElementById('ri-personaliza')){
       var pers=document.createElement('div'); pers.id='ri-personaliza';
-      pers.innerHTML='\u2728 <span class="ri-pers-txt">\u00BFQuer\u00E9s personalizar tu <b>nick</b> y tu <b>avatar</b> con colores y destellos? Pedilo ac\u00E1 en el chat, \u00A1siempre te leemos!</span>';
+      pers.innerHTML='\u2728 <span class="ri-pers-txt">\u00BFQuer\u00E9s personalizar tu <b>nick</b> y tu <b>avatar</b> con colores y destellos? Tiene un costo: consult\u00E1 ac\u00E1 en el chat, \u00A1siempre te leemos!</span>';
       var vozInfo=document.getElementById('ri-voz-info');
       if(vozInfo) vozInfo.parentNode.insertBefore(pers, vozInfo.nextSibling);
       else head.parentNode.insertBefore(pers, head.nextSibling);
