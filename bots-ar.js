@@ -636,7 +636,10 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     st.textContent="#ri-voz-info{padding:10px 12px;border-bottom:1px solid var(--border);font-size:1rem;text-align:center}"
     +"#ri-voz-info b{color:#ff6ec7}"
     +".ri-voz-btn{background:linear-gradient(135deg,#ff2fd6,#00e5ff);border:2px solid #39ff6a;border-radius:999px;cursor:pointer;font-size:1.15rem;padding:.3rem .7rem;margin-left:auto;flex:0 0 auto;box-shadow:0 0 10px #ff2fd6,0 0 18px rgba(0,229,255,.8),0 0 6px #39ff6a}"
-    +".msg.ri-leido{opacity:.55}";
+    +".msg.ri-leido{opacity:.55}"
+    +".ri-voz-btn.ri-sonando{background:linear-gradient(135deg,#39ff6a,#00e5ff);border-color:#ff2fd6;box-shadow:0 0 14px #39ff6a,0 0 24px rgba(0,229,255,.9),0 0 8px #ff2fd6;animation:riPulso .8s ease-in-out infinite alternate}"
+    +".ri-voz-btn.ri-pausado{background:linear-gradient(135deg,#ffd23f,#ff7a1a);border-color:#ff2fd6;box-shadow:0 0 12px #ffd23f,0 0 20px rgba(255,122,26,.9)}"
+    +"@keyframes riPulso{from{transform:scale(1)}to{transform:scale(1.15)}}";
     document.head.appendChild(st);
     function clean(t){
       return String(t||'')
@@ -662,7 +665,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       token++;
       if(audio){ try{ audio.pause(); }catch(e){} audio=null; }
       if('speechSynthesis' in window){ try{ speechSynthesis.cancel(); }catch(e){} }
-      if(currentBtn) currentBtn.textContent='\uD83D\uDD0A';
+      if(currentBtn){ currentBtn.textContent='\uD83D\uDD0A'; currentBtn.classList.remove('ri-sonando','ri-pausado'); }
       currentDiv=null; currentBtn=null; paused=false;
     }
     function deviceSpeak(text, myToken, done){
@@ -695,7 +698,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       stopAll();
       var myToken=token;
       currentDiv=div; currentBtn=btn; paused=false;
-      btn.textContent='\u23F8';
+      btn.textContent='\u23F8'; btn.classList.add('ri-sonando'); btn.classList.remove('ri-pausado');
       var parts=chunks(text), i=0;
       (function next(){
         if(myToken!==token) return;
@@ -729,11 +732,11 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       b.addEventListener('click',function(){
         if(currentDiv===div){
           if(paused){
-            paused=false; b.textContent='\u23F8';
+            paused=false; b.textContent='\u23F8'; b.classList.add('ri-sonando'); b.classList.remove('ri-pausado');
             if(audio) audio.play();
             if('speechSynthesis' in window) speechSynthesis.resume();
           } else {
-            paused=true; b.textContent='\u25B6';
+            paused=true; b.textContent='\u25B6'; b.classList.remove('ri-sonando'); b.classList.add('ri-pausado');
             if(audio) audio.pause();
             if('speechSynthesis' in window) speechSynthesis.pause();
           }
