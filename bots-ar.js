@@ -636,9 +636,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     st.textContent="#ri-voz-info{padding:14px 12px;border-bottom:2px solid #ff2fd6;font-size:1.35rem;line-height:1.35;text-align:center;font-weight:800;background:linear-gradient(90deg,rgba(255,47,214,.16),rgba(0,229,255,.16),rgba(57,255,106,.16))}"
     +"#ri-voz-info .ri-voz-txt{background:linear-gradient(90deg,#ff2fd6,#00e5ff,#39ff6a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 6px rgba(255,47,214,.55))}"
     +"#ri-voz-info b{color:#ffd23f;-webkit-text-fill-color:#ffd23f}"
-    +"#ri-reloj-fila{display:flex;gap:14px;align-items:stretch;justify-content:center;flex-wrap:wrap;margin-top:14px}"
-    +"#ri-reloj-fila .clock-box{margin:0}"
-    +"#ri-personaliza{flex:1 1 260px;max-width:420px;display:flex;align-items:center;justify-content:center;padding:14px;border:2px solid #00e5ff;border-radius:14px;font-size:1.2rem;line-height:1.35;text-align:center;font-weight:800;background:linear-gradient(90deg,rgba(0,229,255,.16),rgba(57,255,106,.16),rgba(255,210,63,.16));box-shadow:0 0 14px rgba(0,229,255,.55)}"
+    +"#ri-personaliza{margin:0 auto 14px;max-width:760px;padding:14px;border:2px solid #00e5ff;border-radius:14px;font-size:1.25rem;line-height:1.35;text-align:center;font-weight:800;background:linear-gradient(90deg,rgba(0,229,255,.16),rgba(57,255,106,.16),rgba(255,210,63,.16));box-shadow:0 0 14px rgba(0,229,255,.55)}"
     +"#ri-personaliza .ri-pers-txt{background:linear-gradient(90deg,#00e5ff,#39ff6a,#ffd23f);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}"
     +"#ri-personaliza b{color:#ff5ce1;-webkit-text-fill-color:#ff5ce1}"
     +".ri-voz-btn{background:linear-gradient(135deg,#ff2fd6,#00e5ff);border:2px solid #39ff6a;border-radius:999px;cursor:pointer;font-size:1.15rem;padding:.3rem .7rem;margin-left:auto;flex:0 0 auto;box-shadow:0 0 10px #ff2fd6,0 0 18px rgba(0,229,255,.8),0 0 6px #39ff6a}"
@@ -800,14 +798,11 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       info.innerHTML='\uD83D\uDD0A <span class="ri-voz-txt">Tocá el <b>parlantito</b> de cada mensaje y la voz del bot de la sala te lo lee en voz alta.</span>';
       head.parentNode.insertBefore(info, head.nextSibling);
     }
-    var clockBox=document.querySelector('.clock-box');
-    if(clockBox&&!document.getElementById('ri-personaliza')){
-      var fila=document.createElement('div'); fila.id='ri-reloj-fila';
-      clockBox.parentNode.insertBefore(fila, clockBox);
-      fila.appendChild(clockBox);
+    var chatBox=document.querySelector('.chat-box');
+    if(chatBox&&!document.getElementById('ri-personaliza')){
       var pers=document.createElement('div'); pers.id='ri-personaliza';
-      pers.innerHTML='<span>\u2728 <span class="ri-pers-txt">\u00BFQuer\u00E9s personalizar tu <b>nick</b> y tu <b>avatar</b> con colores y destellos? Consult\u00E1 y dej\u00E1 tu mensaje ac\u00E1 en el chat, \u00A1siempre te leemos!</span></span>';
-      fila.appendChild(pers);
+      pers.innerHTML='\u2728 <span class="ri-pers-txt">\u00BFQuer\u00E9s personalizar tu <b>nick</b> y tu <b>avatar</b> a tu gusto? Consult\u00E1 y dej\u00E1 tu mensaje ac\u00E1 en el chat, \u00A1siempre te leemos!</span>';
+      chatBox.parentNode.insertBefore(pers, chatBox);
     }
     decorateAll();
     setInterval(decorateAll, 3000);
