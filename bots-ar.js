@@ -753,7 +753,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     var head=document.querySelector('.chat-head');
     if(head&&!document.getElementById('ri-voz-info')){
       var info=document.createElement('div'); info.id='ri-voz-info';
-      info.innerHTML='<span class="ri-voz-txt">\uD83D\uDD0A Tocá el <b>parlantito</b> de cada mensaje y la voz del bot de la sala te lo lee en voz alta.</span>';
+      info.innerHTML='\uD83D\uDD0A <span class="ri-voz-txt">Tocá el <b>parlantito</b> de cada mensaje y la voz del bot de la sala te lo lee en voz alta.</span>';
       head.parentNode.insertBefore(info, head.nextSibling);
     }
     decorateAll();
