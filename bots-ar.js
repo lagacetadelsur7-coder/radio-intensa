@@ -637,7 +637,6 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     +"#ri-voz-info .ri-voz-txt{background:linear-gradient(90deg,#ff2fd6,#00e5ff,#39ff6a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 6px rgba(255,47,214,.55))}"
     +"#ri-voz-info b{color:#ffd23f;-webkit-text-fill-color:#ffd23f}"
     +".ri-voz-btn{background:linear-gradient(135deg,#ff2fd6,#00e5ff);border:2px solid #39ff6a;border-radius:999px;cursor:pointer;font-size:1.15rem;padding:.3rem .7rem;margin-left:auto;flex:0 0 auto;box-shadow:0 0 10px #ff2fd6,0 0 18px rgba(0,229,255,.8),0 0 6px #39ff6a}"
-    +".msg.ri-leido{opacity:.55}"
     +".ri-voz-btn.ri-sonando{background:linear-gradient(135deg,#39ff6a,#00e5ff);border-color:#ff2fd6;box-shadow:0 0 14px #39ff6a,0 0 24px rgba(0,229,255,.9),0 0 8px #ff2fd6;animation:riPulso .8s ease-in-out infinite alternate}"
     +".ri-voz-btn.ri-pausado{background:linear-gradient(135deg,#ffd23f,#ff7a1a);border-color:#ff2fd6;box-shadow:0 0 12px #ffd23f,0 0 20px rgba(255,122,26,.9)}"
     +"@keyframes riPulso{from{transform:scale(1)}to{transform:scale(1.15)}}";
@@ -704,7 +703,6 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       (function next(){
         if(myToken!==token) return;
         if(i>=parts.length){
-          div.classList.add('ri-leido');
           stopAll();
           return;
         }
