@@ -818,7 +818,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     var BOTS=[["Lautaro Giménez","AR"],["Pilar Benítez","AR"],["Antonella","AR"],["Jimena","MX"],["Elías","CL"],["Fabricio","UY"],["José Madrid","ES"],["Gladys","PE"],["Guadalupe","MX"],["Valeria","CL"],["Marcos","AR"],["Óscar","CO"],["Ximena","UY"],["Carmen","VE"],["Diego","EC"],["Aníbal","PY"],["Manuel","ES"],["Paula","AR"],["La Colo","AR"],["Gastón","AR"],["Mariana","AR"],["Don Anselmo","AR"],["Sofía","CL"],["Fernando","CO"],["Isabel","PE"],["Pedro","PY"],["Beatriz","AR"],["Teresa","ES"],["Suricatah","AR"]];
     try{ var guardada=JSON.parse(localStorage.getItem('ri_conectados')||'null'); if(guardada&&guardada.length) BOTS=guardada; }catch(e){}
     var st=document.createElement('style');
-    st.textContent="#ri-conectados{position:absolute;right:0;width:212px;border-left:2px solid rgba(255,47,214,.45);background:rgba(10,10,28,.55);display:flex;flex-direction:column;z-index:5}"
+    st.textContent="#ri-conectados{position:absolute;right:0;width:262px;border-left:2px solid rgba(255,47,214,.45);background:rgba(10,10,28,.55);display:flex;flex-direction:column;z-index:5}"
       +"#ri-conectados h4{margin:0;padding:10px 8px;font-size:.92rem;text-align:center;color:#2ee6ff;text-shadow:0 0 8px rgba(46,230,255,.8)}"
       +"#ri-conectados .ri-lista{overflow-y:auto;padding:14px 8px 10px;display:flex;flex-direction:column;gap:7px}"
       +"#ri-conectados .ri-lista{scrollbar-width:thin;scrollbar-color:#39ff6a transparent}"
@@ -828,8 +828,8 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       +"#ri-conectados .ri-ava{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid rgba(255,255,255,.18);box-shadow:0 2px 8px rgba(0,0,0,.35)}"
       +"#ri-conectados .ri-ava img{width:100%;height:100%;border-radius:50%}"
       +"#ri-conectados .ri-dot{width:9px;height:9px;border-radius:50%;background:#39ff6a;box-shadow:0 0 7px #39ff6a;flex:0 0 auto}"
-      +"#messages{padding-right:226px}"
-      +"@media(max-width:640px){#ri-conectados{width:142px}#messages{padding-right:154px}#ri-conectados .ri-user{font-size:.78rem}}";
+      +"#messages{padding-right:276px}"
+      +"@media(max-width:640px){#ri-conectados{width:162px}#messages{padding-right:174px}#ri-conectados .ri-user{font-size:.78rem}}";
     document.head.appendChild(st);
     var box=document.querySelector('.chat-box');
     if(!box||document.getElementById('ri-conectados')) return;
