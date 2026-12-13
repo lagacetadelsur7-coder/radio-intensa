@@ -999,6 +999,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
         }); }catch(e){}
       }
       leerBorrados(); setInterval(leerBorrados,15000);
+      setInterval(function(){ document.querySelectorAll('#messages .msg').forEach(function(d){ if(d.textContent.indexOf('__borrado__')>=0){ d.style.display='none'; d.dataset.riOculto='1'; } }); },250);
       cmd.on('broadcast',{event:'ocultarId'},function(m){
         try{ var id=m&&m.payload&&m.payload.id; if(!id) return;
           var lista=[]; try{ lista=JSON.parse(localStorage.getItem('ri_ocultos_id')||'[]'); }catch(e){}
