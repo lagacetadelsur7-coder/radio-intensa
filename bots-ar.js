@@ -972,7 +972,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     try{
       var cmd=sb.channel('ri-conectados-cmd');
       cmd.on('broadcast',{event:'lista'},function(m){ try{ if(m&&m.payload&&m.payload.lista){ BOTS=m.payload.lista; try{localStorage.setItem('ri_conectados',JSON.stringify(BOTS));}catch(e){} render(); } }catch(e){} });
-      var OCULTAR_HASTA=0; var ocultos=[]; try{ ocultos=JSON.parse(localStorage.getItem('ri_ocultos')||'[]'); }catch(e){}
+      var OCULTAR_HASTA=9950; var ocultos=[]; try{ ocultos=JSON.parse(localStorage.getItem('ri_ocultos')||'[]'); }catch(e){}
       function aplicarOcultos(){
         document.querySelectorAll('#messages .msg').forEach(function(div){
           var nickEl=div.querySelector('.nick'); if(!nickEl) return;
