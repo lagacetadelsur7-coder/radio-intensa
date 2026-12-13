@@ -868,6 +868,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
         mthumb.style.height=th+'px'; mthumb.style.top=(maxTop*prog)+'px';
       }
       msgsEl.addEventListener('scroll',syncBar); syncBar(); setInterval(syncBar,800);
+      [300,900,1800,3200].forEach(function(t){ setTimeout(function(){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); },t); });
       var drag=null;
       mthumb.addEventListener('mousedown',function(e){ drag={y:e.clientY,top:msgsEl.scrollTop}; e.preventDefault(); });
       document.addEventListener('mousemove',function(e){
