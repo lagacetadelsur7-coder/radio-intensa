@@ -827,7 +827,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     try{ var guardada=JSON.parse(localStorage.getItem('ri_conectados')||'null'); if(guardada&&guardada.length) BOTS=guardada; }catch(e){}
     var st=document.createElement('style');
     st.textContent="#ri-conectados{position:absolute;right:0;width:262px;overflow:hidden;border-left:2px solid rgba(255,47,214,.45);background:rgba(10,10,28,.55);display:flex;flex-direction:column;z-index:5}"
-      +"#ri-conectados h4{margin:0;padding:170px 8px 14px;font-size:1.25rem;text-align:center;color:#2ee6ff;text-shadow:0 0 8px rgba(46,230,255,.8)} #ri-conectados .ri-logo{width:92px;height:92px;border-radius:50%;display:block;margin:0 auto 10px;border:3px solid #ff2fd6;box-shadow:0 0 16px #ff2fd6,0 0 28px rgba(0,229,255,.6)}"
+      +"#ri-conectados h4{margin:0;padding:10px 8px;font-size:.92rem;text-align:center;color:#2ee6ff;text-shadow:0 0 8px rgba(46,230,255,.8)}"
       +"#ri-conectados .ri-lista{overflow-y:auto;padding:14px 8px 10px;display:flex;flex-direction:column;gap:7px}"
       +"#ri-conectados .ri-lista{scrollbar-width:auto}"
       +"#ri-conectados .ri-lista::-webkit-scrollbar{width:14px}"
@@ -844,8 +844,8 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     var box=document.querySelector('.chat-box');
     if(!box||document.getElementById('ri-conectados')) return;
     var panel=document.createElement('div'); panel.id='ri-conectados';
-    panel.innerHTML='<h4><img class="ri-logo" id="ri-conectados-logo" alt="Radio Intensa">Usuarios conectados (<span id="ri-conectados-n">0</span>)</h4><div class="ri-lista" id="ri-conectados-lista"></div>';
-    box.appendChild(panel); try{ var lg=document.getElementById('logoH'); var il=document.getElementById('ri-conectados-logo'); if(lg&&il&&lg.src) il.src=lg.src; }catch(e){}
+    panel.innerHTML='<h4>Usuarios conectados (<span id="ri-conectados-n">0</span>)</h4><div class="ri-lista" id="ri-conectados-lista"></div>';
+    box.appendChild(panel);
     function ajustar(){ var m=document.getElementById('messages'); if(m){ var inp=document.querySelector('.chat-input'); var fin=inp?(inp.offsetTop+inp.offsetHeight):(m.offsetTop+m.offsetHeight); panel.style.top=m.offsetTop+'px'; panel.style.height=(fin-m.offsetTop)+'px'; } }
     ajustar(); window.addEventListener('resize',ajustar); setTimeout(ajustar,600);
     try{
