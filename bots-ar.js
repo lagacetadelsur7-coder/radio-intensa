@@ -888,6 +888,12 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       var sendBtn=document.getElementById('sendBtn');
       if(sendBtn) sendBtn.addEventListener('click',function(){ leyendoArriba=false; setTimeout(function(){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); },350); });
       var stk=document.getElementById('stkBtn'); if(stk) stk.remove();
+      ['msgInput','nick'].forEach(function(id){
+        var inp=document.getElementById(id);
+        if(inp){ inp.addEventListener('input',function(){ if(!leyendoArriba){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); } });
+                 inp.addEventListener('focus',function(){ if(!leyendoArriba){ setTimeout(function(){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); },250); } }); }
+      });
+      setInterval(function(){ if(!leyendoArriba && document.activeElement && document.activeElement.id==='msgInput'){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); } },800);
       var drag=null;
       mthumb.addEventListener('mousedown',function(e){ drag={y:e.clientY,top:msgsEl.scrollTop}; e.preventDefault(); });
       document.addEventListener('mousemove',function(e){
