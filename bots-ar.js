@@ -838,7 +838,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     function render(){
       var lista=document.getElementById('ri-conectados-lista'); if(!lista) return;
       var vistos={}, html='', n=0;
-      function bandera(cc){ if(!cc||cc.length!==2) return ''; return String.fromCodePoint(0x1F1E6+cc.charCodeAt(0)-65,0x1F1E6+cc.charCodeAt(1)-65); }
+      function bandera(cc){ if(!cc||cc.length!==2) return ''; return '<img src="https://flagcdn.com/w40/'+cc.toLowerCase()+'.png" alt="'+cc+'" style="width:22px;height:16px;border-radius:3px;vertical-align:middle">'; }
       function fila(nick,ava,pais){
         var k=nick.toLowerCase(); if(vistos[k]) return; vistos[k]=1; n++;
         var PAL=["#ff6ec7","#39ff6a","#00e5ff","#ff7a1a","#b78bff","#ffd23f","#ff5d5d","#6ab8ff","#4dff88","#ff2fd6","#7df9ff","#ff8ac2","#ffd166","#c39bff","#ff70a6","#ee334e"];
