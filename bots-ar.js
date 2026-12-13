@@ -823,6 +823,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       +"#ri-conectados .ri-lista{overflow-y:auto;padding:14px 8px 10px;display:flex;flex-direction:column;gap:7px}"
       +"#ri-conectados .ri-lista{scrollbar-width:thin;scrollbar-color:#39ff6a transparent}"
       +"#ri-conectados .ri-lista::-webkit-scrollbar{width:14px}"
+      +"#ri-conectados .ri-lista::-webkit-scrollbar-track{background:transparent}"
       +"#ri-conectados .ri-lista::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#39ff6a,#ffd23f);border-radius:8px;box-shadow:0 0 10px #39ff6a}"
       +"#ri-conectados .ri-user{display:flex;align-items:center;gap:7px;font-size:.9rem;font-weight:700}"
       +"#ri-conectados .ri-ava{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid rgba(255,255,255,.18);box-shadow:0 2px 8px rgba(0,0,0,.35)}"
