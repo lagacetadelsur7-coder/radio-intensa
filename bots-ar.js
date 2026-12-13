@@ -877,31 +877,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       }
       msgsEl.addEventListener('scroll',syncBar); syncBar(); setInterval(syncBar,800);
       [300,900,1800,3200].forEach(function(t){ setTimeout(function(){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); },t); });
-      var leyendoArriba=false;
-      ['wheel','touchmove'].forEach(function(ev){
-        msgsEl.addEventListener(ev,function(){
-          setTimeout(function(){
-            var dist=msgsEl.scrollHeight-msgsEl.scrollTop-msgsEl.clientHeight;
-            leyendoArriba=dist>120;
-          },60);
-        },{passive:true});
-      });
-      msgsEl.addEventListener('scroll',function(){
-        var dist=msgsEl.scrollHeight-msgsEl.scrollTop-msgsEl.clientHeight;
-        if(dist<40) leyendoArriba=false;
-      });
-      new MutationObserver(function(){
-        if(!leyendoArriba){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); }
-      }).observe(msgsEl,{childList:true});
-      var sendBtn=document.getElementById('sendBtn');
-      if(sendBtn) sendBtn.addEventListener('click',function(){ leyendoArriba=false; setTimeout(function(){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); },350); });
       var stk=document.getElementById('stkBtn'); if(stk) stk.remove();
-      ['msgInput','nick'].forEach(function(id){
-        var inp=document.getElementById(id);
-        if(inp){ inp.addEventListener('input',function(){ if(!leyendoArriba){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); } });
-                 inp.addEventListener('focus',function(){ if(!leyendoArriba){ setTimeout(function(){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); },250); } }); }
-      });
-      setInterval(function(){ if(!leyendoArriba && document.activeElement && document.activeElement.id==='msgInput'){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); } },800);
       var drag=null;
       mthumb.addEventListener('mousedown',function(e){ drag={y:e.clientY,top:msgsEl.scrollTop}; e.preventDefault(); });
       document.addEventListener('mousemove',function(e){
