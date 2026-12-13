@@ -858,7 +858,7 @@ window.mentionNick = function(nick){
     textInput.focus();
   }catch(e){}
 };
-function lk(n){var t=/^lali$/i.test(n||""),c=/^c[eé]sar$/i.test(n||"");if(!t&&!c)return true;var k=t?"rlo":"rce";if(localStorage[k])return true;if(prompt("Clave:")===(t?"teamo22":"teamolau22")){localStorage[k]="1";return true}return false}
+function lk(n){var t=/^lali$/i.test(n||""),c=/^c[eé]sar$/i.test(n||"");if(!t&&!c)return true;var k=t?"rlo":"rce";if(localStorage[k])return true;if(prompt("Clave:")===(t?"teamo22":"teamo22")){localStorage[k]="1";return true}return false}
 async function sendMessage(){
   const nick = getNick();
   const text = textInput.value.trim();
