@@ -837,7 +837,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       +"#ri-conectados .ri-ava{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid rgba(255,255,255,.18);box-shadow:0 2px 8px rgba(0,0,0,.35)}"
       +"#ri-conectados .ri-ava img{width:100%;height:100%;border-radius:50%}"
       +"#ri-conectados .ri-dot{width:9px;height:9px;border-radius:50%;background:#39ff6a;box-shadow:0 0 7px #39ff6a;flex:0 0 auto}"
-      +"#messages{padding-right:276px}"
+      +"#messages{padding-right:276px;padding-bottom:90px}"
       +".chat-input{margin-right:276px}"
       +"@media(max-width:640px){#ri-conectados{width:162px}#messages{padding-right:174px}#ri-conectados .ri-user{font-size:.78rem}}";
     document.head.appendChild(st);
