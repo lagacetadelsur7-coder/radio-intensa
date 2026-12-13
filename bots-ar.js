@@ -847,7 +847,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       +"#ri-conectados .ri-dot{width:9px;height:9px;border-radius:50%;background:#39ff6a;box-shadow:0 0 7px #39ff6a;flex:0 0 auto}"
       +"#messages{padding-right:276px;padding-bottom:90px}"
       +".chat-input{margin-right:276px}"
-      +"@media(max-width:640px){#ri-conectados{position:static;width:100%;height:auto !important;max-height:260px}#messages{padding-right:18px}.chat-input{margin-right:0}#ri-conectados h4{padding-top:10px;font-size:1.05rem}#ri-conectados .ri-logo{width:64px;height:64px}}";
+      +"@media(max-width:640px){#ri-conectados{position:static;width:100%;height:auto !important;max-height:170px}#messages{padding-right:18px}.chat-input{margin-right:0}#ri-conectados h4{padding-top:10px;font-size:1.05rem}#ri-conectados .ri-logo{width:64px;height:64px}}";
     document.head.appendChild(st);
     var box=document.querySelector('.chat-box');
     if(!box||document.getElementById('ri-conectados')) return;
