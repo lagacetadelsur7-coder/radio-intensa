@@ -860,7 +860,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     }catch(e){}
     try{
       var mbar=document.createElement('div'); mbar.id='ri-msgbar';
-      mbar.style.cssText='display:none;position:absolute;width:14px;border-radius:8px;background:rgba(255,255,255,.06);z-index:6;cursor:pointer';
+      mbar.style.cssText='position:absolute;width:14px;border-radius:8px;background:rgba(255,255,255,.06);z-index:6;cursor:pointer';
       var mthumb=document.createElement('div');
       mthumb.style.cssText='position:absolute;left:0;width:100%;border-radius:8px;background:linear-gradient(180deg,#ff2fd6,#00e5ff);box-shadow:0 0 10px #ff2fd6;cursor:grab';
       mbar.appendChild(mthumb); panel.parentElement.appendChild(mbar);
