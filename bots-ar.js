@@ -851,7 +851,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
         html+='<div class="ri-user"><span class="ri-ava'+(esLali?' ri-lali-ava':'')+'" style="background:linear-gradient(135deg,'+col+'66,#14142a)">'+cara+'</span><span>'+nick.replace(/</g,'&lt;')+'</span><span>'+bandera(cc)+'</span><span class="ri-dot"></span></div>';
       }
       Object.keys(humanos).forEach(function(k){ if(humanos[k]) fila(humanos[k].nick,'🙂',humanos[k].pais); });
-      BOTS.forEach(function(b){ fila(b[0],'🙂',b[1]); });
+      BOTS.slice().reverse().forEach(function(b){ fila(b[0],'🙂',b[1]); });
       lista.innerHTML=html;
       var c=document.getElementById('ri-conectados-n'); if(c) c.textContent=n;
     }
