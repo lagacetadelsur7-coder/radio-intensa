@@ -863,7 +863,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
         var cc=pais||(esLali||esCesar?'AR':'');
         var esMujerB=(avaKey&&avaKey[0]==='f')||MUJERES.indexOf(nick.toLowerCase())>=0;
         try{ if(!avaKey&&guessGender(nick)==='f') esMujerB=true; }catch(e){}
-        var borde=esLali||esMujerB?'#ff2fd6':'#00e5ff';
+        var borde=/^suricatah$/i.test(nick)?'#39ff6a':(esLali||esMujerB?'#ff2fd6':'#00e5ff');
         html+='<div class="ri-user"><span class="ri-ava'+(esLali?' ri-lali-ava':'')+'" style="background:linear-gradient(135deg,'+col+'66,#14142a);border:2px solid '+borde+';box-shadow:0 0 10px '+borde+'">'+cara+'</span><span>'+nick.replace(/</g,'&lt;')+'</span><span>'+bandera(cc)+'</span><span class="ri-dot"></span></div>';
       }
       Object.keys(humanos).forEach(function(k){ if(humanos[k]) fila(humanos[k].nick,'🙂',humanos[k].pais,humanos[k].ava); });
@@ -886,7 +886,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
         else ava.innerHTML='<img src="'+avatarIlustrado(nick)+'">';
         var esMujerM=MUJERES.indexOf(nick.toLowerCase())>=0;
         try{ if(guessGender(nick)==='f') esMujerM=true; }catch(e){}
-        var bordeM=esMujerM?'#ff2fd6':'#00e5ff';
+        var bordeM=/^suricatah$/i.test(nick)?'#39ff6a':(esMujerM?'#ff2fd6':'#00e5ff');
         ava.style.border='2px solid '+bordeM; ava.style.boxShadow='0 0 10px '+bordeM;
         div.dataset.riAva='1';
       });
