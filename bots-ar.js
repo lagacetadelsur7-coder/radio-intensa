@@ -849,7 +849,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       var lista=document.getElementById('ri-conectados-lista'); if(!lista) return;
       var vistos={}, html='', n=0;
       function bandera(cc){ if(!cc||cc.length!==2) return ''; return '<img src="https://flagcdn.com/w40/'+cc.toLowerCase()+'.png" alt="'+cc+'" style="width:22px;height:16px;border-radius:3px;vertical-align:middle">'; }
-      function fila(nick,ava,pais){
+      function fila(nick,ava,pais,avaKey){
         var k=nick.toLowerCase(); if(vistos[k]) return; vistos[k]=1; n++;
         var PAL=["#ff6ec7","#39ff6a","#00e5ff","#ff7a1a","#b78bff","#ffd23f","#ff5d5d","#6ab8ff","#4dff88","#ff2fd6","#7df9ff","#ff8ac2","#ffd166","#c39bff","#ff70a6","#ee334e"];
         var h=7; for(var i=0;i<nick.length;i++){ h=(h*131+nick.charCodeAt(i))>>>0; }
@@ -858,12 +858,12 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
         var cara=ava; try{ cara=faceFor(nick, guessGender(nick)); }catch(e){}
         if(/^suricatah$/i.test(nick)) cara='<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Meerkat_%28Suricata_suricatta%29_Tswalu.jpg/250px-Meerkat_%28Suricata_suricatta%29_Tswalu.jpg">';
         else if(!esLali&&!esCesar&&nick!=="Radio Intensa"){
-          cara='<img src="'+avatarIlustrado(nick)+'">';
+          cara='<img src="'+(avaKey&&AVATARES[avaKey]?AVATARES[avaKey]:avatarIlustrado(nick))+'">';
         }
         var cc=pais||(esLali||esCesar?'AR':'');
         html+='<div class="ri-user"><span class="ri-ava'+(esLali?' ri-lali-ava':'')+'" style="background:linear-gradient(135deg,'+col+'66,#14142a)">'+cara+'</span><span>'+nick.replace(/</g,'&lt;')+'</span><span>'+bandera(cc)+'</span><span class="ri-dot"></span></div>';
       }
-      Object.keys(humanos).forEach(function(k){ if(humanos[k]) fila(humanos[k].nick,'🙂',humanos[k].pais); });
+      Object.keys(humanos).forEach(function(k){ if(humanos[k]) fila(humanos[k].nick,'🙂',humanos[k].pais,humanos[k].ava); });
       BOTS.slice().reverse().forEach(function(b){ fila(b[0],'🙂',b[1]); });
       lista.innerHTML=html;
       var c=document.getElementById('ri-conectados-n'); if(c) c.textContent=n;
@@ -875,7 +875,10 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
         var nickEl=div.querySelector('.nick'); var ava=div.querySelector('.ava');
         if(!nickEl||!ava) return;
         var nick=nickEl.textContent.replace(/[💖♠]/g,'').replace(/\d{1,2}:\d{2}.*$/,'').trim();
-        if(!nick||/^lali$/i.test(nick)||/^c[e\u00E9]sar$/i.test(nick)||nick==='Radio Intensa') { div.dataset.riAva='1'; return; }
+        var propio=''; try{ propio=document.getElementById('nick').value.trim(); }catch(e){}
+        if(!nick||nick===propio||/^lali$/i.test(nick)||/^c[e\u00E9]sar$/i.test(nick)||nick==='Radio Intensa') { div.dataset.riAva='1'; return; }
+        var humanoAva=''; Object.keys(humanos).forEach(function(k){ if(humanos[k]&&humanos[k].nick===nick&&humanos[k].ava) humanoAva=humanos[k].ava; });
+        if(humanoAva&&AVATARES[humanoAva]){ ava.innerHTML='<img src="'+AVATARES[humanoAva]+'">'; div.dataset.riAva='1'; return; }
         if(/^suricatah$/i.test(nick)) ava.innerHTML='<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Meerkat_%28Suricata_suricatta%29_Tswalu.jpg/250px-Meerkat_%28Suricata_suricatta%29_Tswalu.jpg">';
         else ava.innerHTML='<img src="'+avatarIlustrado(nick)+'">';
         div.dataset.riAva='1';
@@ -892,7 +895,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
         el.querySelectorAll('.pk-f').forEach(function(sp){
           sp.onclick=function(){
             try{ myFace='<img src="'+AVATARES[sp.getAttribute('data-f')]+'">'; myGender=g;
-              localStorage.setItem('ri_face',myFace); localStorage.setItem('ri_gender',g); }catch(e){}
+              localStorage.setItem('ri_face',myFace); localStorage.setItem('ri_gender',g); localStorage.setItem('ri_ava_key',sp.getAttribute('data-f')); }catch(e){}
             el.querySelectorAll('.pk-f').forEach(function(x){x.classList.remove('sel');}); sp.classList.add('sel');
             setTimeout(function(){ el.style.display='none'; },350);
           };
@@ -919,14 +922,14 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       function miNick(){ var i=document.getElementById('nick'); return i?i.value.trim():''; }
       ch.on('presence',{event:'sync'},function(){
         var estado=ch.presenceState(); humanos={};
-        Object.keys(estado).forEach(function(k){ var arr=estado[k]; if(arr&&arr[0]&&arr[0].nick) humanos[k]={nick:arr[0].nick,pais:arr[0].pais||''}; });
+        Object.keys(estado).forEach(function(k){ var arr=estado[k]; if(arr&&arr[0]&&arr[0].nick) humanos[k]={nick:arr[0].nick,pais:arr[0].pais||'',ava:arr[0].ava||''}; });
         render();
       });
       var miPais='';
-      try{ fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(d){ if(d&&d.country_code){ miPais=d.country_code; try{ch.track({nick:miNick(),pais:miPais});}catch(e){} } }).catch(function(){}); }catch(e){}
-      ch.subscribe(function(status){ if(status==='SUBSCRIBED'){ ch.track({nick:miNick(),pais:miPais}); } });
+      try{ fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(d){ if(d&&d.country_code){ miPais=d.country_code; try{ch.track({nick:miNick(),pais:miPais,ava:(function(){try{return localStorage.getItem('ri_ava_key')||'';}catch(e){return '';}})()});}catch(e){} } }).catch(function(){}); }catch(e){}
+      ch.subscribe(function(status){ if(status==='SUBSCRIBED'){ ch.track({nick:miNick(),pais:miPais,ava:(function(){try{return localStorage.getItem('ri_ava_key')||'';}catch(e){return '';}})()}); } });
       var inp=document.getElementById('nick');
-      if(inp){ var t=null; inp.addEventListener('input',function(){ clearTimeout(t); t=setTimeout(function(){ try{ch.track({nick:miNick(),pais:miPais});}catch(e){} },800); }); }
+      if(inp){ var t=null; inp.addEventListener('input',function(){ clearTimeout(t); t=setTimeout(function(){ try{ch.track({nick:miNick(),pais:miPais,ava:(function(){try{return localStorage.getItem('ri_ava_key')||'';}catch(e){return '';}})()});}catch(e){} },800); }); }
     }catch(e){}
   }catch(e){}
 })();
