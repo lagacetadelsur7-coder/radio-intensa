@@ -929,7 +929,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
         document.querySelectorAll('#messages .msg').forEach(function(div){
           var nickEl=div.querySelector('.nick'); if(!nickEl) return;
           var nick=nickEl.textContent.replace(/[💖♠]/g,'').replace(/\d{1,2}:\d{2}.*$/,'').trim();
-          var texto=div.textContent;
+          var texto=div.textContent+div.innerHTML;
           ocultos.forEach(function(o){
             if(o.nick&&nick.toLowerCase()!==o.nick.toLowerCase()) return;
             if(o.texto&&texto.indexOf(o.texto)<0) return;
