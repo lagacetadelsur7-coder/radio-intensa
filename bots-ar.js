@@ -782,12 +782,15 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
             var ava=div.querySelector('.ava');
             var clase=esL?'ri-lali-ava':'ri-cesar-ava';
             if(ava&&!ava.classList.contains(clase)){
-              ava.classList.add(clase); ava.style.position='relative'; ava.style.overflow='visible';
+              ava.classList.add(clase);
+              var wrap=document.createElement('span');
+              wrap.style.cssText='position:relative;display:inline-flex;flex:none';
+              ava.parentNode.insertBefore(wrap,ava); wrap.appendChild(ava);
               ['ri-d1','ri-d2','ri-d3'].forEach(function(c){
                 var sp=document.createElement('span');
                 sp.className='ri-destello '+c; sp.textContent=esC?'\u2660':'\u2728';
-                if(esC){ sp.style.color='#00e5ff'; }
-                ava.appendChild(sp);
+                sp.style.cssText='position:absolute;z-index:5;pointer-events:none;animation:riDestello 1.2s ease-in-out infinite alternate;'+(esC?'color:#00e5ff;text-shadow:0 0 8px #00e5ff,0 0 14px #ff2fd6':'text-shadow:0 0 8px #ff2fd6,0 0 14px #00e5ff');
+                wrap.appendChild(sp);
               });
             }
           }
