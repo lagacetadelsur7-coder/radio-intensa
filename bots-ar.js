@@ -878,6 +878,8 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       msgsEl.addEventListener('scroll',syncBar); syncBar(); setInterval(syncBar,800);
       [300,900,1800,3200].forEach(function(t){ setTimeout(function(){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); },t); });
       var stk=document.getElementById('stkBtn'); if(stk) stk.remove();
+      var sb2=document.getElementById('sendBtn');
+      if(sb2) sb2.addEventListener('click',function(){ [200,600,1200].forEach(function(t){ setTimeout(function(){ msgsEl.scrollTop=msgsEl.scrollHeight; },t); }); });
       ['msgInput','nick'].forEach(function(id){
         var inp=document.getElementById(id);
         if(!inp) return;
