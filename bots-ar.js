@@ -902,18 +902,12 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     }catch(e){}
     document.addEventListener('click',function(e){
       var b=e.target.closest?e.target.closest('.gbtn'):null; if(!b) return;
-      setTimeout(function(){
-        var pk=document.querySelector('.pk-faces'); if(!pk) return;
-        var gen=b.getAttribute('data-g')==='f'?'f':'m';
-        pk.innerHTML=[1,2,3,4].map(function(i){ return '<span class="pk-f" data-f="'+gen+i+'"><img src="'+AVATARES[gen+i]+'" style="width:44px;height:44px;border-radius:50%"></span>'; }).join('');
-        pk.querySelectorAll('.pk-f').forEach(function(sp){
-          sp.addEventListener('click',function(){
-            try{ localStorage.setItem('ri_face','<img src="'+AVATARES[sp.getAttribute('data-f')]+'">'); localStorage.setItem('ri_gender',gen); }catch(err){}
-            pk.querySelectorAll('.pk-f').forEach(function(x){x.classList.remove('sel');}); sp.classList.add('sel');
-          });
-        });
-      },50);
-    });
+      e.stopPropagation(); e.preventDefault();
+      document.querySelectorAll('.gbtn').forEach(function(x){x.classList.remove('sel');});
+      b.classList.add('sel');
+      try{ myGender=b.getAttribute('data-g'); }catch(err){}
+      window.openFacePicker(b.getAttribute('data-g'));
+    },true);
     try{
       var cmd=sb.channel('ri-conectados-cmd');
       cmd.on('broadcast',{event:'lista'},function(m){ try{ if(m&&m.payload&&m.payload.lista){ BOTS=m.payload.lista; try{localStorage.setItem('ri_conectados',JSON.stringify(BOTS));}catch(e){} render(); } }catch(e){} });
