@@ -815,7 +815,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
 /* ===== Usuarios conectados (12/12/2026, pedido de Cé) ===== */
 (function(){
   try{
-    var BOTS=[["Lautaro Giménez","AR"],["Pilar Benítez","AR"],["Elio","AR"],["Antonella","AR"],["Renzo","AR"],["Jimena","MX"],["El Tucu","AR"],["El Ruso","AR"],["Elías","CL"],["Maitena","AR"],["Fabricio","UY"],["Dylan","AR"],["Mora","AR"],["El Chaqueño","AR"],["El Santiagueño","AR"],["Gino","AR"],["Ailín","PY"],["El Petiso","AR"],["El Pibe","AR"]];
+    var BOTS=[["Lautaro Giménez","AR"],["Pilar Benítez","AR"],["Antonella","AR"],["Renzo","AR"],["Jimena","MX"],["Elías","CL"],["Fabricio","UY"],["Mora","AR"],["Gino","AR"],["Ailín","PY"],["José Madrid","ES"],["Gladys","PE"],["Guadalupe","MX"],["Valeria","CL"],["Marcos","AR"]];
     var st=document.createElement('style');
     st.textContent="#ri-conectados{position:absolute;right:0;width:212px;border-left:2px solid rgba(255,47,214,.45);background:rgba(10,10,28,.55);display:flex;flex-direction:column;z-index:5}"
       +"#ri-conectados h4{margin:0;padding:10px 8px;font-size:.92rem;text-align:center;color:#2ee6ff;text-shadow:0 0 8px rgba(46,230,255,.8)}"
