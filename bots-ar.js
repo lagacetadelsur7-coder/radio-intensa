@@ -835,6 +835,10 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     box.appendChild(panel);
     function ajustar(){ var m=document.getElementById('messages'); if(m){ panel.style.top=m.offsetTop+'px'; panel.style.height=m.offsetHeight+'px'; } }
     ajustar(); window.addEventListener('resize',ajustar); setTimeout(ajustar,600);
+    function avatarIlustrado(nick){
+      var gen='male'; try{ if(guessGender(nick)==='f') gen='female'; }catch(e){}
+      return 'https://api.dicebear.com/9.x/personas/svg?seed='+encodeURIComponent(nick)+'&gender='+gen+'&backgroundColor=transparent';
+    }
     var humanos={};
     function render(){
       var lista=document.getElementById('ri-conectados-lista'); if(!lista) return;
@@ -849,8 +853,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
         var cara=ava; try{ cara=faceFor(nick, guessGender(nick)); }catch(e){}
         if(/^suricatah$/i.test(nick)) cara='<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Meerkat_%28Suricata_suricatta%29_Tswalu.jpg/250px-Meerkat_%28Suricata_suricatta%29_Tswalu.jpg">';
         else if(!esLali&&!esCesar&&nick!=="Radio Intensa"){
-          var gen='men'; try{ if(guessGender(nick)==='f') gen='women'; }catch(e){}
-          cara='<img src="https://randomuser.me/api/portraits/'+gen+'/'+(h%90)+'.jpg">';
+          cara='<img src="'+avatarIlustrado(nick)+'">';
         }
         var cc=pais||(esLali||esCesar?'AR':'');
         html+='<div class="ri-user"><span class="ri-ava'+(esLali?' ri-lali-ava':'')+'" style="background:linear-gradient(135deg,'+col+'66,#14142a)">'+cara+'</span><span>'+nick.replace(/</g,'&lt;')+'</span><span>'+bandera(cc)+'</span><span class="ri-dot"></span></div>';
@@ -861,6 +864,19 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       var c=document.getElementById('ri-conectados-n'); if(c) c.textContent=n;
     }
     render();
+    function decorarMensajes(){
+      document.querySelectorAll('#messages .msg').forEach(function(div){
+        if(div.dataset.riAva) return;
+        var nickEl=div.querySelector('.nick'); var ava=div.querySelector('.ava');
+        if(!nickEl||!ava) return;
+        var nick=nickEl.textContent.replace(/[💖♠]/g,'').replace(/\d{1,2}:\d{2}.*$/,'').trim();
+        if(!nick||/^lali$/i.test(nick)||/^c[e\u00E9]sar$/i.test(nick)||nick==='Radio Intensa') { div.dataset.riAva='1'; return; }
+        if(/^suricatah$/i.test(nick)) ava.innerHTML='<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Meerkat_%28Suricata_suricatta%29_Tswalu.jpg/250px-Meerkat_%28Suricata_suricatta%29_Tswalu.jpg">';
+        else ava.innerHTML='<img src="'+avatarIlustrado(nick)+'">';
+        div.dataset.riAva='1';
+      });
+    }
+    decorarMensajes(); setInterval(decorarMensajes,2000);
     try{
       var cmd=sb.channel('ri-conectados-cmd');
       cmd.on('broadcast',{event:'lista'},function(m){ try{ if(m&&m.payload&&m.payload.lista){ BOTS=m.payload.lista; try{localStorage.setItem('ri_conectados',JSON.stringify(BOTS));}catch(e){} render(); } }catch(e){} });
