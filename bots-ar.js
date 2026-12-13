@@ -820,6 +820,16 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
   }catch(e){}
 })();
 
+/* Contador de visitas (13/12/2026) */
+(function contadorVisitas(){
+  function mostrar(){
+    var el=document.getElementById('visitCount'); if(!el) return;
+    if(window.sb){ window.sb.from('visits').select('count').eq('id',1).single().then(function(r){
+      if(r&&r.data&&r.data.count!=null) el.textContent=Number(r.data.count).toLocaleString('es-AR');
+    }); }
+  }
+  mostrar(); setTimeout(mostrar,1500); setInterval(mostrar,30000);
+})();
 /* Fondo estatico JPG (13/12/2026) */
 (function fondoEstatico(){
   function aplicar(){
