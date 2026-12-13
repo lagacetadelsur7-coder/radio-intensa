@@ -876,7 +876,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
         mthumb.style.height=th+'px'; mthumb.style.top=(maxTop*prog)+'px';
       }
       msgsEl.addEventListener('scroll',syncBar); syncBar(); setInterval(syncBar,800);
-      [300,900,1800,3200].forEach(function(t){ setTimeout(function(){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); },t); });
+      [300,900,1800,3200,5000,8000].forEach(function(t){ setTimeout(function(){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); },t); });
       var stk=document.getElementById('stkBtn'); if(stk) stk.remove();
       var sb2=document.getElementById('sendBtn');
       if(sb2) sb2.addEventListener('click',function(){ [200,600,1200].forEach(function(t){ setTimeout(function(){ msgsEl.scrollTop=msgsEl.scrollHeight; },t); }); });
