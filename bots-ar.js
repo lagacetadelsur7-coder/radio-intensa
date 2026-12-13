@@ -768,7 +768,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       div.appendChild(b);
     }
     function decorateAll(){
-      document.querySelectorAll('#messages .msg').forEach(function(div){ if(window.OCULTAR_HASTA&&div.dataset.mid&&+div.dataset.mid<=window.OCULTAR_HASTA){ div.style.display='none'; div.dataset.riOculto='1'; return; } if(!div.dataset.riOculto) div.style.display='flex';
+      document.querySelectorAll('#messages .msg').forEach(function(div){ if(div.textContent.indexOf('__borrado__')>=0){ div.style.display='none'; div.dataset.riOculto='1'; return; } if(window.OCULTAR_HASTA&&div.dataset.mid&&+div.dataset.mid<=window.OCULTAR_HASTA){ div.style.display='none'; div.dataset.riOculto='1'; return; } if(!div.dataset.riOculto) div.style.display='flex';
         decorate(div);
         try{
           var nickEl=div.querySelector('.nick');
