@@ -835,9 +835,13 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     box.appendChild(panel);
     function ajustar(){ var m=document.getElementById('messages'); if(m){ panel.style.top=m.offsetTop+'px'; panel.style.height=m.offsetHeight+'px'; } }
     ajustar(); window.addEventListener('resize',ajustar); setTimeout(ajustar,600);
+    var MUJERES=['pilar benítez','antonella','jimena','gladys','guadalupe','valeria','ximeña','ximena','carmen','paula','la colo','mariana','sofía','isabel','beatriz','teresa','maitena','mora','ailín','romina','susana','nélide','nélida','yarelis','camila','maría','laura','ana','lucía','fernanda','elena','alicia','silvy','norma','zoe','patricia'];
     function avatarIlustrado(nick){
-      var gen='male'; try{ if(guessGender(nick)==='f') gen='female'; }catch(e){}
-      return 'https://api.dicebear.com/9.x/personas/svg?seed='+encodeURIComponent(nick)+'&gender='+gen+'&backgroundColor=transparent';
+      var n=String(nick||'').toLowerCase();
+      var esMujer=MUJERES.indexOf(n)>=0;
+      if(!esMujer){ try{ esMujer=(guessGender(nick)==='f'); }catch(e){} }
+      var estilo=esMujer?'lorelei':'micah';
+      return 'https://api.dicebear.com/9.x/'+estilo+'/svg?seed='+encodeURIComponent(nick)+'&backgroundColor=transparent';
     }
     var humanos={};
     function render(){
