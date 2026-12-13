@@ -878,6 +878,16 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       msgsEl.addEventListener('scroll',syncBar); syncBar(); setInterval(syncBar,800);
       [300,900,1800,3200].forEach(function(t){ setTimeout(function(){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); },t); });
       var stk=document.getElementById('stkBtn'); if(stk) stk.remove();
+      ['msgInput','nick'].forEach(function(id){
+        var inp=document.getElementById(id);
+        if(!inp) return;
+        inp.addEventListener('focus',function(){
+          var y=window.scrollY;
+          setTimeout(function(){ window.scrollTo(0,y); msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); },60);
+          setTimeout(function(){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); },350);
+        });
+        inp.addEventListener('input',function(){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); });
+      });
       var drag=null;
       mthumb.addEventListener('mousedown',function(e){ drag={y:e.clientY,top:msgsEl.scrollTop}; e.preventDefault(); });
       document.addEventListener('mousemove',function(e){
