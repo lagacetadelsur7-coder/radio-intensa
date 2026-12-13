@@ -883,6 +883,24 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     }
     decorarMensajes(); setInterval(decorarMensajes,2000);
     try{
+      window.openFacePicker=function(g){
+        var el=document.getElementById('facePicker'); if(!el) return;
+        if(el.style.display==='block'&&el.dataset.g===g){ el.style.display='none'; return; }
+        el.dataset.g=g;
+        el.innerHTML='<div class="fp-title">'+(g==='f'?'Elegí tu carita 👧':'Elegí tu carita 👦')+'</div><div class="pk-grid">'
+          +[1,2,3,4].map(function(i){ var k=g+i; return '<span class="pk-f" data-f="'+k+'"><img src="'+AVATARES[k]+'" style="width:52px;height:52px;border-radius:50%"></span>'; }).join('')+'</div>';
+        el.querySelectorAll('.pk-f').forEach(function(sp){
+          sp.onclick=function(){
+            try{ myFace='<img src="'+AVATARES[sp.getAttribute('data-f')]+'">'; myGender=g;
+              localStorage.setItem('ri_face',myFace); localStorage.setItem('ri_gender',g); }catch(e){}
+            el.querySelectorAll('.pk-f').forEach(function(x){x.classList.remove('sel');}); sp.classList.add('sel');
+            setTimeout(function(){ el.style.display='none'; },350);
+          };
+        });
+        el.style.display='block';
+      };
+    }catch(e){}
+    try{
       var nickInp=document.getElementById('nick');
       if(nickInp&&!document.getElementById('ri-avatares-pick')){
         var pick=document.createElement('div'); pick.id='ri-avatares-pick';
