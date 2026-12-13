@@ -907,6 +907,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
         var esLali=/^lali$/i.test(nick), esCesar=/^c[e\u00E9]sar$/i.test(nick);
         var col=esLali?"#ff6ec7":esCesar?"#4dd8ff":(nick==="Radio Intensa"?"#ff2fd6":PAL[h%PAL.length]);
         var cara=ava; try{ cara=faceFor(nick, guessGender(nick)); }catch(e){}
+        if(esCesar) cara='🃏';
         if(/^suricatah$/i.test(nick)) cara='<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Meerkat_%28Suricata_suricatta%29_Tswalu.jpg/250px-Meerkat_%28Suricata_suricatta%29_Tswalu.jpg">';
         else if(!esLali&&!esCesar&&nick!=="Radio Intensa"){
           cara='<img src="'+(avaKey&&AVATARES[avaKey]?AVATARES[avaKey]:avatarIlustrado(nick))+'">';
