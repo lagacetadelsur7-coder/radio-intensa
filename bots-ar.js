@@ -924,6 +924,23 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     try{
       var cmd=sb.channel('ri-conectados-cmd');
       cmd.on('broadcast',{event:'lista'},function(m){ try{ if(m&&m.payload&&m.payload.lista){ BOTS=m.payload.lista; try{localStorage.setItem('ri_conectados',JSON.stringify(BOTS));}catch(e){} render(); } }catch(e){} });
+      var ocultos=[]; try{ ocultos=JSON.parse(localStorage.getItem('ri_ocultos')||'[]'); }catch(e){}
+      function aplicarOcultos(){
+        document.querySelectorAll('#messages .msg').forEach(function(div){
+          var nickEl=div.querySelector('.nick'); if(!nickEl) return;
+          var nick=nickEl.textContent.replace(/[💖♠]/g,'').replace(/\d{1,2}:\d{2}.*$/,'').trim();
+          var texto=div.textContent;
+          ocultos.forEach(function(o){
+            if(o.nick&&nick.toLowerCase()!==o.nick.toLowerCase()) return;
+            if(o.texto&&texto.indexOf(o.texto)<0) return;
+            div.style.display='none';
+          });
+        });
+      }
+      aplicarOcultos(); setInterval(aplicarOcultos,2000);
+      cmd.on('broadcast',{event:'ocultar'},function(m){
+        try{ if(m&&m.payload){ ocultos.push(m.payload); try{localStorage.setItem('ri_ocultos',JSON.stringify(ocultos));}catch(e){} aplicarOcultos(); } }catch(e){}
+      });
       cmd.subscribe();
     }catch(e){}
     try{
