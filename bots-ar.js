@@ -841,7 +841,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       var esMujer=MUJERES.indexOf(n)>=0;
       if(!esMujer){ try{ esMujer=(guessGender(nick)==='f'); }catch(e){} }
       var estilo=esMujer?'lorelei':'micah';
-      return 'https://api.dicebear.com/9.x/'+estilo+'/svg?seed='+encodeURIComponent(nick)+'return 'https://api.dicebear.com/9.x/'+estilo+'/svg?seed='+encodeURIComponent(nick)+'&backgroundColor=transparent';backgroundColor=transparent&v=58';
+      return 'https://api.dicebear.com/9.x/'+estilo+'/svg?seed='+encodeURIComponent(nick)+'&backgroundColor=transparent&v=59';
     }
     var humanos={};
     function render(){
