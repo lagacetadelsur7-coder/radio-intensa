@@ -773,15 +773,20 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
         try{
           var nickEl=div.querySelector('.nick');
           var nick=nickEl&&nickEl.childNodes.length?nickEl.childNodes[0].textContent.trim():'';
-          if(/^lali$/i.test(nick)){
+          var esL=/^lali$/i.test(nick), esC=/^c[e\u00E9]sar$/i.test(nick);
+          if(esL){
             var bodyEl=div.querySelector('.mbody > div:last-child');
             if(bodyEl) bodyEl.classList.add('ri-lali-texto');
+          }
+          if(esL||esC){
             var ava=div.querySelector('.ava');
-            if(ava&&!ava.classList.contains('ri-lali-ava')){
-              ava.classList.add('ri-lali-ava');
+            var clase=esL?'ri-lali-ava':'ri-cesar-ava';
+            if(ava&&!ava.classList.contains(clase)){
+              ava.classList.add(clase); ava.style.position='relative'; ava.style.overflow='visible';
               ['ri-d1','ri-d2','ri-d3'].forEach(function(c){
                 var sp=document.createElement('span');
-                sp.className='ri-destello '+c; sp.textContent=/^c[e\u00E9]sar$/i.test(nick)?'\u2660':'\u2728'; if(/^c[e\u00E9]sar$/i.test(nick)){ sp.style.color='#00e5ff'; }
+                sp.className='ri-destello '+c; sp.textContent=esC?'\u2660':'\u2728';
+                if(esC){ sp.style.color='#00e5ff'; }
                 ava.appendChild(sp);
               });
             }
