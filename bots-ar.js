@@ -897,7 +897,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
             try{ myFace='<img src="'+AVATARES[sp.getAttribute('data-f')]+'">'; myGender=g;
               localStorage.setItem('ri_face',myFace); localStorage.setItem('ri_gender',g); localStorage.setItem('ri_ava_key',sp.getAttribute('data-f')); }catch(e){}
             el.querySelectorAll('.pk-f').forEach(function(x){x.classList.remove('sel');}); sp.classList.add('sel');
-            setTimeout(function(){ el.style.display='none'; },350);
+            setTimeout(function(){ el.style.display='none'; },350); try{ if(window.__riRetrack) window.__riRetrack(); }catch(e){}
           };
         });
         el.style.display='block';
@@ -928,6 +928,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       var miPais='';
       try{ fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(d){ if(d&&d.country_code){ miPais=d.country_code; try{ch.track({nick:miNick(),pais:miPais,ava:(function(){try{return localStorage.getItem('ri_ava_key')||'';}catch(e){return '';}})()});}catch(e){} } }).catch(function(){}); }catch(e){}
       ch.subscribe(function(status){ if(status==='SUBSCRIBED'){ ch.track({nick:miNick(),pais:miPais,ava:(function(){try{return localStorage.getItem('ri_ava_key')||'';}catch(e){return '';}})()}); } });
+      window.__riRetrack=function(){ try{ ch.track({nick:miNick(),pais:miPais,ava:(function(){try{return localStorage.getItem('ri_ava_key')||'';}catch(e){return '';}})()}); }catch(e){} };
       var inp=document.getElementById('nick');
       if(inp){ var t=null; inp.addEventListener('input',function(){ clearTimeout(t); t=setTimeout(function(){ try{ch.track({nick:miNick(),pais:miPais,ava:(function(){try{return localStorage.getItem('ri_ava_key')||'';}catch(e){return '';}})()});}catch(e){} },800); }); }
     }catch(e){}
