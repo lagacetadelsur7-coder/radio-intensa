@@ -877,6 +877,17 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       }
       msgsEl.addEventListener('scroll',syncBar); syncBar(); setInterval(syncBar,800);
       [300,900,1800,3200].forEach(function(t){ setTimeout(function(){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); },t); });
+      var leyendoArriba=false;
+      msgsEl.addEventListener('scroll',function(){
+        var dist=msgsEl.scrollHeight-msgsEl.scrollTop-msgsEl.clientHeight;
+        leyendoArriba=dist>120;
+      });
+      new MutationObserver(function(){
+        if(!leyendoArriba){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); }
+      }).observe(msgsEl,{childList:true});
+      var sendBtn=document.getElementById('sendBtn');
+      if(sendBtn) sendBtn.addEventListener('click',function(){ leyendoArriba=false; setTimeout(function(){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); },350); });
+      var stk=document.getElementById('stkBtn'); if(stk) stk.remove();
       var drag=null;
       mthumb.addEventListener('mousedown',function(e){ drag={y:e.clientY,top:msgsEl.scrollTop}; e.preventDefault(); });
       document.addEventListener('mousemove',function(e){
