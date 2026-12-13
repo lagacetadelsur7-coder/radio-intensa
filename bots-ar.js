@@ -811,3 +811,52 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     }
   }catch(e){}
 })();
+
+/* ===== Usuarios conectados (12/12/2026, pedido de Cé) ===== */
+(function(){
+  try{
+    var BOTS=[["Marcos","🧔"],["La Colo","👩‍🦰"],["José Madrid","👨"],["Paula","👩"],["El Pela","🧑‍🦲"],["Gladys","👵"],["Don Anselmo","👴"],["Gastón","🧑"],["Mariana","👩‍🦱"],["Óscar","👨‍🦱"],["Guadalupe","👧"],["Ximena","👩‍🦳"],["Valeria","💁‍♀️"],["Marta López","👩‍🦰"],["Don Tito","🧓"],["Romina","👱‍♀️"],["Facundo","🧔‍♂️"],["Susana","👩‍🦲"],["El Cholo","🧢"],["Nélida","👵🏻"],["Yarelis","💃"],["Roberto","👨‍🦳"],["Camila","👱‍♀️"]];
+    var st=document.createElement('style');
+    st.textContent="#ri-conectados{position:absolute;top:0;right:0;bottom:0;width:168px;border-left:2px solid rgba(255,47,214,.45);background:rgba(10,10,28,.55);display:flex;flex-direction:column;z-index:5}"
+      +"#ri-conectados h4{margin:0;padding:10px 8px;font-size:.92rem;text-align:center;color:#2ee6ff;text-shadow:0 0 8px rgba(46,230,255,.8)}"
+      +"#ri-conectados .ri-lista{overflow-y:auto;padding:0 8px 10px;display:flex;flex-direction:column;gap:7px}"
+      +"#ri-conectados .ri-user{display:flex;align-items:center;gap:7px;font-size:.9rem;font-weight:700}"
+      +"#ri-conectados .ri-ava{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ff2fd6,#00e5ff);display:flex;align-items:center;justify-content:center;font-size:1rem;flex:0 0 auto}"
+      +"#ri-conectados .ri-dot{width:9px;height:9px;border-radius:50%;background:#39ff6a;box-shadow:0 0 7px #39ff6a;flex:0 0 auto}"
+      +"#messages{padding-right:182px}"
+      +"@media(max-width:640px){#ri-conectados{width:118px}#messages{padding-right:130px}#ri-conectados .ri-user{font-size:.78rem}}";
+    document.head.appendChild(st);
+    var box=document.querySelector('.chat-box');
+    if(!box||document.getElementById('ri-conectados')) return;
+    var panel=document.createElement('div'); panel.id='ri-conectados';
+    panel.innerHTML='<h4>Usuarios conectados (<span id="ri-conectados-n">0</span>)</h4><div class="ri-lista" id="ri-conectados-lista"></div>';
+    box.appendChild(panel);
+    var humanos={};
+    function render(){
+      var lista=document.getElementById('ri-conectados-lista'); if(!lista) return;
+      var vistos={}, html='', n=0;
+      function fila(nick,ava){
+        var k=nick.toLowerCase(); if(vistos[k]) return; vistos[k]=1; n++;
+        html+='<div class="ri-user"><span class="ri-ava">'+ava+'</span><span>'+nick.replace(/</g,'&lt;')+'</span><span class="ri-dot"></span></div>';
+      }
+      Object.keys(humanos).forEach(function(k){ if(humanos[k]) fila(humanos[k],'🙂'); });
+      BOTS.forEach(function(b){ fila(b[0],b[1]); });
+      lista.innerHTML=html;
+      var c=document.getElementById('ri-conectados-n'); if(c) c.textContent=n;
+    }
+    render();
+    try{
+      var miId='u'+Math.random().toString(36).slice(2,10);
+      var ch=sb.channel('ri-presencia',{config:{presence:{key:miId}}});
+      function miNick(){ var i=document.getElementById('nick'); return i?i.value.trim():''; }
+      ch.on('presence',{event:'sync'},function(){
+        var estado=ch.presenceState(); humanos={};
+        Object.keys(estado).forEach(function(k){ var arr=estado[k]; if(arr&&arr[0]&&arr[0].nick) humanos[k]=arr[0].nick; });
+        render();
+      });
+      ch.subscribe(function(status){ if(status==='SUBSCRIBED'){ ch.track({nick:miNick()}); } });
+      var inp=document.getElementById('nick');
+      if(inp){ var t=null; inp.addEventListener('input',function(){ clearTimeout(t); t=setTimeout(function(){ try{ch.track({nick:miNick()});}catch(e){} },800); }); }
+    }catch(e){}
+  }catch(e){}
+})();
