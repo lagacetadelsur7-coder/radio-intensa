@@ -886,9 +886,10 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
           },60);
         },{passive:true});
       });
-      setInterval(function(){
-        if(!leyendoArriba){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); }
-      },300);
+      msgsEl.addEventListener('scroll',function(){
+        var dist=msgsEl.scrollHeight-msgsEl.scrollTop-msgsEl.clientHeight;
+        if(dist<40) leyendoArriba=false;
+      });
       new MutationObserver(function(){
         if(!leyendoArriba){ msgsEl.scrollTop=msgsEl.scrollHeight; syncBar(); }
       }).observe(msgsEl,{childList:true});
