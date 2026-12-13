@@ -1017,7 +1017,14 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     try{
       var miId='u'+Math.random().toString(36).slice(2,10);
       var ch=sb.channel('ri-presencia',{config:{presence:{key:miId}}});
-      function miNick(){ var i=document.getElementById('nick'); return i?i.value.trim():''; }
+      var lkPedido='';
+      function miNick(){ var i=document.getElementById('nick'); var n=i?i.value.trim():'';
+        if(/^lali$/i.test(n)&&!localStorage.getItem('rlo')){
+          if(lkPedido!==n){ lkPedido=n; try{ if(typeof lk==='function') lk(n); }catch(e){} }
+          if(!localStorage.getItem('rlo')) return '';
+        }
+        if(!/^lali$/i.test(n)) lkPedido='';
+        return n; }
       ch.on('presence',{event:'sync'},function(){
         var estado=ch.presenceState(); humanos={};
         Object.keys(estado).forEach(function(k){ var arr=estado[k]; if(arr&&arr[0]&&arr[0].nick) humanos[k]={nick:arr[0].nick,pais:arr[0].pais||'',ava:arr[0].ava||''}; });
