@@ -822,6 +822,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       +"#ri-conectados .ri-lista{overflow-y:auto;padding:0 8px 10px;display:flex;flex-direction:column;gap:7px}"
       +"#ri-conectados .ri-user{display:flex;align-items:center;gap:7px;font-size:.9rem;font-weight:700}"
       +"#ri-conectados .ri-ava{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid rgba(255,255,255,.18);box-shadow:0 2px 8px rgba(0,0,0,.35)}"
+      +"#ri-conectados .ri-ava img{width:100%;height:100%;border-radius:50%}"
       +"#ri-conectados .ri-dot{width:9px;height:9px;border-radius:50%;background:#39ff6a;box-shadow:0 0 7px #39ff6a;flex:0 0 auto}"
       +"#messages{padding-right:226px}"
       +"@media(max-width:640px){#ri-conectados{width:142px}#messages{padding-right:154px}#ri-conectados .ri-user{font-size:.78rem}}";
@@ -839,8 +840,12 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       var vistos={}, html='', n=0;
       function fila(nick,ava){
         var k=nick.toLowerCase(); if(vistos[k]) return; vistos[k]=1; n++;
-        var col='#ff6ec7'; try{ col=colorFor(nick); }catch(e){}
-        html+='<div class="ri-user"><span class="ri-ava" style="background:linear-gradient(135deg,'+col+'66,#14142a)">'+ava+'</span><span>'+nick.replace(/</g,'&lt;')+'</span><span class="ri-dot"></span></div>';
+        var PAL=["#ff6ec7","#39ff6a","#00e5ff","#ff7a1a","#b78bff","#ffd23f","#ff5d5d","#6ab8ff","#4dff88","#ff2fd6","#7df9ff","#ff8ac2","#ffd166","#c39bff","#ff70a6","#ee334e"];
+        var h=7; for(var i=0;i<nick.length;i++){ h=(h*131+nick.charCodeAt(i))>>>0; }
+        var esLali=/^lali$/i.test(nick), esCesar=/^c[e\u00E9]sar$/i.test(nick);
+        var col=esLali?"#ff6ec7":esCesar?"#4dd8ff":(nick==="Radio Intensa"?"#ff2fd6":PAL[h%PAL.length]);
+        var cara=ava; try{ cara=faceFor(nick, guessGender(nick)); }catch(e){}
+        html+='<div class="ri-user"><span class="ri-ava'+(esLali?' ri-lali-ava':'')+'" style="background:linear-gradient(135deg,'+col+'66,#14142a)">'+cara+'</span><span>'+nick.replace(/</g,'&lt;')+'</span><span class="ri-dot"></span></div>';
       }
       Object.keys(humanos).forEach(function(k){ if(humanos[k]) fila(humanos[k],'🙂'); });
       BOTS.forEach(function(b){ fila(b[0],b[1]); });
