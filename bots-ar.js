@@ -827,7 +827,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     try{ var guardada=JSON.parse(localStorage.getItem('ri_conectados')||'null'); if(guardada&&guardada.length) BOTS=guardada; }catch(e){}
     var st=document.createElement('style');
     st.textContent="#ri-conectados{position:absolute;right:0;width:262px;overflow:hidden;border-left:2px solid rgba(255,47,214,.45);background:rgba(10,10,28,.55);display:flex;flex-direction:column;z-index:5}"
-      +"#ri-conectados h4{margin:0;padding:60px 8px 14px;font-size:1.25rem;text-align:center;color:#2ee6ff;text-shadow:0 0 8px rgba(46,230,255,.8)} #ri-conectados .ri-logo{width:130px;height:130px;border-radius:50%;display:block;margin:0 auto 12px;border:3px solid #ff2fd6;box-shadow:0 0 16px #ff2fd6,0 0 28px rgba(0,229,255,.6)}"
+      +"#ri-conectados h4{margin:0;padding:24px 8px 14px;font-size:1.25rem;text-align:center;color:#2ee6ff;text-shadow:0 0 8px rgba(46,230,255,.8)} #ri-conectados .ri-logo{width:170px;height:170px;border-radius:50%;display:block;margin:0 auto 12px;border:3px solid #ff2fd6;box-shadow:0 0 16px #ff2fd6,0 0 28px rgba(0,229,255,.6)}"
       +"#ri-conectados .ri-lista{overflow-y:auto;padding:14px 8px 10px;display:flex;flex-direction:column;gap:7px}"
       +"#ri-conectados .ri-lista{scrollbar-width:auto}"
       +"#ri-conectados .ri-lista::-webkit-scrollbar{width:14px}"
