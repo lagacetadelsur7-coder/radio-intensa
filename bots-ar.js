@@ -900,25 +900,6 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
         el.style.display='block';
       };
     }catch(e){}
-    try{
-      var nickInp=document.getElementById('nick');
-      if(nickInp&&!document.getElementById('ri-avatares-pick')){
-        var pick=document.createElement('div'); pick.id='ri-avatares-pick';
-        pick.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0';
-        ['m1','m2','m3','m4','f1','f2','f3','f4'].forEach(function(k){
-          var im=document.createElement('img'); im.src=AVATARES[k]; im.title=k[0]==='m'?'Hombre':'Mujer';
-          im.style.cssText='width:44px;height:44px;border-radius:50%;cursor:pointer;border:2px solid rgba(255,47,214,.55)';
-          im.onclick=function(){
-            try{ localStorage.setItem('ri_face','<img src="'+AVATARES[k]+'">'); localStorage.setItem('ri_gender',k[0]); }catch(e){}
-            pick.querySelectorAll('img').forEach(function(x){x.style.borderColor='rgba(255,47,214,.55)';});
-            im.style.borderColor='#00e5ff';
-            try{ myFace='<img src="'+AVATARES[k]+'">'; myGender=k[0]; }catch(e){}
-          };
-          pick.appendChild(im);
-        });
-        nickInp.parentNode.insertBefore(pick, nickInp.nextSibling);
-      }
-    }catch(e){}
     document.addEventListener('click',function(e){
       var b=e.target.closest?e.target.closest('.gbtn'):null; if(!b) return;
       setTimeout(function(){
