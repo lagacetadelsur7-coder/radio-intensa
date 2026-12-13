@@ -817,14 +817,14 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
   try{
     var BOTS=[["Marcos","🧔"],["La Colo","👩‍🦰"],["José Madrid","👨"],["Paula","👩"],["El Pela","🧑‍🦲"],["Gladys","👵"],["Don Anselmo","👴"],["Gastón","🧑"],["Mariana","👩‍🦱"],["Óscar","👨‍🦱"],["Guadalupe","👧"],["Ximena","👩‍🦳"],["Valeria","💁‍♀️"],["Marta López","👩‍🦰"],["Don Tito","🧓"],["Romina","👱‍♀️"],["Facundo","🧔‍♂️"],["Susana","👩‍🦲"],["El Cholo","🧢"],["Nélida","👵🏻"],["Yarelis","💃"],["Roberto","👨‍🦳"],["Camila","👱‍♀️"]];
     var st=document.createElement('style');
-    st.textContent="#ri-conectados{position:absolute;right:0;width:168px;border-left:2px solid rgba(255,47,214,.45);background:rgba(10,10,28,.55);display:flex;flex-direction:column;z-index:5}"
+    st.textContent="#ri-conectados{position:absolute;right:0;width:212px;border-left:2px solid rgba(255,47,214,.45);background:rgba(10,10,28,.55);display:flex;flex-direction:column;z-index:5}"
       +"#ri-conectados h4{margin:0;padding:10px 8px;font-size:.92rem;text-align:center;color:#2ee6ff;text-shadow:0 0 8px rgba(46,230,255,.8)}"
       +"#ri-conectados .ri-lista{overflow-y:auto;padding:0 8px 10px;display:flex;flex-direction:column;gap:7px}"
       +"#ri-conectados .ri-user{display:flex;align-items:center;gap:7px;font-size:.9rem;font-weight:700}"
       +"#ri-conectados .ri-ava{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ff2fd6,#00e5ff);display:flex;align-items:center;justify-content:center;font-size:1rem;flex:0 0 auto}"
       +"#ri-conectados .ri-dot{width:9px;height:9px;border-radius:50%;background:#39ff6a;box-shadow:0 0 7px #39ff6a;flex:0 0 auto}"
-      +"#messages{padding-right:182px}"
-      +"@media(max-width:640px){#ri-conectados{width:118px}#messages{padding-right:130px}#ri-conectados .ri-user{font-size:.78rem}}";
+      +"#messages{padding-right:226px}"
+      +"@media(max-width:640px){#ri-conectados{width:142px}#messages{padding-right:154px}#ri-conectados .ri-user{font-size:.78rem}}";
     document.head.appendChild(st);
     var box=document.querySelector('.chat-box');
     if(!box||document.getElementById('ri-conectados')) return;
