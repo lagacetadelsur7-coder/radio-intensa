@@ -856,6 +856,11 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     }
     render();
     try{
+      var cmd=sb.channel('ri-conectados-cmd');
+      cmd.on('broadcast',{event:'lista'},function(m){ try{ if(m&&m.payload&&m.payload.lista){ BOTS=m.payload.lista; render(); } }catch(e){} });
+      cmd.subscribe();
+    }catch(e){}
+    try{
       var miId='u'+Math.random().toString(36).slice(2,10);
       var ch=sb.channel('ri-presencia',{config:{presence:{key:miId}}});
       function miNick(){ var i=document.getElementById('nick'); return i?i.value.trim():''; }
