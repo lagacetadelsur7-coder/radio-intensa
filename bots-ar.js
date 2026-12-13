@@ -986,6 +986,19 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
         });
       }
       aplicarOcultos(); setInterval(aplicarOcultos,2000);
+      function leerBorrados(){
+        try{ sb.from('messages').select('text').eq('nick','__borrado__').limit(500).then(function(r){
+          if(r&&r.data){ var ids=r.data.map(function(x){return +x.text;});
+            try{ localStorage.setItem('ri_ocultos_id',JSON.stringify(ids)); }catch(e){}
+            document.querySelectorAll('#messages .msg').forEach(function(d){
+              var nickEl=d.querySelector('.nick');
+              if(nickEl&&nickEl.textContent.indexOf('__borrado__')>=0){ d.style.display='none'; d.dataset.riOculto='1'; return; }
+              if(ids.indexOf(+d.dataset.mid)>=0){ d.style.display='none'; d.dataset.riOculto='1'; }
+            });
+          }
+        }); }catch(e){}
+      }
+      leerBorrados(); setInterval(leerBorrados,15000);
       cmd.on('broadcast',{event:'ocultarId'},function(m){
         try{ var id=m&&m.payload&&m.payload.id; if(!id) return;
           var lista=[]; try{ lista=JSON.parse(localStorage.getItem('ri_ocultos_id')||'[]'); }catch(e){}
@@ -1003,7 +1016,8 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
             if(esLaliLog&&!d.querySelector('.ri-trash')){
               var t=document.createElement('button'); t.className='ri-trash'; t.textContent='🗑️'; t.title='Eliminar mensaje';
               t.style.cssText='background:none;border:none;cursor:pointer;font-size:1.1rem;margin-left:16px;padding:4px 8px;filter:drop-shadow(0 0 6px #ff2fd6)';
-              t.onclick=function(){ d.style.display='none'; d.dataset.riOculto='1'; try{ cmd.send({type:'broadcast',event:'ocultarId',payload:{id:+d.dataset.mid}}); }catch(e){} };
+              t.onclick=function(){ d.style.display='none'; d.dataset.riOculto='1'; try{ cmd.send({type:'broadcast',event:'ocultarId',payload:{id:+d.dataset.mid}}); }catch(e){}
+              try{ sb.from('messages').insert({nick:'__borrado__',text:String(d.dataset.mid)}).then(function(){}); }catch(e){} };
               var nickEl=d.querySelector('.nick'); if(nickEl) nickEl.appendChild(t);
             }
           });
