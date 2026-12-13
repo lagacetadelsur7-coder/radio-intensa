@@ -1017,7 +1017,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
             if(esLaliLog&&!d.querySelector('.ri-trash')){
               var t=document.createElement('button'); t.className='ri-trash'; t.textContent='🗑️'; t.title='Eliminar mensaje';
               t.style.cssText='background:none;border:none;cursor:pointer;font-size:1.1rem;margin-left:16px;padding:4px 8px;filter:drop-shadow(0 0 6px #ff2fd6)';
-              t.onclick=function(){ d.style.display='none'; d.dataset.riOculto='1'; try{ cmd.send({type:'broadcast',event:'ocultarId',payload:{id:+d.dataset.mid}}); }catch(e){}
+              t.onclick=function(ev){ ev.stopPropagation(); ev.preventDefault(); d.style.display='none'; d.dataset.riOculto='1'; try{ cmd.send({type:'broadcast',event:'ocultarId',payload:{id:+d.dataset.mid}}); }catch(e){}
               try{ sb.from('messages').insert({nick:'__borrado__',text:String(d.dataset.mid)}).then(function(){}); }catch(e){} };
               var nickEl=d.querySelector('.nick'); if(nickEl) nickEl.appendChild(t);
             }
