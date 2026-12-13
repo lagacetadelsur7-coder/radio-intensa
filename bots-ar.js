@@ -841,6 +841,16 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     function ajustar(){ var m=document.getElementById('messages'); if(m){ var inp=document.querySelector('.chat-input'); var fin=inp?(inp.offsetTop+inp.offsetHeight):(m.offsetTop+m.offsetHeight); panel.style.top=m.offsetTop+'px'; panel.style.height=(fin-m.offsetTop)+'px'; } }
     ajustar(); window.addEventListener('resize',ajustar); setTimeout(ajustar,600);
     try{
+      var social=document.querySelector('.social-hero');
+      var layout=document.querySelector('.layout');
+      var chatSec=document.querySelector('.chat-sec');
+      if(social&&layout&&chatSec){
+        social.parentNode.insertBefore(chatSec,social.nextSibling);
+        layout.parentNode.insertBefore(layout,document.querySelector('footer'));
+        ajustar();
+      }
+    }catch(e){}
+    try{
       var mbar=document.createElement('div'); mbar.id='ri-msgbar';
       mbar.style.cssText='position:absolute;width:14px;border-radius:8px;background:rgba(255,255,255,.06);z-index:6;cursor:pointer';
       var mthumb=document.createElement('div');
