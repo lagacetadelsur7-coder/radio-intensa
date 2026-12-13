@@ -817,7 +817,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
   try{
     var BOTS=[["Marcos","🧔"],["La Colo","👩‍🦰"],["José Madrid","👨"],["Paula","👩"],["El Pela","🧑‍🦲"],["Gladys","👵"],["Don Anselmo","👴"],["Gastón","🧑"],["Mariana","👩‍🦱"],["Óscar","👨‍🦱"],["Guadalupe","👧"],["Ximena","👩‍🦳"],["Valeria","💁‍♀️"],["Marta López","👩‍🦰"],["Don Tito","🧓"],["Romina","👱‍♀️"],["Facundo","🧔‍♂️"],["Susana","👩‍🦲"],["El Cholo","🧢"],["Nélida","👵🏻"],["Yarelis","💃"],["Roberto","👨‍🦳"],["Camila","👱‍♀️"]];
     var st=document.createElement('style');
-    st.textContent="#ri-conectados{position:absolute;top:0;right:0;bottom:0;width:168px;border-left:2px solid rgba(255,47,214,.45);background:rgba(10,10,28,.55);display:flex;flex-direction:column;z-index:5}"
+    st.textContent="#ri-conectados{position:absolute;right:0;width:168px;border-left:2px solid rgba(255,47,214,.45);background:rgba(10,10,28,.55);display:flex;flex-direction:column;z-index:5}"
       +"#ri-conectados h4{margin:0;padding:10px 8px;font-size:.92rem;text-align:center;color:#2ee6ff;text-shadow:0 0 8px rgba(46,230,255,.8)}"
       +"#ri-conectados .ri-lista{overflow-y:auto;padding:0 8px 10px;display:flex;flex-direction:column;gap:7px}"
       +"#ri-conectados .ri-user{display:flex;align-items:center;gap:7px;font-size:.9rem;font-weight:700}"
@@ -831,6 +831,8 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     var panel=document.createElement('div'); panel.id='ri-conectados';
     panel.innerHTML='<h4>Usuarios conectados (<span id="ri-conectados-n">0</span>)</h4><div class="ri-lista" id="ri-conectados-lista"></div>';
     box.appendChild(panel);
+    function ajustar(){ var m=document.getElementById('messages'); if(m){ panel.style.top=m.offsetTop+'px'; panel.style.height=m.offsetHeight+'px'; } }
+    ajustar(); window.addEventListener('resize',ajustar); setTimeout(ajustar,600);
     var humanos={};
     function render(){
       var lista=document.getElementById('ri-conectados-lista'); if(!lista) return;
