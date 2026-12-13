@@ -864,7 +864,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
         var esMujerB=(avaKey&&avaKey[0]==='f')||MUJERES.indexOf(nick.toLowerCase())>=0;
         try{ if(!avaKey&&guessGender(nick)==='f') esMujerB=true; }catch(e){}
         var borde=/^suricatah$/i.test(nick)?'#39ff6a':(esLali||esMujerB?'#ff2fd6':'#00e5ff');
-        html+='<div class="ri-user"><span class="ri-ava'+(esLali?' ri-lali-ava':'')+'" style="background:linear-gradient(135deg,'+col+'66,#14142a);border:2px solid '+borde+';box-shadow:0 0 10px '+borde+'">'+cara+'</span><span style="color:'+col+';text-shadow:0 0 8px '+col+'">'+nick.replace(/</g,'&lt;')+(esLali?' <span class="lali-heart">💖</span>':'')+'</span><span>'+bandera(cc)+'</span><span class="ri-dot"></span></div>';
+        html+='<div class="ri-user"><span class="ri-ava'+(esLali?' ri-lali-ava':'')+'" style="background:linear-gradient(135deg,'+col+'66,#14142a);border:2px solid '+borde+';box-shadow:0 0 10px '+borde+'">'+cara+'</span><span style="color:'+(esLali?'#ff2fd6':col)+';text-shadow:'+(esLali?'0 0 10px #ff2fd6,0 0 22px #ff2fd6,0 0 34px rgba(255,47,214,.8)':'0 0 8px '+col)+'">'+nick.replace(/</g,'&lt;')+(esLali?' <span class="lali-heart">💖</span> ✨':'')+'</span><span>'+bandera(cc)+'</span><span class="ri-dot"></span></div>';
       }
       Object.keys(humanos).forEach(function(k){ if(humanos[k]) fila(humanos[k].nick,'🙂',humanos[k].pais,humanos[k].ava); });
       BOTS.slice().reverse().forEach(function(b){ fila(b[0],'🙂',b[1]); });
