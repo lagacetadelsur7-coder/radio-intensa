@@ -642,7 +642,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     +"@keyframes riPulso{from{transform:scale(1)}to{transform:scale(1.15)}}"
     +".ri-tilde{color:#39ff6a;font-size:1.3rem;font-weight:900;margin-left:4px;flex:0 0 auto;text-shadow:0 0 8px #39ff6a,0 0 16px rgba(57,255,106,.8)}"
     +".ri-lali-ava{position:relative;overflow:visible!important;box-shadow:0 0 12px #ff2fd6,0 0 24px rgba(255,110,199,.9),0 0 8px #00e5ff;animation:riLaliGlow 1.6s ease-in-out infinite alternate}"
-    +".ri-lali-ava .ri-destello{position:absolute;font-size:.85rem;pointer-events:none;animation:riDestello 1.2s ease-in-out infinite alternate;text-shadow:0 0 8px #ff2fd6,0 0 14px #00e5ff}"
+    +".ri-cesar-ava{border-color:#00e5ff !important;box-shadow:0 0 12px #00e5ff,0 0 24px rgba(0,229,255,.7) !important} .ri-cesar-ava .ri-destello{position:absolute;font-size:.8rem;color:#00e5ff;pointer-events:none;animation:riDestello 1.2s ease-in-out infinite alternate;text-shadow:0 0 8px #00e5ff,0 0 14px #ff2fd6} .ri-lali-ava .ri-destello{position:absolute;font-size:.85rem;pointer-events:none;animation:riDestello 1.2s ease-in-out infinite alternate;text-shadow:0 0 8px #ff2fd6,0 0 14px #00e5ff}"
     +".ri-lali-ava .ri-d1{top:-10px;right:-8px}"
     +".ri-lali-ava .ri-d2{bottom:-8px;left:-10px;animation-delay:.4s}"
     +".ri-lali-ava .ri-d3{top:-6px;left:-12px;animation-delay:.8s;font-size:.65rem}"
@@ -781,7 +781,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
               ava.classList.add('ri-lali-ava');
               ['ri-d1','ri-d2','ri-d3'].forEach(function(c){
                 var sp=document.createElement('span');
-                sp.className='ri-destello '+c; sp.textContent='\u2728';
+                sp.className='ri-destello '+c; sp.textContent=/^c[e\u00E9]sar$/i.test(nick)?'\u2660':'\u2728'; if(/^c[e\u00E9]sar$/i.test(nick)){ sp.style.color='#00e5ff'; }
                 ava.appendChild(sp);
               });
             }
@@ -916,7 +916,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
         var esMujerB=(avaKey&&avaKey[0]==='f')||MUJERES.indexOf(nick.toLowerCase())>=0;
         try{ if(!avaKey&&guessGender(nick)==='f') esMujerB=true; }catch(e){}
         var borde=/^suricatah$/i.test(nick)?'#39ff6a':(esLali||esMujerB?'#ff2fd6':'#00e5ff');
-        html+='<div class="ri-user"><span class="ri-ava'+(esLali?' ri-lali-ava':'')+'" style="background:linear-gradient(135deg,'+col+'66,#14142a);border:2px solid '+borde+';box-shadow:0 0 10px '+borde+'">'+cara+(esLali?'<span class="ri-destello ri-d1">✨</span><span class="ri-destello ri-d2">✨</span><span class="ri-destello ri-d3">✨</span>':'')+'</span><span style="color:'+col+';text-shadow:'+(esLali?'0 0 8px #ff6ec7,0 0 20px rgba(255,110,199,.75)':'0 0 8px '+col)+'">'+nick.replace(/</g,'&lt;')+(esLali?' <span class="lali-heart">💖</span>':'')+'</span><span>'+bandera(cc)+'</span><span class="ri-dot"></span></div>';
+        html+='<div class="ri-user"><span class="ri-ava'+(esLali?' ri-lali-ava':esCesar?' ri-cesar-ava':'')+'" style="background:linear-gradient(135deg,'+col+'66,#14142a);border:2px solid '+borde+';box-shadow:0 0 10px '+borde+'">'+cara+(esLali?'<span class="ri-destello ri-d1">✨</span><span class="ri-destello ri-d2">✨</span><span class="ri-destello ri-d3">✨</span>':esCesar?'<span class="ri-destello ri-d1">♠</span><span class="ri-destello ri-d2">♠</span><span class="ri-destello ri-d3">♠</span>':'')+'</span><span style="color:'+col+';text-shadow:'+(esLali?'0 0 8px #ff6ec7,0 0 20px rgba(255,110,199,.75)':'0 0 8px '+col)+'">'+nick.replace(/</g,'&lt;')+(esLali?' <span class="lali-heart">💖</span>':esCesar?' <span class="cesar-joker"><span class="naipe">♠</span></span>':'')+'</span><span>'+bandera(cc)+'</span><span class="ri-dot"></span></div>';
       }
       Object.keys(humanos).forEach(function(k){ if(humanos[k]) fila(humanos[k].nick,'🙂',humanos[k].pais,humanos[k].ava); });
       BOTS.slice().reverse().forEach(function(b){ fila(b[0],'🙂',b[1]); });
