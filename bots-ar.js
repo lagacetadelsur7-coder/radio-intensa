@@ -821,7 +821,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       +"#ri-conectados h4{margin:0;padding:10px 8px;font-size:.92rem;text-align:center;color:#2ee6ff;text-shadow:0 0 8px rgba(46,230,255,.8)}"
       +"#ri-conectados .ri-lista{overflow-y:auto;padding:0 8px 10px;display:flex;flex-direction:column;gap:7px}"
       +"#ri-conectados .ri-user{display:flex;align-items:center;gap:7px;font-size:.9rem;font-weight:700}"
-      +"#ri-conectados .ri-ava{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ff2fd6,#00e5ff);display:flex;align-items:center;justify-content:center;font-size:1rem;flex:0 0 auto}"
+      +"#ri-conectados .ri-ava{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid rgba(255,255,255,.18);box-shadow:0 2px 8px rgba(0,0,0,.35)}"
       +"#ri-conectados .ri-dot{width:9px;height:9px;border-radius:50%;background:#39ff6a;box-shadow:0 0 7px #39ff6a;flex:0 0 auto}"
       +"#messages{padding-right:226px}"
       +"@media(max-width:640px){#ri-conectados{width:142px}#messages{padding-right:154px}#ri-conectados .ri-user{font-size:.78rem}}";
@@ -839,7 +839,8 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       var vistos={}, html='', n=0;
       function fila(nick,ava){
         var k=nick.toLowerCase(); if(vistos[k]) return; vistos[k]=1; n++;
-        html+='<div class="ri-user"><span class="ri-ava">'+ava+'</span><span>'+nick.replace(/</g,'&lt;')+'</span><span class="ri-dot"></span></div>';
+        var col='#ff6ec7'; try{ col=colorFor(nick); }catch(e){}
+        html+='<div class="ri-user"><span class="ri-ava" style="background:linear-gradient(135deg,'+col+'66,#14142a)">'+ava+'</span><span>'+nick.replace(/</g,'&lt;')+'</span><span class="ri-dot"></span></div>';
       }
       Object.keys(humanos).forEach(function(k){ if(humanos[k]) fila(humanos[k],'🙂'); });
       BOTS.forEach(function(b){ fila(b[0],b[1]); });
