@@ -815,7 +815,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
 /* ===== Usuarios conectados (12/12/2026, pedido de Cé) ===== */
 (function(){
   try{
-    var BOTS=[["Marcos","🧔"],["La Colo","👩‍🦰"],["José Madrid","👨"],["Paula","👩"],["El Pela","🧑‍🦲"],["Gladys","👵"],["Don Anselmo","👴"],["Gastón","🧑"],["Mariana","👩‍🦱"],["Óscar","👨‍🦱"],["Guadalupe","👧"],["Ximena","👩‍🦳"],["Valeria","💁‍♀️"],["Marta López","👩‍🦰"],["Don Tito","🧓"],["Romina","👱‍♀️"],["Facundo","🧔‍♂️"],["Susana","👩‍🦲"],["El Cholo","🧢"],["Nélida","👵🏻"],["Yarelis","💃"],["Roberto","👨‍🦳"],["Camila","👱‍♀️"]];
+    var BOTS=[["Lautaro Giménez","🙂"],["Pilar Benítez","🙂"],["Elio","🙂"],["Antonella","🙂"],["Renzo","🙂"],["Jimena","🙂"],["El Tucu","🙂"],["El Ruso","🙂"],["Elías","🙂"],["Maitena","🙂"],["Fabricio","🙂"],["Dylan","🙂"],["Mora","🙂"],["El Chaqueño","🙂"],["El Santiagueño","🙂"],["Gino","🙂"],["Ailín","🙂"],["El Petiso","🙂"],["El Pibe","🙂"]];
     var st=document.createElement('style');
     st.textContent="#ri-conectados{position:absolute;right:0;width:212px;border-left:2px solid rgba(255,47,214,.45);background:rgba(10,10,28,.55);display:flex;flex-direction:column;z-index:5}"
       +"#ri-conectados h4{margin:0;padding:10px 8px;font-size:.92rem;text-align:center;color:#2ee6ff;text-shadow:0 0 8px rgba(46,230,255,.8)}"
