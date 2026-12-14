@@ -1127,7 +1127,7 @@ a.addEventListener('click',function(e){e.preventDefault();
  d.querySelector('#ct-x').onclick=function(){d.remove()};
  d.querySelector('#ct-send').onclick=function(){
   var n=d.querySelector('#ct-n').value,a2=d.querySelector('#ct-a').value,m=d.querySelector('#ct-m').value,t=d.querySelector('#ct-t').value;
-  location.href='mailto:caerod2020@gmail.com?subject='+encodeURIComponent(m)+'&body='+encodeURIComponent(n+' '+a2+'\n\n'+t);
+  fetch('https://formsubmit.co/ajax/caerod2020@gmail.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:n,apellido:a2,motivo:m,mensaje:t})}).then(function(){alert('Mensaje enviado')}).catch(function(){alert('No se pudo enviar')});
   d.remove();};
 });
 }catch(e){}})();
