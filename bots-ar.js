@@ -1142,3 +1142,13 @@ document.querySelectorAll('nav a,.nav a').forEach(function(a){
  a.addEventListener('click',function(){document.querySelectorAll('nav a,.nav a').forEach(function(x){x.style.color='#ff2fd6'});a.style.color='#39ff6a';a.style.textShadow='0 0 12px #39ff6a,0 0 24px #00e5ff';});
 });
 }catch(e){}})();
+
+/* Nav degrade parlantitos */
+(function(){try{
+document.querySelectorAll('nav a,.nav a').forEach(function(a){
+ a.style.background='linear-gradient(90deg,#ff2fd6,#00e5ff)';
+ a.style.webkitBackgroundClip='text';a.style.backgroundClip='text';
+ a.style.webkitTextFillColor='transparent';a.style.color='transparent';
+ a.style.filter='drop-shadow(0 0 6px rgba(255,47,214,.8))';
+});
+}catch(e){}})();
