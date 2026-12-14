@@ -1131,3 +1131,14 @@ a.addEventListener('click',function(e){e.preventDefault();
   d.remove();};
 });
 }catch(e){}})();
+
+/* Botones nav neon */
+(function(){try{
+var st=document.createElement('style');
+st.textContent='nav a,.nav a,header a{transition:all .2s} nav a:active,.nav a:active,header a:active{color:#00e5ff!important;text-shadow:0 0 12px #00e5ff,0 0 24px #ff2fd6}';
+document.head.appendChild(st);
+document.querySelectorAll('nav a,.nav a').forEach(function(a){
+ a.style.color='#ff2fd6';a.style.textShadow='0 0 10px #ff2fd6,0 0 20px #00e5ff';a.style.fontWeight='800';
+ a.addEventListener('click',function(){document.querySelectorAll('nav a,.nav a').forEach(function(x){x.style.color='#ff2fd6'});a.style.color='#39ff6a';a.style.textShadow='0 0 12px #39ff6a,0 0 24px #00e5ff';});
+});
+}catch(e){}})();
