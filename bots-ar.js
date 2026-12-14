@@ -1095,3 +1095,17 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     }catch(e){}
   }catch(e){}
 })();
+
+/* Boton Compartir enlace */
+(function(){try{
+var b=document.createElement('button');b.id='ri-share';b.textContent='🔗 Compartir enlace';
+b.style.cssText='background:linear-gradient(90deg,#ff2fd6,#00e5ff);color:#fff;font-weight:800;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;font-size:1rem;box-shadow:0 0 14px rgba(0,229,255,.55)';
+b.onclick=function(){var d={title:'Radio Intensa',text:'Escuchá Radio Intensa en vivo',url:location.href};
+ if(navigator.share){navigator.share(d).catch(function(){})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(location.href);b.textContent='✅ Enlace copiado';setTimeout(function(){b.textContent='🔗 Compartir enlace'},2000)}};
+function ubicar(){var mob=window.matchMedia('(max-width:640px)').matches;
+ var destino=mob?document.querySelector('.live-badge'):document.querySelector('.vol');
+ if(destino&&destino.parentNode){if(mob){destino.parentNode.insertBefore(b,destino.nextSibling);b.style.margin='10px auto 0';b.style.display='block'}
+ else{destino.parentNode.insertBefore(b,destino.nextSibling);b.style.margin='0 0 0 12px';b.style.display='inline-block'}}}
+ubicar();window.addEventListener('resize',ubicar);
+}catch(e){}})();
