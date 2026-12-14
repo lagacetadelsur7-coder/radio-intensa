@@ -1108,3 +1108,26 @@ function ubicar(){var mob=window.matchMedia('(max-width:640px)').matches;
  else{destino.parentNode.insertBefore(b,destino.nextSibling);b.style.margin='0 0 0 12px';b.style.display='inline-block'}}}
 ubicar();window.addEventListener('resize',ubicar);
 }catch(e){}})();
+
+/* Formulario de contacto */
+(function(){try{
+var a=document.querySelector('a[href^="mailto:"]'); if(!a) return;
+a.addEventListener('click',function(e){e.preventDefault();
+ var d=document.createElement('div');
+ d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center';
+ d.innerHTML='<div style="background:#14142a;color:#fff;padding:22px;border-radius:16px;width:min(92vw,420px);border:2px solid #00e5ff">'
+ +'<h3 style="margin:0 0 12px">Contacto</h3>'
+ +'<input id="ct-n" placeholder="Nombre" style="width:100%;margin:6px 0;padding:10px;border-radius:8px">'
+ +'<input id="ct-a" placeholder="Apellido" style="width:100%;margin:6px 0;padding:10px;border-radius:8px">'
+ +'<input id="ct-m" placeholder="Motivo" style="width:100%;margin:6px 0;padding:10px;border-radius:8px">'
+ +'<textarea id="ct-t" placeholder="Mensaje" rows="4" style="width:100%;margin:6px 0;padding:10px;border-radius:8px"></textarea>'
+ +'<button id="ct-send" style="width:100%;padding:12px;border:0;border-radius:999px;background:linear-gradient(90deg,#ff2fd6,#00e5ff);color:#fff;font-weight:800">Enviar</button>'
+ +'<button id="ct-x" style="width:100%;padding:8px;margin-top:8px;border:0;border-radius:999px">Cerrar</button></div>';
+ document.body.appendChild(d);
+ d.querySelector('#ct-x').onclick=function(){d.remove()};
+ d.querySelector('#ct-send').onclick=function(){
+  var n=d.querySelector('#ct-n').value,a2=d.querySelector('#ct-a').value,m=d.querySelector('#ct-m').value,t=d.querySelector('#ct-t').value;
+  location.href='mailto:caerod2020@gmail.com?subject='+encodeURIComponent(m)+'&body='+encodeURIComponent(n+' '+a2+'\n\n'+t);
+  d.remove();};
+});
+}catch(e){}})();
