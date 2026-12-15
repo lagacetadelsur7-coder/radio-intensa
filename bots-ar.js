@@ -1163,3 +1163,10 @@ var ev=document.createElement('div');ev.className='ev';
 ev.innerHTML='<img loading="lazy" decoding="async" src="'+img+'" alt="Una Salud Diferente"><div><b>Una Salud Diferente</b><p>Con Norma Raquel Morsan<br>Mié · 22:30 hs</p></div>';
 var evs=document.querySelectorAll('.ev'); if(evs.length) evs[evs.length-1].parentNode.appendChild(ev);
 }catch(e){}})();
+
+/* Encuadre Una Salud Diferente */
+(function(){try{
+document.querySelectorAll('img[alt="Una Salud Diferente"]').forEach(function(i){
+ i.style.objectFit='contain';i.style.objectPosition='center top';i.style.height='auto';i.style.maxHeight='none';
+});
+}catch(e){}})();
