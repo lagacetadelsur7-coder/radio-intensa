@@ -1174,3 +1174,10 @@ document.querySelectorAll('img[alt="Una Salud Diferente"]').forEach(function(i){
 
 
 
+
+/* Programas imagen completa */
+(function(){try{
+var st=document.createElement('style');
+st.textContent='.card .thumb-img{height:260px!important;object-fit:contain!important;object-position:center!important;background:#0b0b1e}';
+document.head.appendChild(st);
+}catch(e){}})();
