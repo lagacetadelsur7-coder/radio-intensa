@@ -1170,3 +1170,10 @@ document.querySelectorAll('img[alt="Una Salud Diferente"]').forEach(function(i){
  i.style.objectFit='contain';i.style.objectPosition='center top';i.style.height='auto';i.style.maxHeight='none';
 });
 }catch(e){}})();
+
+/* Todas las imagenes completas */
+(function(){try{
+var st=document.createElement('style');
+st.textContent='.card img,.ev img{object-fit:contain!important;object-position:center top!important;height:auto!important;max-height:none!important}';
+document.head.appendChild(st);
+}catch(e){}})();
