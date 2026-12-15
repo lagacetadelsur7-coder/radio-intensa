@@ -1181,3 +1181,11 @@ var st=document.createElement('style');
 st.textContent='.card .thumb-img{height:260px!important;object-fit:contain!important;object-position:center!important;background:#0b0b1e}';
 document.head.appendChild(st);
 }catch(e){}})();
+
+/* Imagenes originales sin recorte */
+(function(){try{
+document.querySelectorAll('.card img').forEach(function(i){
+ if(i.src.indexOf('wixstatic')>=0){ i.src=i.src.replace(/\/v1\/fill\/[^/]+\//,'/v1/fit/w_800,h_800,al_c/'); }
+ i.style.objectFit='contain';
+});
+}catch(e){}})();
