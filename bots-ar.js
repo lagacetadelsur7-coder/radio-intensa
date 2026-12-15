@@ -1177,3 +1177,10 @@ var st=document.createElement('style');
 st.textContent='.card img,.ev img{object-fit:contain!important;object-position:center top!important;height:auto!important;max-height:none!important}';
 document.head.appendChild(st);
 }catch(e){}})();
+
+/* Imagenes sin recorte fuerte */
+(function(){try{
+var st=document.createElement('style');
+st.textContent='.card,.ev{height:auto!important}.card img,.ev img,.thumb-img{width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important}';
+document.head.appendChild(st);
+}catch(e){}})();
