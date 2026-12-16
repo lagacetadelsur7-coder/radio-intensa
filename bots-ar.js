@@ -1209,3 +1209,6 @@ function conv(){document.querySelectorAll('.msg').forEach(function(m){
 });}
 setInterval(conv,800); conv();
 }catch(e){}})();
+
+/* Cartelera chica */
+(function(){try{var st=document.createElement('style');st.textContent='.prog-card{max-width:240px!important}.pc-img{height:110px!important;object-fit:contain!important}';document.head.appendChild(st);}catch(e){}})();
