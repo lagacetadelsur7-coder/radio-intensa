@@ -1196,3 +1196,16 @@ var st=document.createElement('style');
 st.textContent='.msg img{max-width:220px!important;max-height:220px!important;object-fit:contain!important;border-radius:10px}';
 document.head.appendChild(st);
 }catch(e){}})();
+
+/* Imagenes en chat */
+(function(){try{
+function conv(){document.querySelectorAll('.msg').forEach(function(m){
+ if(m.dataset.riImg)return;
+ var t=m.textContent||''; var match=t.match(/https?:\/\/\S+\.(?:png|jpg|jpeg|webp)(?:\?\S*)?/i);
+ if(match){m.dataset.riImg='1'; var img=document.createElement('img'); img.src=match[0]; img.style.maxWidth='220px'; img.style.display='block'; img.style.borderRadius='10px'; m.appendChild(img);
+  m.childNodes.forEach(function(n){if(n.nodeType===3&&n.textContent.indexOf('http')>=0)n.textContent=n.textContent.replace(match[0],'');});
+  m.querySelectorAll('*').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('http')>=0)el.textContent=el.textContent.replace(match[0],'');});
+ }
+});}
+setInterval(conv,800); conv();
+}catch(e){}})();
