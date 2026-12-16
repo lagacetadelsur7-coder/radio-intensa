@@ -841,8 +841,8 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
 /* ===== Usuarios conectados (12/12/2026, pedido de Cé) ===== */
 (function(){
   try{
-    var BOTS=[["Suricatah","AR"],["Mateo","AR"],["Sofi","AR"],["El Tucu","AR"],["Maitena","AR"],["Renzo","AR"],["Jimena","AR"],["Dylan","AR"],["Mora","AR"],["Gino","AR"],["Ailín","AR"],["Elio","AR"],["Fabricio","AR"],["El Ruso","AR"],["Elías","AR"],["Valentina","CL"],["Santiago","CO"],["Camila","MX"]];
-    try{ var guardada=JSON.parse(localStorage.getItem('ri_conectados_v4')||'null'); if(guardada&&guardada.length) BOTS=guardada; }catch(e){}
+    var BOTS=[["Suricatah","AR"],["Maitena","AR"],["Mora","AR"],["Ailín","AR"],["Fabricio","AR"],["Elías","AR"],["Valentina","CL"],["Santiago","CO"],["Camila","MX"],["Diego","PE"],["Lucía","ES"],["Nico","UY"],["Renata","BR"],["Fernanda","CL"],["Andrés","CO"],["Mariana","MX"],["José","PY"],["Carmen","BO"]];
+    try{ var guardada=JSON.parse(localStorage.getItem('ri_conectados_v5')||'null'); if(guardada&&guardada.length) BOTS=guardada; }catch(e){}
     var st=document.createElement('style');
     st.textContent="#ri-conectados{position:absolute;right:0;width:262px;overflow:hidden;border-left:2px solid rgba(255,47,214,.45);background:rgba(10,10,28,.55);display:flex;flex-direction:column;z-index:5}"
       +"#ri-conectados h4{margin:0;padding:24px 8px 14px;font-size:1.25rem;text-align:center;color:#2ee6ff;text-shadow:0 0 8px rgba(46,230,255,.8)} #ri-conectados .ri-logo{width:170px;height:170px;border-radius:50%;display:block;margin:0 auto 12px;border:3px solid #ff2fd6;box-shadow:0 0 16px #ff2fd6,0 0 28px rgba(0,229,255,.6)}"
@@ -1010,7 +1010,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
     },true);
     try{
       var cmd=sb.channel('ri-conectados-cmd');
-      cmd.on('broadcast',{event:'lista'},function(m){ try{ if(m&&m.payload&&m.payload.lista){ BOTS=m.payload.lista; try{localStorage.setItem('ri_conectados_v4',JSON.stringify(BOTS));}catch(e){} render(); } }catch(e){} });
+      cmd.on('broadcast',{event:'lista'},function(m){ try{ if(m&&m.payload&&m.payload.lista){ BOTS=m.payload.lista; try{localStorage.setItem('ri_conectados_v5',JSON.stringify(BOTS));}catch(e){} render(); } }catch(e){} });
       window.OCULTAR_HASTA=10085; var OCULTAR_HASTA=window.OCULTAR_HASTA; var ocultos=[]; try{ ocultos=JSON.parse(localStorage.getItem('ri_ocultos')||'[]'); }catch(e){}
       function aplicarOcultos(){
         document.querySelectorAll('#messages .msg').forEach(function(div){
