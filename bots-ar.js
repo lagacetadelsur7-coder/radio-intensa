@@ -1189,3 +1189,10 @@ document.querySelectorAll('.card img').forEach(function(i){
  i.style.objectFit='contain';
 });
 }catch(e){}})();
+
+/* Tarjetitas programas chicas en chat */
+(function(){try{
+var st=document.createElement('style');
+st.textContent='.msg img{max-width:220px!important;max-height:220px!important;object-fit:contain!important;border-radius:10px}';
+document.head.appendChild(st);
+}catch(e){}})();
