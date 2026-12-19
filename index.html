@@ -787,7 +787,7 @@ function renderBody(m){
   if(im) return '<img loading="lazy" decoding="async" class="chat-gif" src="'+esc(im)+'" alt="Imagen" loading="lazy">';
   return linkify(esc(m.text));
 }
-function addMsg(m){ if(m&&m.nick==='__borrado__') return;
+function addMsg(m){ if(m&&(m.nick==='__borrado__'||m.nick==='__conectados__')) return;
   if(seen.has(m.id)) return; seen.add(m.id);
   if((m.text||"").trim() === "[ESCRIBIENDO]"){
     showTyping(m.nick, m.id);
@@ -1382,7 +1382,7 @@ function buildBotText(m, per, pool){
 window.maybeAutoReply = function(m){
   try{
     if(!botsOn || !amLeader()) return;
-    if(!m || botNickSet.has(m.nick)) return;
+    if(!m || m.nick==='__borrado__' || m.nick==='__conectados__' || botNickSet.has(m.nick)) return;
     if(m.id){ try{ const _k="ri_proc_"+m.id; if(localStorage.getItem(_k)) return; localStorage.setItem(_k,"1"); }catch(e){} }
     const now = Date.now();
     const t = (m.text || "").toLowerCase();
