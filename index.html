@@ -211,11 +211,11 @@ h2.sec::before{content:"";display:inline-block;width:26px;height:3px;margin-righ
 .nick-change{background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline}
 .nick-change:hover{color:var(--cyan)}
 /* MARQUESINA */
-.marquee{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
-  background:rgba(0,229,255,.03);padding:10px 0}
+.marquee{overflow:hidden;border-top:2px solid #5fdcff;border-bottom:2px solid #5fdcff;
+  background:linear-gradient(45deg,#00b1ea,#007eb5);padding:10px 0;box-shadow:0 4px 26px rgba(0,177,234,.5);animation:mpPulse 2.2s infinite}
 .marquee-track{display:inline-flex;gap:34px;white-space:nowrap;
-  font-family:'Orbitron';font-size:13px;letter-spacing:3px;color:#5fdcff;text-shadow:0 0 8px rgba(95,220,255,1),0 0 18px rgba(0,229,255,.95),0 0 34px rgba(0,177,234,.8);animation:mscroll 24s linear infinite,marqueePulse 2.2s ease-in-out infinite}
-@keyframes marqueePulse{0%,100%{text-shadow:0 0 8px rgba(95,220,255,.9),0 0 18px rgba(0,229,255,.75),0 0 34px rgba(0,177,234,.55)}50%{text-shadow:0 0 14px rgba(180,245,255,1),0 0 30px rgba(95,220,255,1),0 0 55px rgba(0,177,234,.95),0 0 80px rgba(0,177,234,.6)}}
+  font-family:'Orbitron';font-size:13px;letter-spacing:3px;color:#fff;text-shadow:0 0 8px rgba(255,255,255,.9),0 0 18px rgba(95,220,255,.95),0 0 34px rgba(0,177,234,.8);animation:mscroll 24s linear infinite,marqueePulse 2.2s ease-in-out infinite}
+@keyframes marqueePulse{0%,100%{text-shadow:0 0 8px rgba(255,255,255,.85),0 0 18px rgba(95,220,255,.75),0 0 34px rgba(0,177,234,.55)}50%{text-shadow:0 0 14px rgba(255,255,255,1),0 0 30px rgba(180,245,255,1),0 0 55px rgba(95,220,255,.95),0 0 80px rgba(0,177,234,.6)}}
 .marquee-track .sep{color:#e8f4ff;font-size:16px;text-shadow:0 0 6px rgba(232,244,255,.95),0 0 14px rgba(192,220,255,.8),0 0 24px rgba(192,220,255,.5);animation:sepSparkle 2.2s ease-in-out infinite}
 @keyframes sepSparkle{0%,100%{opacity:.75;text-shadow:0 0 4px rgba(232,244,255,.8),0 0 10px rgba(192,220,255,.55)}50%{opacity:1;text-shadow:0 0 8px rgba(255,255,255,1),0 0 18px rgba(232,244,255,.95),0 0 30px rgba(192,220,255,.7)}}
 @keyframes mscroll{to{transform:translateX(-50%)}}
