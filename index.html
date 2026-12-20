@@ -213,9 +213,11 @@ h2.sec::before{content:"";display:inline-block;width:26px;height:3px;margin-righ
 /* MARQUESINA */
 .marquee{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
   background:rgba(0,229,255,.03);padding:10px 0}
-.marquee-track{display:inline-flex;gap:34px;white-space:nowrap;animation:mscroll 24s linear infinite;
-  font-family:'Orbitron';font-size:13px;letter-spacing:3px;color:#5fdcff;text-shadow:1px 0 0 #ff2fd6,-1px 0 0 #ff2fd6,0 1px 0 #ff2fd6,0 -1px 0 #ff2fd6,0 0 6px rgba(0,229,255,.95),0 0 14px rgba(0,229,255,.85),0 0 26px rgba(0,229,255,.6)}
-.marquee-track .sep{color:#ffd700;text-shadow:0 0 6px rgba(255,215,0,.95),0 0 14px rgba(255,215,0,.7)}
+.marquee-track{display:inline-flex;gap:34px;white-space:nowrap;
+  font-family:'Orbitron';font-size:13px;letter-spacing:3px;color:#5fdcff;text-shadow:1px 0 0 #ff2fd6,-1px 0 0 #ff2fd6,0 1px 0 #ff2fd6,0 -1px 0 #ff2fd6,0 0 6px rgba(0,229,255,.95),0 0 14px rgba(0,229,255,.85),0 0 26px rgba(0,229,255,.6);animation:mscroll 24s linear infinite,marqueePulse 2.2s ease-in-out infinite}
+@keyframes marqueePulse{0%,100%{text-shadow:1px 0 0 #ff2fd6,-1px 0 0 #ff2fd6,0 1px 0 #ff2fd6,0 -1px 0 #ff2fd6,0 0 6px rgba(95,220,255,.7),0 0 14px rgba(0,177,234,.5),0 0 26px rgba(0,177,234,.35)}50%{text-shadow:1px 0 0 #ff2fd6,-1px 0 0 #ff2fd6,0 1px 0 #ff2fd6,0 -1px 0 #ff2fd6,0 0 10px rgba(95,220,255,1),0 0 22px rgba(0,177,234,.9),0 0 40px rgba(0,177,234,.65)}}
+.marquee-track .sep{color:#e8f4ff;font-size:16px;text-shadow:0 0 6px rgba(232,244,255,.95),0 0 14px rgba(192,220,255,.8),0 0 24px rgba(192,220,255,.5);animation:sepSparkle 2.2s ease-in-out infinite}
+@keyframes sepSparkle{0%,100%{opacity:.75;text-shadow:0 0 4px rgba(232,244,255,.8),0 0 10px rgba(192,220,255,.55)}50%{opacity:1;text-shadow:0 0 8px rgba(255,255,255,1),0 0 18px rgba(232,244,255,.95),0 0 30px rgba(192,220,255,.7)}}
 @keyframes mscroll{to{transform:translateX(-50%)}}
 /* BOTONES SOCIALES PROTAGONISTAS */
 .social-hero{text-align:center;padding:36px 20px 8px}
@@ -467,8 +469,8 @@ footer .visits{border:2px solid var(--cyan);
   </div>
 </section>
 <div class="marquee"><div class="marquee-track">
-  <span>Bienvenidos a Intensa</span><span class="sep">✦</span><span>Almafuerte medios y contenidos</span><span class="sep">✦</span><span>También hacemos apps y páginas web</span><span class="sep">✦</span>
-  <span>Bienvenidos a Intensa</span><span class="sep">✦</span><span>Almafuerte medios y contenidos</span><span class="sep">✦</span><span>También hacemos apps y páginas web</span><span class="sep">✦</span>
+  <span>Bienvenidos a Intensa</span><span class="sep">✧</span><span>Almafuerte medios y contenidos</span><span class="sep">✧</span><span>También hacemos apps y páginas web</span><span class="sep">✧</span>
+  <span>Bienvenidos a Intensa</span><span class="sep">✧</span><span>Almafuerte medios y contenidos</span><span class="sep">✧</span><span>También hacemos apps y páginas web</span><span class="sep">✧</span>
 </div></div>
 <section class="social-hero">
   <h2>SEGUINOS · MIRANOS · COLABORÁ</h2>
