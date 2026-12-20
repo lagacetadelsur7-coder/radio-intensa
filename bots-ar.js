@@ -1014,7 +1014,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       function leerListaServidor(){ try{ sb.from('messages').select('text').eq('nick','__conectados__').order('id',{ascending:false}).limit(1).then(function(r){ try{ if(r&&r.data&&r.data[0]){ var l=JSON.parse(r.data[0].text); if(l&&l.length&&JSON.stringify(l)!==JSON.stringify(BOTS)){ BOTS=l; render(); } } }catch(e){} }); }catch(e){} }
       leerListaServidor(); setInterval(leerListaServidor,5000);
       setInterval(function(){ document.querySelectorAll('#messages .msg').forEach(function(d){ if(d.textContent.indexOf('__conectados__')>-1) d.style.display='none'; }); },500);
-      window.OCULTAR_HASTA=10085; var OCULTAR_HASTA=window.OCULTAR_HASTA; var ocultos=[]; try{ ocultos=JSON.parse(localStorage.getItem('ri_ocultos')||'[]'); }catch(e){}
+      window.OCULTAR_HASTA=10787; var OCULTAR_HASTA=window.OCULTAR_HASTA; var ocultos=[]; try{ ocultos=JSON.parse(localStorage.getItem('ri_ocultos')||'[]'); }catch(e){}
       function aplicarOcultos(){
         document.querySelectorAll('#messages .msg').forEach(function(div){
           var nickEl=div.querySelector('.nick'); if(!nickEl) return;
