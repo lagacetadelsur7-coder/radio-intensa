@@ -1840,6 +1840,6 @@ sb.channel("visits-live").on("postgres_changes",{event:"UPDATE",schema:"public",
 setInterval(async()=>{try{const{data}=await sb.from("visits").select("count").eq("id",1).single();if(data&&data.count!=null)vc(data.count)}catch(e){}},30000);
 </script>
 <script src="bots-ar.js?v=186"></script>
-<script src="shorts.js?v=3"></script>
+<script src="shorts.js?v=4"></script>
 </body>
 </html>

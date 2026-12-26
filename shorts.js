@@ -4,9 +4,10 @@
 
    PORTADA = ÚLTIMO SHORT SUBIDO:
    La primera tarjeta es la portada y debe ser el short más reciente.
-   Hoy se actualiza a mano en ULTIMO_SHORT (un solo lugar: titulo, url y
-   mini) cuando Cé pasa el enlace del short nuevo; después subir ?v= en
-   index.html. Si "url" queda vacía, enlaza a la página de Shorts del canal.
+   Hoy se actualiza a mano en ULTIMO_SHORT (un solo lugar: titulo y mini)
+   cuando se sube un short nuevo; después subir ?v= en index.html.
+   DESTINO FIJO pedido por Cé: al tocar cualquier miniatura/portada se va
+   directo a https://www.youtube.com/@intensaradio/shorts (tal cual).
 
    AUTOMÁTICO (listo para activar): si se completa YT_CHANNEL_ID con el ID
    del canal (empieza con "UC", se ve en YouTube Studio > Configuración >
@@ -23,14 +24,13 @@
   /* ▼▼ PORTADA: último short subido a YouTube (actualizar acá) ▼▼ */
   var ULTIMO_SHORT = {
     titulo: "Seres de fuego sin humo",
-    url: "", /* pegar acá el enlace individual, ej. https://www.youtube.com/shorts/XXXX */
     mini: BASE + "miniatura-shorts-arenas-1.jpg"
   };
   /* ▲▲ fin portada ▲▲ */
 
   var RI_SHORTS = [
-    { titulo: "¿Realmente le pedirías tres deseos?", url: "", mini: BASE + "mini-arenas-2.jpg" },
-    { titulo: "Escuchá y chateá en vivo", url: "", mini: BASE + "miniatura-shorts-promo-radio-v2.jpg" }
+    { titulo: "¿Realmente le pedirías tres deseos?", mini: BASE + "mini-arenas-2.jpg" },
+    { titulo: "Escuchá y chateá en vivo", mini: BASE + "miniatura-shorts-promo-radio-v2.jpg" }
   ];
 
   var css = ""
@@ -47,7 +47,7 @@
     + ".shorts-yt{display:inline-block;margin:2px 0 10px;padding:8px 18px;border-radius:999px;background:linear-gradient(135deg,#ff2fd6,#00e5ff);color:#fff;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 0 14px rgba(0,229,255,.55)}";
 
   function tarjeta(s, esPortada) {
-    var href = s.url || YT_SHORTS;
+    var href = YT_SHORTS; /* destino fijo: página de Shorts del canal */
     return '<a class="short-card' + (esPortada ? " short-cover" : "") + '" href="' + href + '" target="_blank" rel="noopener noreferrer" aria-label="Ver short en YouTube: ' + s.titulo + '">'
       + '<span class="short-thumb"><img loading="lazy" decoding="async" src="' + s.mini + '" alt="' + s.titulo + '">'
       + (esPortada ? '<span class="short-badge">ÚLTIMO SHORT</span>' : "")
@@ -70,7 +70,7 @@
       if (!m) return;
       var cover = sec.querySelector(".short-cover");
       if (!cover) return;
-      cover.href = "https://www.youtube.com/shorts/" + m[1];
+      /* el destino NO cambia: sigue yendo a la página de Shorts del canal */
       var img = cover.querySelector("img");
       if (img) img.src = "https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg";
       var tit = cover.querySelector(".short-title");
