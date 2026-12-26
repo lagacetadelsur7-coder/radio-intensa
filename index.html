@@ -432,13 +432,13 @@ footer .flogo{font-family:'Orbitron';letter-spacing:3px;margin-bottom:8px;
 .gbtn{border:2px solid rgba(255,47,214,.55)}
 .gbtn.sel{border-color:var(--cyan);box-shadow:0 0 14px rgba(0,229,255,.6)}
 /* Reloj hora argentina */
-.clock-box{max-width:250px;margin:14px auto 0;text-align:center;background:var(--panel);
-  border:2px solid var(--cyan);border-radius:12px;padding:10px 14px;
+.clock-box{max-width:200px;margin:12px auto 0;text-align:center;background:var(--panel);
+  border:2px solid var(--cyan);border-radius:12px;padding:7px 10px;
   box-shadow:0 0 16px rgba(0,229,255,.35);animation:neonPulse 2.6s ease-in-out infinite}
-.clock-k{font-size:12px;letter-spacing:3px;color:var(--magenta);font-weight:700}
-.clock-t{font-family:'Orbitron',monospace;font-size:27px;font-weight:800;color:#fff;
-  text-shadow:0 0 14px rgba(0,229,255,.7);margin:4px 0;letter-spacing:2px}
-.clock-d{font-size:14px;color:var(--muted);text-transform:capitalize}
+.clock-k{font-size:10.5px;letter-spacing:2.5px;color:var(--magenta);font-weight:700}
+.clock-t{font-family:'Orbitron',monospace;font-size:21.5px;font-weight:800;color:#fff;
+  text-shadow:0 0 14px rgba(0,229,255,.7);margin:2px 0;letter-spacing:1.5px}
+.clock-d{font-size:12px;color:var(--muted);text-transform:capitalize}
 /* Contador de visitas llamativo */
 footer .visits{border:2px solid var(--cyan);
   box-shadow:0 0 16px rgba(0,229,255,.5),inset 0 0 12px rgba(0,229,255,.12)}
@@ -1840,6 +1840,6 @@ sb.channel("visits-live").on("postgres_changes",{event:"UPDATE",schema:"public",
 setInterval(async()=>{try{const{data}=await sb.from("visits").select("count").eq("id",1).single();if(data&&data.count!=null)vc(data.count)}catch(e){}},30000);
 </script>
 <script src="bots-ar.js?v=186"></script>
-<script src="shorts.js?v=5"></script>
+<script src="shorts.js?v=6"></script>
 </body>
 </html>

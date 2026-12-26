@@ -32,14 +32,15 @@
   var css = ""
     + ".shorts-sec{margin:18px 0 4px}"
     + ".shorts-row{display:flex;justify-content:center;padding:6px 2px 12px}"
-    + ".short-card{flex:0 0 auto;width:112px;display:block;text-decoration:none;text-align:center;font-family:inherit}"
-    + ".short-thumb{position:relative;display:block;width:112px;height:199px;border-radius:14px;overflow:hidden;border:2px solid var(--magenta,#ff2fd6);box-shadow:0 0 14px rgba(255,47,214,.45)}"
+    + ".short-card{flex:0 0 auto;width:150px;display:block;text-decoration:none;text-align:center;font-family:inherit}"
+    + ".short-thumb{position:relative;display:block;width:150px;height:267px;border-radius:16px;overflow:hidden;border:2px solid var(--magenta,#ff2fd6);box-shadow:0 0 18px rgba(255,47,214,.5)}"
     + ".short-thumb img{width:100%;height:100%;object-fit:cover;display:block}"
     + ".short-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}"
-    + ".short-play span{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ff2fd6,#00e5ff);display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;padding-left:3px;box-shadow:0 0 16px rgba(0,229,255,.7)}"
-    + ".short-badge{position:absolute;top:7px;left:7px;background:linear-gradient(135deg,#ff2fd6,#00e5ff);color:#fff;font-size:10px;font-weight:800;letter-spacing:.5px;padding:3px 8px;border-radius:999px;box-shadow:0 0 10px rgba(0,229,255,.7)}"
-    + ".short-title{display:block;margin-top:7px;font-size:12.5px;line-height:1.25;color:var(--text,#fff);font-weight:600}"
-    + "@media(min-width:700px){.short-card{width:120px}.short-thumb{width:120px;height:213px}}"
+    + ".short-play span{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ff2fd6,#00e5ff);display:flex;align-items:center;justify-content:center;color:#fff;font-size:21px;padding-left:4px;box-shadow:0 0 18px rgba(0,229,255,.7)}"
+    + ".short-badge{position:absolute;top:9px;left:9px;background:linear-gradient(135deg,#ff2fd6,#00e5ff);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.5px;padding:4px 10px;border-radius:999px;box-shadow:0 0 10px rgba(0,229,255,.7)}"
+    + ".short-title{display:block;margin-top:9px;font-size:14.5px;line-height:1.25;color:var(--text,#fff);font-weight:700}"
+    + ".shorts-all{display:block;width:max-content;max-width:90%;margin:2px auto 14px;padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,#ff2fd6,#00e5ff);color:#fff;font-weight:800;font-size:15px;text-decoration:none;text-align:center;box-shadow:0 0 18px rgba(0,229,255,.55);font-family:inherit}"
+    + "@media(min-width:700px){.short-card{width:170px}.short-thumb{width:170px;height:302px}}"
     + "";
 
   function tarjeta(s, esPortada) {
@@ -84,7 +85,8 @@
     var sec = document.createElement("div");
     sec.className = "shorts-sec";
     sec.innerHTML = '<h2 class="sec">🎬 NUESTROS SHORTS</h2><div class="shorts-row">'
-      + tarjeta(ULTIMO_SHORT, true) + "</div>";
+      + tarjeta(ULTIMO_SHORT, true) + "</div>"
+      + '<a class="shorts-all" href="' + YT_SHORTS + '" target="_blank" rel="noopener noreferrer">▶ Ver todos los Shorts</a>';
     clock.parentNode.insertBefore(sec, clock);
     actualizarPortadaAutomatica(sec);
   }
