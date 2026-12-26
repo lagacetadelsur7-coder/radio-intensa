@@ -1114,8 +1114,8 @@ ubicar();window.addEventListener('resize',ubicar);
 
 /* Formulario de contacto */
 (function(){try{
-var a=document.querySelector('a[href^="mailto:"]'); if(!a) return;
-a.addEventListener('click',function(e){e.preventDefault();
+var enlaces=document.querySelectorAll('a[href^="mailto:"]'); if(!enlaces.length) return;
+enlaces.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();
  var d=document.createElement('div');
  d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center';
  d.innerHTML='<div style="background:#14142a;color:#fff;padding:22px;border-radius:16px;width:min(92vw,420px);border:2px solid #00e5ff">'
@@ -1132,7 +1132,7 @@ a.addEventListener('click',function(e){e.preventDefault();
   var n=d.querySelector('#ct-n').value,a2=d.querySelector('#ct-a').value,m=d.querySelector('#ct-m').value,t=d.querySelector('#ct-t').value;
   fetch('https://formsubmit.co/ajax/caerod2020@gmail.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:n,apellido:a2,motivo:m,mensaje:t})}).then(function(){alert('Mensaje enviado')}).catch(function(){alert('No se pudo enviar')});
   d.remove();};
-});
+});});
 }catch(e){}})();
 
 /* Botones nav neon */
