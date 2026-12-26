@@ -37,8 +37,8 @@
   /* ▼▼ REEL EL MENSAJERO ▼▼ */
   var MENSAJERO = {
     titulo: "Todo lo que buscás, en un solo lugar",
-    mini: "https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/mensajero/miniatura-reel-mensajero-secciones.jpg",
-    video: "https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/mensajero/reel-mensajero-secciones.mp4",
+    mini: "https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/mensajero/miniatura-reel-mensajero-hiperrealista.jpg",
+    video: "https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/mensajero/reel-mensajero-hiperrealista.mp4",
     sitio: "https://el-mensajero-noticias.vercel.app/"
   };
   /* ▲▲ fin reel ▲▲ */
