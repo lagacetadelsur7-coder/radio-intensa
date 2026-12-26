@@ -36,9 +36,9 @@
 
   /* ▼▼ REEL EL MENSAJERO ▼▼ */
   var MENSAJERO = {
-    titulo: "Noticias que impactan",
-    mini: "https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/mensajero/miniatura-reel-mensajero.jpg",
-    video: "https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/mensajero/reel-mensajero-impactante.mp4",
+    titulo: "Todo lo que buscás, en un solo lugar",
+    mini: "https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/mensajero/miniatura-reel-mensajero-secciones.jpg",
+    video: "https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/mensajero/reel-mensajero-secciones.mp4",
     sitio: "https://el-mensajero-noticias.vercel.app/"
   };
   /* ▲▲ fin reel ▲▲ */
@@ -53,16 +53,16 @@
     + ".short-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}"
     + ".short-play span{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ff2fd6,#00e5ff);display:flex;align-items:center;justify-content:center;color:#fff;font-size:21px;padding-left:4px;box-shadow:0 0 18px rgba(0,229,255,.7)}"
     + ".short-badge{position:absolute;top:9px;left:9px;background:linear-gradient(135deg,#ff2fd6,#00e5ff);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.5px;padding:4px 10px;border-radius:999px;box-shadow:0 0 10px rgba(0,229,255,.7)}"
-    + ".mensajero-thumb{border-color:#ffd60a;box-shadow:0 0 18px rgba(255,214,10,.55)}"
-    + ".mensajero-badge{background:#ffd60a;color:#0b1e3a;box-shadow:0 0 10px rgba(255,214,10,.8)}"
-    + ".mensajero-play span{background:linear-gradient(135deg,#ffd60a,#ff9500);color:#0b1e3a;box-shadow:0 0 18px rgba(255,214,10,.75)}"
+    + ".mensajero-thumb{border-color:#ff1a1a;box-shadow:0 0 18px rgba(255,26,26,.65)}"
+    + ".mensajero-badge{background:linear-gradient(135deg,#ff1a1a,#b30000);color:#fff;box-shadow:0 0 10px rgba(255,26,26,.85)}"
+    + ".mensajero-play span{background:linear-gradient(135deg,#ff1a1a,#b30000);color:#fff;box-shadow:0 0 18px rgba(255,26,26,.8)}"
     + ".short-title{display:block;margin-top:9px;min-height:36px;font-size:14.5px;line-height:1.25;color:var(--text,#fff);font-weight:700}"
     + ".shorts-all{display:block;width:100%;box-sizing:border-box;margin:2px auto 14px;padding:10px 8px;border-radius:999px;background:linear-gradient(135deg,#ff2fd6,#00e5ff);color:#fff;font-weight:800;font-size:14px;text-decoration:none;text-align:center;box-shadow:0 0 18px rgba(0,229,255,.55);font-family:inherit}"
-    + ".mensajero-btn{display:block;width:100%;box-sizing:border-box;margin:2px auto 14px;padding:10px 8px;border-radius:999px;background:#0b1e3a;border:2px solid #ffd60a;color:#fff;font-weight:800;font-size:14px;text-decoration:none;text-align:center;box-shadow:0 0 18px rgba(255,214,10,.45);font-family:inherit}"
+    + ".mensajero-btn{display:block;width:100%;box-sizing:border-box;margin:2px auto 14px;padding:10px 8px;border-radius:999px;background:#0b1e3a;border:2px solid #ff1a1a;color:#fff;font-weight:800;font-size:14px;text-decoration:none;text-align:center;box-shadow:0 0 18px rgba(255,26,26,.55);font-family:inherit}"
     + ".reel-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}"
     + ".reel-box{position:relative}"
     + ".reel-box video{display:block;height:min(90dvh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;max-width:calc(100vw - 32px);border-radius:16px;background:#000;object-fit:contain}"
-    + ".reel-close{position:absolute;top:8px;right:8px;z-index:2;width:40px;height:40px;border-radius:50%;border:2px solid #ffd60a;background:rgba(11,30,58,.85);color:#fff;font-size:19px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}"
+    + ".reel-close{position:absolute;top:8px;right:8px;z-index:2;width:40px;height:40px;border-radius:50%;border:2px solid #ff1a1a;background:rgba(11,30,58,.85);color:#fff;font-size:19px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}"
     + "@media(min-width:700px){.short-col{width:170px}.short-thumb{width:170px;height:302px}}"
     + "";
 
