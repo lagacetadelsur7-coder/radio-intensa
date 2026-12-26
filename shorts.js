@@ -3,7 +3,8 @@
    Cada tarjeta enlaza a YouTube (pesa menos y suma visitas en el canal).
 
    PORTADA = ÚLTIMO SHORT SUBIDO:
-   La primera tarjeta es la portada y debe ser el short más reciente.
+   SOLO queda la portada "ÚLTIMO SHORT" (pedido de Cé 26/12/2026):
+   una sola tarjeta centrada, donde siempre va cargado el último short.
    Hoy se actualiza a mano en ULTIMO_SHORT (un solo lugar: titulo y mini)
    cuando se sube un short nuevo; después subir ?v= en index.html.
    DESTINO FIJO pedido por Cé: al tocar cualquier miniatura/portada se va
@@ -28,23 +29,18 @@
   };
   /* ▲▲ fin portada ▲▲ */
 
-  var RI_SHORTS = [
-    { titulo: "¿Realmente le pedirías tres deseos?", mini: BASE + "mini-arenas-2.jpg" },
-    { titulo: "Escuchá y chateá en vivo", mini: BASE + "miniatura-shorts-promo-radio-v2.jpg" }
-  ];
-
   var css = ""
     + ".shorts-sec{margin:18px 0 4px}"
-    + ".shorts-row{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}"
-    + ".short-card{flex:0 0 auto;width:104px;scroll-snap-align:start;display:block;text-decoration:none;text-align:center;font-family:inherit}"
-    + ".short-thumb{position:relative;display:block;width:104px;height:185px;border-radius:14px;overflow:hidden;border:2px solid var(--magenta,#ff2fd6);box-shadow:0 0 14px rgba(255,47,214,.45)}"
+    + ".shorts-row{display:flex;justify-content:center;padding:6px 2px 12px}"
+    + ".short-card{flex:0 0 auto;width:112px;display:block;text-decoration:none;text-align:center;font-family:inherit}"
+    + ".short-thumb{position:relative;display:block;width:112px;height:199px;border-radius:14px;overflow:hidden;border:2px solid var(--magenta,#ff2fd6);box-shadow:0 0 14px rgba(255,47,214,.45)}"
     + ".short-thumb img{width:100%;height:100%;object-fit:cover;display:block}"
     + ".short-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}"
     + ".short-play span{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ff2fd6,#00e5ff);display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;padding-left:3px;box-shadow:0 0 16px rgba(0,229,255,.7)}"
     + ".short-badge{position:absolute;top:7px;left:7px;background:linear-gradient(135deg,#ff2fd6,#00e5ff);color:#fff;font-size:10px;font-weight:800;letter-spacing:.5px;padding:3px 8px;border-radius:999px;box-shadow:0 0 10px rgba(0,229,255,.7)}"
     + ".short-title{display:block;margin-top:7px;font-size:12.5px;line-height:1.25;color:var(--text,#fff);font-weight:600}"
-    + "@media(min-width:700px){.short-card{width:124px}.short-thumb{width:124px;height:220px}}"
-    + ".shorts-yt{display:inline-block;margin:2px 0 10px;padding:8px 18px;border-radius:999px;background:linear-gradient(135deg,#ff2fd6,#00e5ff);color:#fff;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 0 14px rgba(0,229,255,.55)}";
+    + "@media(min-width:700px){.short-card{width:120px}.short-thumb{width:120px;height:213px}}"
+    + "";
 
   function tarjeta(s, esPortada) {
     var href = YT_SHORTS; /* destino fijo: página de Shorts del canal */
@@ -87,10 +83,8 @@
 
     var sec = document.createElement("div");
     sec.className = "shorts-sec";
-    var cards = tarjeta(ULTIMO_SHORT, true)
-      + RI_SHORTS.map(function (s) { return tarjeta(s, false); }).join("");
-    sec.innerHTML = '<h2 class="sec">🎬 NUESTROS SHORTS</h2><div class="shorts-row">' + cards + "</div>"
-      + '<div style="text-align:center"><a class="shorts-yt" href="' + YT_SHORTS + '" target="_blank" rel="noopener noreferrer">▶ Ver todos en YouTube</a></div>';
+    sec.innerHTML = '<h2 class="sec">🎬 NUESTROS SHORTS</h2><div class="shorts-row">'
+      + tarjeta(ULTIMO_SHORT, true) + "</div>";
     clock.parentNode.insertBefore(sec, clock);
     actualizarPortadaAutomatica(sec);
   }
