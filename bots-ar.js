@@ -783,6 +783,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
             var clase=esL?'ri-lali-ava':'ri-cesar-ava';
             if(ava&&!ava.classList.contains(clase)){
               ava.classList.add(clase);
+              if(esC){ return; }
               var wrap=document.createElement('span');
               wrap.style.cssText='position:relative;display:inline-flex;flex:none';
               ava.parentNode.insertBefore(wrap,ava); wrap.appendChild(ava);
@@ -954,7 +955,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
         var esMujerB=(avaKey&&avaKey[0]==='f')||MUJERES.indexOf(nick.toLowerCase())>=0;
         try{ if(!avaKey&&guessGender(nick)==='f') esMujerB=true; }catch(e){}
         var borde=/^suricatah$/i.test(nick)?'#39ff6a':(esLali||esMujerB?'#ff2fd6':'#00e5ff');
-        html+='<div class="ri-user"><span class="ri-ava'+(esLali?' ri-lali-ava':esCesar?' ri-cesar-ava':'')+'" style="background:linear-gradient(135deg,'+col+'66,#14142a);border:2px solid '+borde+';box-shadow:0 0 10px '+borde+'">'+cara+(esLali?'<span class="ri-destello ri-d1">✨</span><span class="ri-destello ri-d2">✨</span><span class="ri-destello ri-d3">✨</span>':esCesar?'<span class="ri-destello ri-d1">♠</span><span class="ri-destello ri-d2">♠</span><span class="ri-destello ri-d3">♠</span>':'')+'</span><span style="color:'+col+';text-shadow:'+(esLali?'0 0 8px #ff6ec7,0 0 20px rgba(255,110,199,.75)':'0 0 8px '+col)+'">'+nick.replace(/</g,'&lt;')+(esLali?' <span class="lali-heart">💖</span>':esCesar?' <span class="cesar-joker"><span class="naipe">♠</span></span>':/^suricatah$/i.test(nick)?' <span style="color:#ffd23f">⭐ADM</span>':'')+'</span><span>'+bandera(cc)+'</span><span class="ri-dot"></span></div>';
+        html+='<div class="ri-user"><span class="ri-ava'+(esLali?' ri-lali-ava':esCesar?' ri-cesar-ava':'')+'" style="background:linear-gradient(135deg,'+col+'66,#14142a);border:2px solid '+borde+';box-shadow:0 0 10px '+borde+'">'+cara+(esLali?'<span class="ri-destello ri-d1">✨</span><span class="ri-destello ri-d2">✨</span><span class="ri-destello ri-d3">✨</span>':'')+'</span><span style="color:'+col+';text-shadow:'+(esLali?'0 0 8px #ff6ec7,0 0 20px rgba(255,110,199,.75)':'0 0 8px '+col)+'">'+nick.replace(/</g,'&lt;')+(esLali?' <span class="lali-heart">💖</span>':esCesar?' <span class="cesar-joker"><span class="naipe">♠</span></span>':/^suricatah$/i.test(nick)?' <span style="color:#ffd23f">⭐ADM</span>':'')+'</span><span>'+bandera(cc)+'</span><span class="ri-dot"></span></div>';
       }
       fila('Suricatah','🙂','AR'); fila('Lali','🙂','AR'); fila('César','🙂','AR'); Object.keys(humanos).forEach(function(k){ if(humanos[k]&&!/^suricatah$/i.test(humanos[k].nick)) fila(humanos[k].nick,'🙂',humanos[k].pais,humanos[k].ava); }); BOTS.slice().reverse().forEach(function(b){ if(!/^suricatah$/i.test(b[0])) fila(b[0],'🙂',b[1]); });
       lista.innerHTML=html;
