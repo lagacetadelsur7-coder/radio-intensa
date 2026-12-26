@@ -238,8 +238,12 @@ h2.sec::before{content:"";display:inline-block;width:26px;height:3px;margin-righ
   box-shadow:0 4px 26px rgba(0,177,234,.5);animation:mpPulse 2.2s infinite}
 @keyframes mpPulse{0%,100%{box-shadow:0 0 14px rgba(95,220,255,.7),0 0 38px rgba(0,177,234,.4),0 4px 26px rgba(0,177,234,.5)}50%{box-shadow:0 0 22px rgba(95,220,255,.95),0 0 55px rgba(0,177,234,.6),0 4px 40px rgba(0,177,234,.9)}}
 .sbtn .ico{font-size:21px}
-.sbtn.ms{background:#fff;padding:9px 26px;border:3px solid #ffd23f;box-shadow:0 0 16px rgba(255,210,63,.75),0 0 46px rgba(255,210,63,.32),0 4px 26px rgba(255,255,255,.28)}
-.sbtn.ms img{height:36px;width:auto;display:block;border-radius:6px}
+.sbtn.ms{background:linear-gradient(135deg,#050f2b,#123a7a 55%,#050f2b);padding:10px 24px 10px 14px;border:3px solid #ffd23f;gap:14px;box-shadow:0 0 18px rgba(255,210,63,.85),0 0 52px rgba(255,210,63,.38),0 6px 30px rgba(18,58,122,.65)}
+.sbtn.ms img{height:56px;width:56px;object-fit:cover;object-position:6% 50%;display:block;border-radius:50%;background:#fff;border:2px solid #ffd23f;flex:none}
+.sbtn.ms .ms-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.12;text-align:left}
+.sbtn.ms .ms-name{font-family:Georgia,'Times New Roman',serif;font-size:23px;font-weight:800;letter-spacing:.5px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.55);white-space:nowrap}
+.sbtn.ms .ms-name b{color:#ffd23f}
+.sbtn.ms .ms-sub{font-size:11.5px;font-weight:700;letter-spacing:2.6px;color:#ffe9a8;text-transform:uppercase;white-space:nowrap}
 /* CHAT: links, gifs, stickers, picker */
 .chat-link{color:var(--cyan);text-decoration:underline;word-break:break-all}
 .chat-link:hover{color:#fff}
@@ -481,7 +485,7 @@ footer .visits{border:2px solid var(--cyan);
     <a class="sbtn ig" href="https://www.instagram.com/intensaradio24.7/" target="_blank" rel="noopener"><span class="ico">📷</span>Instagram</a>
     <a class="sbtn yt" href="https://www.youtube.com/@intensaradio" target="_blank" rel="noopener"><span class="ico">▶</span>YouTube</a>
     <a class="sbtn mp" href="mailto:caerod2020@gmail.com"><span class="ico">❤️</span>Contactanos</a>
-    <a class="sbtn ms" href="https://el-mensajero-noticias.vercel.app/" target="_blank" rel="noopener" title="El Mensajero Noticias - Semanario Digital"><img loading="lazy" decoding="async" src="https://el-mensajero-noticias.vercel.app/assets/logo-mensajero.webp" alt="El Mensajero Noticias"></a>
+    <a class="sbtn ms" href="https://el-mensajero-noticias.vercel.app/" target="_blank" rel="noopener" title="El Mensajero Noticias - Semanario Digital"><img loading="lazy" decoding="async" src="https://el-mensajero-noticias.vercel.app/assets/logo-mensajero.webp" alt="El Mensajero Noticias"><span class="ms-txt"><span class="ms-name">El <b>Mensajero</b></span><span class="ms-sub">Noticias · Semanario digital</span></span></a>
   </div>
 </section>
 <div class="layout">
