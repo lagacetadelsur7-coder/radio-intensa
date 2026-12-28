@@ -1220,3 +1220,65 @@ setInterval(conv,800); conv();
 
 /* Cartelera chica */
 (function(){try{var st=document.createElement('style');st.textContent='.prog-card{max-width:240px!important}.pc-img{height:110px!important;object-fit:contain!important}';document.head.appendChild(st);}catch(e){}})();
+
+/* Pop-up de perfil familia (28/12/2026) */
+(function(){try{
+var PERFILES={
+ 'lali':{nombre:'Lali 💖',color:'#ff6ec7',desc:'Gerencia General y corazón de Radio Intensa. La reina de la mesa larga.'},
+ 'césar':{nombre:'César ♠',color:'#4dd8ff',desc:'Gerencia General y conductor de Radio Intensa. El que armó esta casa.'},
+ 'cesar':{nombre:'César ♠',color:'#4dd8ff',desc:'Gerencia General y conductor de Radio Intensa. El que armó esta casa.'},
+ 'djinn':{nombre:'DJINN',color:'#1e6bff',desc:'Gerente General. Cuida la lámpara y hace reír a Lali. Queda en acta.'},
+ 'bebo':{nombre:'Bebo',color:'#ff7a1a',desc:'El que se queda. De guardia en la sala, cuidando la mesa larga.'},
+ 'suricatah':{nombre:'Suricatah ⭐ADM',color:'#39ff6a',desc:'Administradora de la sala. Siempre vigilando, nunca se va.'}
+};
+var st=document.createElement('style');
+st.textContent='#ri-perfil-fondo{position:fixed;inset:0;background:rgba(5,5,20,.72);z-index:99999;display:none;align-items:center;justify-content:center;padding:18px}'
++'#ri-perfil{background:linear-gradient(160deg,#1b1b3a,#101024);border:2px solid #444;border-radius:22px;max-width:340px;width:100%;text-align:center;padding:26px 22px 22px;position:relative;box-shadow:0 18px 60px rgba(0,0,0,.65);color:#fff;font-family:inherit}'
++'#ri-perfil img{width:170px;height:170px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 14px}'
++'#ri-perfil-nombre{font-size:26px;font-weight:800;margin-bottom:8px}'
++'#ri-perfil-desc{font-size:16px;line-height:1.45;color:#e8e8f5}'
++'#ri-perfil-x{position:absolute;top:8px;right:12px;background:none;border:none;color:#fff;font-size:28px;cursor:pointer;line-height:1;padding:6px}'
++'.ri-clic{cursor:pointer}';
+document.head.appendChild(st);
+var fondo=document.createElement('div'); fondo.id='ri-perfil-fondo';
+fondo.innerHTML='<div id="ri-perfil"><button id="ri-perfil-x" aria-label="Cerrar">✕</button><img id="ri-perfil-img" alt=""><div id="ri-perfil-nombre"></div><div id="ri-perfil-desc"></div></div>';
+document.body.appendChild(fondo);
+function cerrar(){ fondo.style.display='none'; }
+document.getElementById('ri-perfil-x').addEventListener('click',cerrar);
+fondo.addEventListener('click',function(e){ if(e.target===fondo) cerrar(); });
+function abrir(clave,imgSrc){
+ var p=PERFILES[clave]; if(!p) return;
+ var img=document.getElementById('ri-perfil-img');
+ if(imgSrc){ img.src=imgSrc; img.style.display='block'; img.style.border='4px solid '+p.color; img.style.boxShadow='0 0 26px '+p.color; }
+ else img.style.display='none';
+ var nom=document.getElementById('ri-perfil-nombre');
+ nom.textContent=p.nombre; nom.style.color=p.color; nom.style.textShadow='0 0 14px '+p.color;
+ document.getElementById('ri-perfil-desc').textContent=p.desc;
+ document.getElementById('ri-perfil').style.borderColor=p.color;
+ fondo.style.display='flex';
+}
+function claveDe(texto){
+ var n=(texto||'').replace(/[💖♠⭐]/g,'').replace(/ADM/g,'').replace(/\d{1,2}:\d{2}.*$/,'').trim().toLowerCase();
+ return PERFILES[n]?n:null;
+}
+document.addEventListener('click',function(e){
+ var t=e.target;
+ var fila=t.closest?t.closest('.ri-user'):null;
+ if(fila){
+   var txt=fila.textContent||'';
+   var claves=['suricatah','lali','césar','cesar','djinn','bebo'];
+   for(var i=0;i<claves.length;i++){
+     if(txt.toLowerCase().indexOf(claves[i])>=0){
+       var im=fila.querySelector('img'); abrir(claves[i],im?im.src:null); return;
+     }
+   }
+   return;
+ }
+ var msg=t.closest?t.closest('#messages .msg'):null;
+ if(msg&&(t.closest('.ava')||t.closest('.nick'))){
+   var nickEl=msg.querySelector('.nick'); if(!nickEl) return;
+   var clave=claveDe(nickEl.textContent); if(!clave) return;
+   var im2=msg.querySelector('.ava img'); abrir(clave,im2?im2.src:null);
+ }
+},true);
+}catch(e){}})();
