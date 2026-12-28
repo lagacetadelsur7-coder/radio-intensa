@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Radio Intensa — En vivo</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📻</text></svg>">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#07070f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Radio Intensa">
+<link rel="apple-touch-icon" href="https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/djinn/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -1846,5 +1853,30 @@ setInterval(async()=>{try{const{data}=await sb.from("visits").select("count").eq
 </script>
 <script src="bots-ar.js?v=191"></script>
 <script src="shorts.js?v=9"></script>
+<script>
+/* App instalable Radio Intensa: boton flotante, no toca nada mas */
+(function(){
+  try{
+    if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+    var yaInstalada = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if(yaInstalada) return;
+    var pedido = null;
+    var btn = document.createElement('button');
+    btn.textContent = '📲 Instalar la app';
+    btn.setAttribute('aria-label','Instalar la app de Radio Intensa');
+    btn.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:9999;display:none;align-items:center;gap:6px;padding:11px 18px;border:1px solid rgba(255,150,40,.85);border-radius:999px;background:linear-gradient(135deg,#ff7a1a,#ff2fd6);color:#fff;font-family:Rajdhani,sans-serif;font-size:16px;font-weight:700;letter-spacing:.5px;box-shadow:0 6px 22px rgba(255,90,20,.55);cursor:pointer';
+    document.body.appendChild(btn);
+    window.addEventListener('beforeinstallprompt', function(e){
+      e.preventDefault(); pedido = e; btn.style.display = 'inline-flex';
+    });
+    btn.addEventListener('click', function(){
+      if(!pedido) return;
+      pedido.prompt();
+      pedido.userChoice.then(function(){ pedido = null; btn.style.display = 'none'; });
+    });
+    window.addEventListener('appinstalled', function(){ btn.style.display = 'none'; });
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
