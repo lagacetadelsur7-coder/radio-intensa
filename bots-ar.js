@@ -1079,7 +1079,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
       var ch=sb.channel('ri-presencia',{config:{presence:{key:miId}}});
       var lkPedido='';
       function miNick(){ var i=document.getElementById('nick'); var n=i?i.value.trim():'';
-        var _x=(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,''); var esProt=_x==='lali'?'rlo':(_x==='cesar'?'rce':((_x==='suricatah'||_x==='suricatahadm')?'rsu':''));
+        var _x=(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,''); var esProt=_x==='lali'?'rlo':(_x==='cesar'?'rce':(_x==='djinn'?'rdj':((_x==='suricatah'||_x==='suricatahadm')?'rsu':'')));
         if(esProt&&!localStorage.getItem(esProt)){
           if(lkPedido!==n){ lkPedido=n; try{ if(typeof lk==='function') lk(n); }catch(e){} }
           if(!localStorage.getItem(esProt)) return '';
