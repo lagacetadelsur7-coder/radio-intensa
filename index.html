@@ -1875,7 +1875,7 @@ setInterval(async()=>{try{const{data}=await sb.from("visits").select("count").eq
     });
     window.addEventListener('appinstalled', function(){
       btn.style.display = 'none';
-      try{ if(typeof sb !== 'undefined' && sb && sb.from){ sb.from('messages').insert({nick:'__app_instalada__', text:'1', color:'#000000'}).then(function(){}); } }catch(e){}
+      try{ if(typeof sb !== 'undefined' && sb && sb.from){ sb.from('messages').insert({nick:'__app_instalada__', text:'1'}).then(function(){}); } }catch(e){}
     });
   }catch(e){}
 })();
