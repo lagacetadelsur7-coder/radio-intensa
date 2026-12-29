@@ -946,7 +946,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
         var esLali=/^lali$/i.test(nick), esCesar=/^c[e\u00E9]sar$/i.test(nick), esBebo=/^bebo$/i.test(nick), esDjinn=/^djinn$/i.test(nick);
         var col=esLali?"#ff6ec7":esCesar?"#4dd8ff":esBebo?"#ff7a1a":esDjinn?"#1e6bff":(nick==="Radio Intensa"?"#ff2fd6":PAL[h%PAL.length]);
         var cara=ava; try{ cara=faceFor(nick, guessGender(nick)); }catch(e){}
-        if(esCesar) cara='<img src="https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/djinn/cesar-joker4.jpg">';
+        if(esCesar) cara='<img src="https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/djinn/cesar-joker5.jpg">';
         if(/^suricatah$/i.test(nick)) cara='<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Meerkat_%28Suricata_suricatta%29_Tswalu.jpg/250px-Meerkat_%28Suricata_suricatta%29_Tswalu.jpg">';
         else if(esBebo) cara='<img src="https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/djinn/bebo-placa.jpg">';
         else if(esDjinn) cara='<img src="https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/djinn/djinn-avatar2.jpg">';
@@ -972,7 +972,7 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
         var nick=nickEl.textContent.replace(/[💖♠]/g,'').replace(/\d{1,2}:\d{2}.*$/,'').trim();
         var propio=''; try{ propio=document.getElementById('nick').value.trim(); }catch(e){}
         if(!nick||/^lali$/i.test(nick)||/^c[e\u00E9]sar$/i.test(nick)||nick==='Radio Intensa') { div.dataset.riAva='1'; return; }
-        if(/^c[e\u00E9]sar$/i.test(nick)){ ava.innerHTML='<img src="https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/djinn/cesar-joker4.jpg">'; } var humanoAva=''; Object.keys(humanos).forEach(function(k){ if(humanos[k]&&humanos[k].nick===nick&&humanos[k].ava) humanoAva=humanos[k].ava; });
+        if(/^c[e\u00E9]sar$/i.test(nick)){ ava.innerHTML='<img src="https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/djinn/cesar-joker5.jpg">'; } var humanoAva=''; Object.keys(humanos).forEach(function(k){ if(humanos[k]&&humanos[k].nick===nick&&humanos[k].ava) humanoAva=humanos[k].ava; });
         var miAva=''; try{ miAva=localStorage.getItem('ri_ava_key')||''; }catch(e){} if(nick===propio&&miAva&&AVATARES[miAva]){ ava.innerHTML='<img src="'+AVATARES[miAva]+'">'; div.dataset.riAva='1'; return; } if(humanoAva&&AVATARES[humanoAva]){ ava.innerHTML='<img src="'+AVATARES[humanoAva]+'">'; div.dataset.riAva='1'; return; }
         if(/^djinn$/i.test(nick)) ava.innerHTML='<img src="https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/djinn/djinn-avatar2.jpg">';
         else if(/^bebo$/i.test(nick)) ava.innerHTML='<img src="https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/djinn/bebo-placa.jpg">';
