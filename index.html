@@ -24,7 +24,7 @@
 <link rel="preload" as="script" href="img-fix.js?v=4">
 <link rel="preload" as="script" href="bots-extra.js?v=12">
 <link rel="preload" as="script" href="bots-extra2.js?v=1">
-<link rel="preload" as="script" href="bots-ar.js?v=215">
+<link rel="preload" as="script" href="bots-ar.js?v=216">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
 <script>try{var _t=localStorage.getItem('ri-theme');if(_t==='day')document.documentElement.setAttribute('data-theme','day');}catch(e){}</script>
@@ -624,7 +624,7 @@ const connEl = document.getElementById("connStatus");
 const nickInput = document.getElementById("nick");
 const textInput = document.getElementById("msgtext");
 const chatMain = document.getElementById("chatMain");
-function getNick(){ return nickInput.value.trim(); }
+function getNick(){ var n=nickInput.value.trim(); var x=n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,""); if(x==="cesar")return "César"; if(x==="lali")return "Lali"; if(x==="suricatah"||x==="suricatahadm")return "Suricatah"; if(x==="djinn")return "DJINN"; if(x==="bebo")return "Bebo"; return n; }
 const facePickerEl = document.getElementById("facePicker");
 let facePickerG = null;
 function closeFacePicker(){ facePickerEl.style.display="none"; facePickerG=null; }
@@ -1850,7 +1850,7 @@ function vc(v){document.getElementById("visitCount").textContent=Number(v).toLoc
 sb.channel("visits-live").on("postgres_changes",{event:"UPDATE",schema:"public",table:"visits"},p=>{if(p.new&&p.new.count!=null)vc(p.new.count)}).subscribe();
 setInterval(async()=>{try{const{data}=await sb.from("visits").select("count").eq("id",1).single();if(data&&data.count!=null)vc(data.count)}catch(e){}},30000);
 </script>
-<script src="bots-ar.js?v=215"></script>
+<script src="bots-ar.js?v=216"></script>
 <script src="shorts.js?v=9"></script>
 <script>
 /* App instalable Radio Intensa: boton flotante, no toca nada mas */
