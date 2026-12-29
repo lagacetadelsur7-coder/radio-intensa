@@ -1107,9 +1107,59 @@ audio.onplaying=()=>{clearTimeout(rT);rN=0;};
 (function(){try{
 var b=document.createElement('button');b.id='ri-share';b.textContent='🔗 Compartir enlace';
 b.style.cssText='background:linear-gradient(90deg,#ff2fd6,#00e5ff);color:#fff;font-weight:800;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;font-size:1rem;box-shadow:0 0 14px rgba(0,229,255,.55)';
-b.onclick=function(){var d={title:'Radio Intensa',text:'Escuchá Radio Intensa en vivo',url:'https://radiointensa.net/'};
- if(navigator.share){navigator.share(d).catch(function(){})}
- else if(navigator.clipboard){navigator.clipboard.writeText('https://radiointensa.net/');b.textContent='✅ Enlace copiado';setTimeout(function(){b.textContent='🔗 Compartir enlace'},2000)}};
+var ENLACE='https://radiointensa.net/';
+var TEXTO='Escuchá Radio Intensa en vivo: '+ENLACE;
+var panel=null;
+function cerrarPanel(){ if(panel){ panel.remove(); panel=null; document.removeEventListener('click',fuera,true); } }
+function fuera(e){ if(panel && !panel.contains(e.target) && e.target!==b) cerrarPanel(); }
+function abrirPanel(){
+ if(panel){ cerrarPanel(); return; }
+ panel=document.createElement('div');
+ panel.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:100000;background:#0b0b1e;border:2px solid #00e5ff;border-radius:18px;padding:20px;box-shadow:0 0 30px rgba(0,229,255,.5);width:min(92vw,340px);text-align:center;font-family:inherit';
+ var enc=encodeURIComponent(TEXTO), encUrl=encodeURIComponent(ENLACE);
+ var opciones=[
+  ['📋 Copiar enlace', null],
+  ['💬 WhatsApp','https://wa.me/?text='+enc],
+  ['✈️ Telegram','https://t.me/share/url?url='+encUrl+'&text='+encodeURIComponent('Escuchá Radio Intensa en vivo')],
+  ['📘 Facebook','https://www.facebook.com/sharer/sharer.php?u='+encUrl],
+  ['🐦 Twitter / X','https://twitter.com/intent/tweet?text='+enc],
+  ['✉️ Gmail','https://mail.google.com/mail/?view=cm&fs=1&su='+encodeURIComponent('Radio Intensa en vivo')+'&body='+enc],
+  ['📧 Outlook','https://outlook.live.com/mail/0/deeplink/compose?subject='+encodeURIComponent('Radio Intensa en vivo')+'&body='+enc],
+  ['💼 LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+encUrl]
+ ];
+ var titulo=document.createElement('div');
+ titulo.textContent='Compartir Radio Intensa';
+ titulo.style.cssText='color:#fff;font-weight:800;font-size:1.1rem;margin-bottom:6px';
+ panel.appendChild(titulo);
+ var sub=document.createElement('div');
+ sub.textContent='radiointensa.net';
+ sub.style.cssText='color:#00e5ff;font-weight:700;margin-bottom:14px';
+ panel.appendChild(sub);
+ opciones.forEach(function(op){
+  var btn=document.createElement('button');
+  btn.textContent=op[0];
+  btn.style.cssText='display:block;width:100%;margin:8px 0;padding:12px;border:0;border-radius:12px;background:linear-gradient(90deg,#ff2fd6,#00e5ff);color:#fff;font-weight:800;font-size:1rem;cursor:pointer';
+  btn.onclick=function(){
+   if(!op[1]){
+    if(navigator.clipboard){ navigator.clipboard.writeText(ENLACE); }
+    btn.textContent='✅ ¡Enlace copiado!';
+    setTimeout(cerrarPanel,900);
+   } else {
+    window.open(op[1],'_blank','noopener');
+    cerrarPanel();
+   }
+  };
+  panel.appendChild(btn);
+ });
+ var cerrar=document.createElement('button');
+ cerrar.textContent='✕ Cerrar';
+ cerrar.style.cssText='display:block;width:100%;margin:12px 0 0;padding:10px;border:1px solid #555;border-radius:12px;background:transparent;color:#ccc;font-weight:700;cursor:pointer';
+ cerrar.onclick=cerrarPanel;
+ panel.appendChild(cerrar);
+ document.body.appendChild(panel);
+ setTimeout(function(){ document.addEventListener('click',fuera,true); },50);
+}
+b.onclick=abrirPanel;
 function ubicar(){var mob=window.matchMedia('(max-width:640px)').matches;
  var destino=mob?document.querySelector('.live-badge'):document.querySelector('.vol');
  if(destino&&destino.parentNode){if(mob){destino.parentNode.insertBefore(b,destino.nextSibling);b.style.margin='10px auto 0';b.style.display='block'}
