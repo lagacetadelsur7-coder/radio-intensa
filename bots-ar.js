@@ -1388,7 +1388,7 @@ var st=document.createElement('style');
 st.textContent='#messages .msg img.chat-gif,#messages .msg img.pc-img,#messages .msg>img{cursor:pointer}'
 +'#ri-chatimg-fondo{position:fixed;inset:0;background:rgba(5,5,20,.82);z-index:99999;display:none;align-items:center;justify-content:center;padding:18px}'
 +'#ri-chatimg{background:linear-gradient(160deg,#1b1b3a,#101024);border:2px solid #ff2fd6;border-radius:22px;max-width:640px;width:100%;max-height:92vh;overflow:auto;text-align:center;padding:22px 22px 24px;position:relative;box-shadow:0 18px 60px rgba(0,0,0,.65),0 0 26px rgba(255,47,214,.35);color:#fff;font-family:inherit}'
-+'#ri-chatimg img{width:100%;max-height:72vh;object-fit:contain;background:#0b0b1e;border-radius:16px;display:block;margin:0 auto 14px}'
++'#ri-chatimg img{width:100%;max-height:min(62vh,520px);object-fit:contain;background:#0b0b1e;border-radius:16px;display:block;margin:0 auto 14px}'
 +'#ri-chatimg-nombre{font-size:26px;font-weight:800;margin-bottom:6px;text-shadow:0 0 14px rgba(0,229,255,.55)}'
 +'#ri-chatimg-info{font-size:16px;line-height:1.45;color:#e8e8f5}'
 +'#ri-chatimg-x{position:absolute;top:8px;right:12px;background:rgba(5,5,20,.55);border:none;border-radius:50%;width:40px;height:40px;color:#fff;font-size:24px;cursor:pointer;line-height:1;padding:6px;z-index:2}';
@@ -1406,7 +1406,7 @@ document.addEventListener('click',function(e){
  var msg=t.closest?t.closest('#messages .msg'):null;
  if(!msg) return;
  if(t.closest('.ava')||t.closest('a')||t.closest('.stk')) return;
- var src=t.currentSrc||t.src; if(!src) return;
+ var src=t.currentSrc||t.src; if(!src) return; try{src=decodeURIComponent(src);}catch(e){} src=src.toLowerCase();
  var nombre='',info='';
  if(src.indexOf('plaquita-mensajero')>-1){ nombre='EL MENSAJERO NOTICIAS'; info='La verdad puede más que la razón · Semanario digital, todos los lunes'; }
  else if(src.indexOf('plaquita-amc')>-1){ nombre='AMC'; info='Almafuerte Medios y Contenidos'; }
@@ -1416,7 +1416,7 @@ document.addEventListener('click',function(e){
  else if(src.indexOf('plaquita-salud')>-1){ nombre='UNA SALUD DIFERENTE'; info='Norma Raquel Morsan · Miércoles 22:00 a 23:00'; }
  else if(src.indexOf('plaquita-vecinos')>-1){ nombre='VECINOS'; info='Silvy Sultani · Viernes 22:30 a 23:30'; }
  else if(src.indexOf('plaquita-arenas')>-1){ nombre='ARENAS DEL TIEMPO'; info='Lali Mitre'; }
- else if(src.indexOf('plaquita-dejavu')>-1){ nombre='DEJA VU'; info='César Moyano · Próximamente'; }
+ else if(src.indexOf('plaquita-dejavu')>-1||src.indexOf('plaquita-deja-vu')>-1||src.indexOf('deja-vu-opt')>-1){ nombre='DEJA VU'; info='César Moyano · Próximamente'; }
  else{
   var card=t.closest('.prog-card');
   if(card){
