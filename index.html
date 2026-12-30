@@ -24,7 +24,7 @@
 <link rel="preload" as="script" href="img-fix.js?v=5">
 <link rel="preload" as="script" href="bots-extra.js?v=12">
 <link rel="preload" as="script" href="bots-extra2.js?v=1">
-<link rel="preload" as="script" href="bots-ar.js?v=217">
+<link rel="preload" as="script" href="bots-ar.js?v=218">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><noscript><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"></noscript></noscript>
 <script>try{var _t=localStorage.getItem('ri-theme');if(_t==='day')document.documentElement.setAttribute('data-theme','day');}catch(e){}</script>
@@ -668,7 +668,7 @@ const seen = new Set();
     }
   });
 })();
-const GFEM=["Flor","Mica","Martu","Rochi","Cami","Valen","Abril Montes","Ailén","Ailín","Azul","Belén","Deborah","Jazmín Duarte","Karen","Milagros Ferrer","Mili","Pilar Benítez","Rocío","Romi","Sharon","Sol","Yael","Zoe","Ámbar"];
+const GFEM=["Pilar","Vale","Pato","Flor","Mica","Martu","Rochi","Cami","Valen","Abril Montes","Ailén","Ailín","Azul","Belén","Deborah","Jazmín Duarte","Karen","Milagros Ferrer","Mili","Pilar Benítez","Rocío","Romi","Sharon","Sol","Yael","Zoe","Ámbar"];
 function guessGender(nick){ const n=String(nick||""); if(GFEM.indexOf(n)>=0) return "f"; if(/^el\s/i.test(n)) return "m"; const w=n.split(/\s+/)[0]; return /a$/i.test(w)?"f":"m"; }
 const M_FACES = ["👨","🧔","👨‍🦱","👨‍🦰","👱‍♂️","🧑‍🦲","🕵️‍♂️","👷‍♂️","🧙‍♂️","💂‍♂️","🙍‍♂️","🤵‍♂️"];
 const F_FACES = ["👩","👩‍🦱","👩‍🦰","👩‍🦳","👱‍♀️","🕵️‍♀️","👷‍♀️","🧙‍♀️","👸","💃","💂‍♀️","👩‍🦲"];
@@ -1850,7 +1850,7 @@ function vc(v){document.getElementById("visitCount").textContent=Number(v).toLoc
 sb.channel("visits-live").on("postgres_changes",{event:"UPDATE",schema:"public",table:"visits"},p=>{if(p.new&&p.new.count!=null)vc(p.new.count)}).subscribe();
 setInterval(async()=>{try{const{data}=await sb.from("visits").select("count").eq("id",1).single();if(data&&data.count!=null)vc(data.count)}catch(e){}},30000);
 </script>
-<script defer src="bots-ar.js?v=217"></script>
+<script defer src="bots-ar.js?v=218"></script>
 <script defer src="shorts.js?v=9"></script>
 <script>
 /* App instalable Radio Intensa: boton flotante, no toca nada mas */
