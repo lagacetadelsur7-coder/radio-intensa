@@ -1223,7 +1223,7 @@ var card=document.createElement('div');card.className='card';
 card.innerHTML='<img loading="lazy" decoding="async" class="thumb-img" src="https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/djinn/plaquita-salud-h-2026-12-30.webp" alt="Una Salud Diferente"><div class="info"><b>Una Salud Diferente</b><p>Con Norma Raquel Morsan · Mié · 22 a 23 hs</p></div>';
 var cards=document.querySelectorAll('.card'); if(cards.length) cards[cards.length-1].parentNode.appendChild(card);
 var ev=document.createElement('div');ev.className='ev';
-ev.innerHTML='<img loading="lazy" decoding="async" src="'+img+'" alt="Tu Propia Frecuencia"><div><b>Tu Propia Frecuencia</b><p>Con Norma Raquel Morsan<br>Mié · 22 hs</p></div>';
+ev.innerHTML='<img loading="lazy" decoding="async" src="https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/djinn/plaquita-salud-h-2026-12-30.webp" alt="Una Salud Diferente"><div><b>Una Salud Diferente</b><p>Con Norma Raquel Morsan<br>Mié · 22 a 23 hs</p></div>';
 var evs=document.querySelectorAll('.ev'); if(evs.length) evs[evs.length-1].parentNode.appendChild(ev);
 }catch(e){}})();
 
