@@ -1408,7 +1408,7 @@ document.addEventListener('click',function(e){
  if(t.closest('.ava')||t.closest('a')||t.closest('.stk')) return;
  var src=t.currentSrc||t.src; if(!src) return;
  var nombre='',info='';
- if(src.indexOf('plaquita-amc')>-1){ nombre='AMC'; info='Alma Fuerte Medio y Contenidos'; }
+ if(src.indexOf('plaquita-amc')>-1){ nombre='AMC'; info='Almafuerte Medios y Contenidos'; }
  else if(src.indexOf('plaquita-nick')>-1){ nombre='¡PERSONALIZÁ TU NICK!'; info='Avatar propio en el chat'; }
  else{
   var card=t.closest('.prog-card');
