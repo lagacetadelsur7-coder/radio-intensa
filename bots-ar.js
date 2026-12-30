@@ -1412,6 +1412,7 @@ document.addEventListener('click',function(e){
  else if(src.indexOf('plaquita-amc')>-1){ nombre='AMC'; info='Almafuerte Medios y Contenidos'; }
  else if(src.indexOf('plaquita-nick')>-1){ nombre='¡PERSONALIZÁ TU NICK!'; info='Avatar propio en el chat'; }
  else if(src.indexOf('plaquita-raquel')>-1){ nombre='TU PROPIA FRECUENCIA'; info='Norma Raquel Morsan · Miércoles 22:00 a 23:00'; }
+ else if(src.indexOf('plaquita-divan')>-1){ nombre='EL DIVÁN'; info='Silvy Sultani · Martes 22:30 a 23:30'; }
  else{
   var card=t.closest('.prog-card');
   if(card){
