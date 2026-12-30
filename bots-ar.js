@@ -1417,6 +1417,8 @@ document.addEventListener('click',function(e){
  else if(src.indexOf('plaquita-vecinos')>-1){ nombre='VECINOS'; info='Silvy Sultani · Viernes 22:30 a 23:30'; }
  else if(src.indexOf('plaquita-arenas')>-1){ nombre='ARENAS DEL TIEMPO'; info='Lali Mitre'; }
  else if(src.indexOf('plaquita-dejavu')>-1||src.indexOf('plaquita-deja-vu')>-1||src.indexOf('deja-vu-opt')>-1){ nombre='DEJA VU'; info='César Moyano · Próximamente'; }
+ else if(src.indexOf('plaquita-mucho')>-1){ nombre='MUCHO POR VIVIR'; info='Benjamín · Próximamente'; }
+ else if(src.indexOf('plaquita-soham')>-1){ nombre='SO HAM'; info='Helena · Próximamente'; }
  else{
   var card=t.closest('.prog-card');
   if(card){
