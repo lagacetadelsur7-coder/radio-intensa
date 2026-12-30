@@ -1408,7 +1408,8 @@ document.addEventListener('click',function(e){
  if(t.closest('.ava')||t.closest('a')||t.closest('.stk')) return;
  var src=t.currentSrc||t.src; if(!src) return;
  var nombre='',info='';
- if(src.indexOf('plaquita-amc')>-1){ nombre='AMC'; info='Almafuerte Medios y Contenidos'; }
+ if(src.indexOf('plaquita-mensajero')>-1){ nombre='EL MENSAJERO NOTICIAS'; info='La verdad puede más que la razón · Semanario digital, todos los lunes'; }
+ else if(src.indexOf('plaquita-amc')>-1){ nombre='AMC'; info='Almafuerte Medios y Contenidos'; }
  else if(src.indexOf('plaquita-nick')>-1){ nombre='¡PERSONALIZÁ TU NICK!'; info='Avatar propio en el chat'; }
  else{
   var card=t.closest('.prog-card');
