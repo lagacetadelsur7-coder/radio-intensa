@@ -1411,6 +1411,7 @@ document.addEventListener('click',function(e){
  if(src.indexOf('plaquita-mensajero')>-1){ nombre='EL MENSAJERO NOTICIAS'; info='La verdad puede más que la razón · Semanario digital, todos los lunes'; }
  else if(src.indexOf('plaquita-amc')>-1){ nombre='AMC'; info='Almafuerte Medios y Contenidos'; }
  else if(src.indexOf('plaquita-nick')>-1){ nombre='¡PERSONALIZÁ TU NICK!'; info='Avatar propio en el chat'; }
+ else if(src.indexOf('plaquita-raquel')>-1){ nombre='TU PROPIA FRECUENCIA'; info='Norma Raquel Morsan · Miércoles 22:00 a 23:00'; }
  else{
   var card=t.closest('.prog-card');
   if(card){
