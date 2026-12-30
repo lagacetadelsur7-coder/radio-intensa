@@ -1414,6 +1414,7 @@ document.addEventListener('click',function(e){
  else if(src.indexOf('plaquita-raquel')>-1){ nombre='TU PROPIA FRECUENCIA'; info='Norma Raquel Morsan · Miércoles 22:00 a 23:00'; }
  else if(src.indexOf('plaquita-divan')>-1){ nombre='EL DIVÁN'; info='Silvy Sultani · Martes 22:30 a 23:30'; }
  else if(src.indexOf('plaquita-salud')>-1){ nombre='UNA SALUD DIFERENTE'; info='Norma Raquel Morsan · Miércoles 22:00 a 23:00'; }
+ else if(src.indexOf('plaquita-vecinos')>-1){ nombre='VECINOS'; info='Silvy Sultani · Viernes 22:30 a 23:30'; }
  else{
   var card=t.closest('.prog-card');
   if(card){
