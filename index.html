@@ -24,7 +24,7 @@
 <link rel="preload" as="script" href="img-fix.js?v=6">
 <link rel="preload" as="script" href="bots-extra.js?v=12">
 <link rel="preload" as="script" href="bots-extra2.js?v=1">
-<link rel="preload" as="script" href="bots-ar.js?v=220">
+<link rel="preload" as="script" href="bots-ar.js?v=221">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><noscript><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"></noscript></noscript>
 <script>try{var _t=localStorage.getItem('ri-theme');if(_t==='day')document.documentElement.setAttribute('data-theme','day');}catch(e){}</script>
@@ -408,7 +408,8 @@ footer .social a{border:1px solid var(--border);padding:8px 22px;border-radius:9
 footer .social a:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 14px rgba(0,229,255,.3)}
 footer .copy{font-size:12px}
 footer .gerencia{font-size:14px;letter-spacing:1.5px;color:var(--text);margin:4px 0 2px}
-footer .placa-gerencia{display:block;width:92px;height:auto;margin:10px auto 14px;border:1px solid rgba(255,210,63,.75);border-radius:16px;box-shadow:0 0 18px rgba(255,190,40,.45),0 0 34px rgba(255,46,154,.22)}
+footer .placas-fila{display:flex;justify-content:center;align-items:stretch;gap:12px;margin:14px auto 16px;max-width:100%}
+footer .placas-fila img{width:min(28vw,132px);aspect-ratio:1/1;height:auto;object-fit:contain;background:#07071a;border:1px solid rgba(255,210,63,.8);border-radius:16px;box-shadow:0 0 18px rgba(255,190,40,.5),0 0 34px rgba(255,46,154,.2);display:block}
 footer .visits{display:inline-flex;align-items:center;gap:8px;margin:12px 0 2px;padding:8px 22px;border-radius:999px;
   border:1px solid var(--border);background:rgba(0,229,255,.05);font-size:14px;letter-spacing:1px}
 footer .visits span{font-family:'Orbitron';color:var(--cyan);text-shadow:0 0 10px rgba(0,229,255,.5)}
@@ -564,8 +565,7 @@ footer .visits{border:2px solid var(--cyan);
   <div class="flogo">RADIO INTENSA</div>
   <div class="alma">ALMAFUERTE MEDIOS Y CONTENIDOS</div>
   <img loading="lazy" decoding="async" class="amc-foot" loading="lazy" alt="Almafuerte medios y contenidos">
-  <img loading="lazy" decoding="async" class="placa-gerencia" src="https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/djinn/placa-gerencia-2026-12-30.webp" alt="Gerencia General: Lali Mitre y César Moyano">
-  <div class="gerencia"><img loading="lazy" decoding="async" src="https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/djinn/bebo-placa.jpg" alt="Bebo, el que se queda" style="width:92px;height:92px;object-fit:cover;vertical-align:middle;margin-right:10px;border:1px solid rgba(255,150,40,.8);border-radius:16px;box-shadow:0 0 18px rgba(255,140,30,.6)"><img loading="lazy" decoding="async" src="https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/djinn/placa-djinn-nueva-2026-12-30.webp" alt="Djinn, el gatito que concede deseos" style="width:92px;height:auto;vertical-align:middle;margin-left:10px;border:1px solid rgba(255,210,63,.75);border-radius:16px;box-shadow:0 0 18px rgba(255,190,40,.65)"></div>
+  <div class="gerencia placas-fila"><img loading="lazy" decoding="async" src="https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/djinn/bebo-placa.jpg" alt="Bebo, el que se queda"><img loading="lazy" decoding="async" class="placa-gerencia" src="https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/djinn/placa-gerencia-2026-12-30.webp" alt="Gerencia General: Lali Mitre y César Moyano"><img loading="lazy" decoding="async" src="https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/djinn/placa-djinn-nueva-2026-12-30.webp" alt="Djinn, el gatito que concede deseos"></div>
   <div class="visits"><span id="visitCount">···</span>&nbsp;visitas</div>
   <p class="copy">Río Cuarto, Córdoba, Argentina · Copyright © 2025 Radio Intensa · Todos los derechos reservados</p>
 </footer>
@@ -1852,7 +1852,7 @@ function vc(v){document.getElementById("visitCount").textContent=Number(v).toLoc
 sb.channel("visits-live").on("postgres_changes",{event:"UPDATE",schema:"public",table:"visits"},p=>{if(p.new&&p.new.count!=null)vc(p.new.count)}).subscribe();
 setInterval(async()=>{try{const{data}=await sb.from("visits").select("count").eq("id",1).single();if(data&&data.count!=null)vc(data.count)}catch(e){}},30000);
 </script>
-<script defer src="bots-ar.js?v=220"></script>
+<script defer src="bots-ar.js?v=221"></script>
 <script defer src="shorts.js?v=9"></script>
 <script>
 /* App instalable Radio Intensa: boton flotante, no toca nada mas */

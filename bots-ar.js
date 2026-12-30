@@ -1341,7 +1341,7 @@ document.addEventListener('click',function(e){
 /* Pop-up tarjetas de programas (30/12/2026) */
 (function(){try{
 var st=document.createElement('style');
-st.textContent='.prog-grid .card,.gerencia img[src*="bebo-placa"],.gerencia img[src*="placa-djinn-nueva"]{cursor:pointer}'
+st.textContent='.prog-grid .card,.gerencia img[src*="bebo-placa"],.gerencia img[src*="placa-gerencia"],.gerencia img[src*="placa-djinn-nueva"]{cursor:pointer}'
 +'#ri-prog-fondo{position:fixed;inset:0;background:rgba(5,5,20,.78);z-index:99999;display:none;align-items:center;justify-content:center;padding:18px}'
 +'#ri-prog{background:linear-gradient(160deg,#1b1b3a,#101024);border:2px solid #ff2fd6;border-radius:22px;max-width:520px;width:100%;max-height:92vh;overflow:auto;text-align:center;padding:22px 22px 24px;position:relative;box-shadow:0 18px 60px rgba(0,0,0,.65),0 0 26px rgba(255,47,214,.35);color:#fff;font-family:inherit}'
 +'#ri-prog img{width:100%;max-height:52vh;object-fit:contain;background:#0b0b1e;border-radius:16px;display:block;margin:0 auto 16px}'
@@ -1358,13 +1358,13 @@ fondo.addEventListener('click',function(e){ if(e.target===fondo) cerrar(); });
 document.addEventListener('keydown',function(e){ if(e.key==='Escape') cerrar(); });
 document.addEventListener('click',function(e){
  var t=e.target;
- var placa=t.closest?t.closest('.gerencia img[src*="bebo-placa"],.gerencia img[src*="placa-djinn-nueva"]'):null;
+ var placa=t.closest?t.closest('.gerencia img[src*="bebo-placa"],.gerencia img[src*="placa-gerencia"],.gerencia img[src*="placa-djinn-nueva"]'):null;
  if(placa){
-  var esBebo=(placa.getAttribute('src')||'').indexOf('bebo-placa')>-1;
+  var psrc=placa.getAttribute('src')||''; var esBebo=psrc.indexOf('bebo-placa')>-1; var esGer=psrc.indexOf('placa-gerencia')>-1;
   var pimg2=document.getElementById('ri-prog-img');
   pimg2.src=placa.currentSrc||placa.src; pimg2.alt=placa.alt||''; pimg2.style.display='block';
-  document.getElementById('ri-prog-nombre').textContent=esBebo?'BEBO':'DJINN';
-  document.getElementById('ri-prog-info').textContent=esBebo?'el que se queda':'el gatito que concede deseos';
+  document.getElementById('ri-prog-nombre').textContent=esBebo?'BEBO':(esGer?'GERENCIA GENERAL':'DJINN');
+  document.getElementById('ri-prog-info').textContent=esBebo?'el que se queda':(esGer?'Lali Mitre & César Moyano':'el gatito que concede deseos');
   fondo.style.display='flex';
   return;
  }
