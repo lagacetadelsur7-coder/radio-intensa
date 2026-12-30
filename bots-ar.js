@@ -1341,12 +1341,12 @@ document.addEventListener('click',function(e){
 /* Pop-up tarjetas de programas (30/12/2026) */
 (function(){try{
 var st=document.createElement('style');
-st.textContent='.prog-grid .card,.gerencia img[src*="bebo-placa"],.gerencia img[src*="placa-gerencia"],.gerencia img[src*="placa-djinn-nueva"]{cursor:pointer}'
+st.textContent='.prog-grid .card,.side .ev,.gerencia img[src*="bebo-placa"],.gerencia img[src*="placa-gerencia"],.gerencia img[src*="placa-djinn-nueva"]{cursor:pointer}'
 +'#ri-prog-fondo{position:fixed;inset:0;background:rgba(5,5,20,.78);z-index:99999;display:none;align-items:center;justify-content:center;padding:18px}'
 +'#ri-prog{background:linear-gradient(160deg,#1b1b3a,#101024);border:2px solid #ff2fd6;border-radius:22px;max-width:520px;width:100%;max-height:92vh;overflow:auto;text-align:center;padding:22px 22px 24px;position:relative;box-shadow:0 18px 60px rgba(0,0,0,.65),0 0 26px rgba(255,47,214,.35);color:#fff;font-family:inherit}'
 +'#ri-prog img{width:100%;max-height:52vh;object-fit:contain;background:#0b0b1e;border-radius:16px;display:block;margin:0 auto 16px}'
 +'#ri-prog-nombre{font-size:28px;font-weight:800;margin-bottom:8px;text-shadow:0 0 14px rgba(0,229,255,.55)}'
-+'#ri-prog-info{font-size:17px;line-height:1.45;color:#e8e8f5}'
++'#ri-prog-info{font-size:17px;line-height:1.45;color:#e8e8f5;white-space:pre-line}'
 +'#ri-prog-x{position:absolute;top:8px;right:12px;background:rgba(5,5,20,.55);border:none;border-radius:50%;width:40px;height:40px;color:#fff;font-size:24px;cursor:pointer;line-height:1;padding:6px;z-index:2}';
 document.head.appendChild(st);
 var fondo=document.createElement('div'); fondo.id='ri-prog-fondo';
@@ -1368,16 +1368,16 @@ document.addEventListener('click',function(e){
   fondo.style.display='flex';
   return;
  }
- var card=t.closest?t.closest('.prog-grid .card'):null;
+ var card=t.closest?t.closest('.prog-grid .card,.side .ev'):null;
  if(!card) return;
  var img=card.querySelector('img');
- var titulo=card.querySelector('.info b');
- var info=card.querySelector('.info p');
+ var titulo=card.querySelector('.info b')||card.querySelector('b');
+ var info=card.querySelector('.info p')||card.querySelector('p');
  var pimg=document.getElementById('ri-prog-img');
  if(img&&(img.currentSrc||img.src)){ pimg.src=img.currentSrc||img.src; pimg.alt=img.alt||''; pimg.style.display='block'; }
  else pimg.style.display='none';
  document.getElementById('ri-prog-nombre').textContent=titulo?titulo.textContent:(img?img.alt:'');
- document.getElementById('ri-prog-info').textContent=info?info.textContent:'';
+ document.getElementById('ri-prog-info').textContent=info?(info.innerText||info.textContent):'';
  fondo.style.display='flex';
 });
 }catch(e){}})();
