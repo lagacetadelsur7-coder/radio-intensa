@@ -1534,18 +1534,31 @@ try{
   if(anterior) poner(elAnt,'Recién sonó: ♪ '+anterior);
   guardar();
  }
- /* conexion en vivo con reconexion automatica */
- var es=null, reintento=null;
+ /* conexion en vivo con reconexion automatica + repregunta de respaldo
+    (1/1/2027, pedido de Cé): con RadioBoss en vivo el tema nuevo llego
+    pero la pagina no se puso al dia sola hasta refrescar. El canal en
+    vivo puede quedar mudo sin avisar, asi que ademas de escucharlo la
+    pagina repregunta el titulo actual cada 25 s (consulta puntual al
+    mismo endpoint, que al conectar manda el titulo de inmediato) y se
+    pone al dia sola en <=25 s, sin refrescar y sin parpadeo: si el
+    titulo es el mismo, nuevoTitulo no toca nada. */
+ var URL_TEMA='https://api.zeno.fm/mounts/metadata/subscribe/oyazo5oex4ytv';
+ var es=null, reintento=null, ultimoEvento=Date.now(), consultando=false;
  function conectar(){
   try{
    if(typeof EventSource==='undefined') return;
-   es=new EventSource('https://api.zeno.fm/mounts/metadata/subscribe/oyazo5oex4ytv');
+   if(es){ try{es.close();}catch(e){} es=null; }
+   ultimoEvento=Date.now();
+   es=new EventSource(URL_TEMA);
    es.onmessage=function(ev){
+    ultimoEvento=Date.now();
     try{
      var d=JSON.parse(ev.data);
      if(d&&d.streamTitle) nuevoTitulo(d.streamTitle);
     }catch(e){}
    };
+   /* el servidor manda un ping cada ~5 s: sirve para detectar canal mudo */
+   try{ es.addEventListener('ping',function(){ ultimoEvento=Date.now(); }); }catch(e){}
    es.onerror=function(){
     /* EventSource reintenta solo; si cerro del todo, reconectar a mano */
     try{
@@ -1556,11 +1569,67 @@ try{
    };
   }catch(e){}
  }
+ function reconectar(){
+  if(reintento){ clearTimeout(reintento); reintento=null; }
+  conectar();
+ }
+ /* consulta puntual: abre el endpoint, lee el primer titulo y corta */
+ function consultar(){
+  if(consultando) return;
+  if(typeof fetch==='undefined'||typeof AbortController==='undefined'){
+   /* navegador viejo sin fetch: repreguntar reconectando el canal */
+   reconectar();
+   return;
+  }
+  consultando=true;
+  var ctrl=null, corte=null;
+  function fin(){ if(corte) clearTimeout(corte); consultando=false; }
+  try{
+   ctrl=new AbortController();
+   corte=setTimeout(function(){ try{ctrl.abort();}catch(e){} },8000);
+   fetch(URL_TEMA,{cache:'no-store',headers:{'Accept':'text/event-stream'},signal:ctrl.signal})
+   .then(function(r){
+    if(!r||!r.body||!r.body.getReader) throw new Error('sin cuerpo');
+    var lector=r.body.getReader();
+    var dec=(typeof TextDecoder!=='undefined')?new TextDecoder():null;
+    var buf='';
+    function paso(res){
+     if(res.done){ fin(); return; }
+     if(dec&&res.value) buf+=dec.decode(res.value,{stream:true});
+     var m=buf.match(/data:\s*(\{[^\n]*\})/);
+     if(m){
+      try{
+       var d=JSON.parse(m[1]);
+       if(d&&d.streamTitle) nuevoTitulo(d.streamTitle);
+      }catch(e){}
+      try{ctrl.abort();}catch(e){}
+      fin();
+      return;
+     }
+     if(buf.length>8192){ try{ctrl.abort();}catch(e){} fin(); return; }
+     return lector.read().then(paso);
+    }
+    return lector.read().then(paso);
+   })
+   .catch(function(){ fin(); });
+  }catch(e){ fin(); }
+ }
  conectar();
- /* al volver a la pestaña, si la conexion murio, revivirla */
+ /* repregunta cada 25 s + vigia de canal mudo (sin ping ni mensaje
+    por mas de 20 s, el canal murio en silencio: reconectar) */
+ try{
+  setInterval(function(){
+   if(document.hidden) return;
+   if(Date.now()-ultimoEvento>20000) reconectar();
+   consultar();
+  },25000);
+ }catch(e){}
+ /* al volver a la pestaña, revivir el canal si murio y ponerse al dia ya */
  try{
   document.addEventListener('visibilitychange',function(){
-   if(!document.hidden&&(!es||es.readyState===2)&&!reintento) conectar();
+   if(document.hidden) return;
+   if(!es||es.readyState===2||Date.now()-ultimoEvento>20000) reconectar();
+   consultar();
   });
  }catch(e){}
 }catch(e){}
