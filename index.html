@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://lhatspnvxujisxyigvbp.supabase.co">
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
 <link rel="preload" as="script" href="img-fix.js?v=7">
-<link rel="preload" as="script" href="bots-ar.js?v=244">
+<link rel="preload" as="script" href="bots-ar.js?v=245">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600;700&family=Dancing+Script:wght@700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600;700&family=Dancing+Script:wght@700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet"></noscript>
 <script>try{var _t=localStorage.getItem('ri-theme');if(_t==='day')document.documentElement.setAttribute('data-theme','day');}catch(e){}</script>
@@ -475,8 +475,9 @@ html[data-theme='day'] body ::selection{background:#f3c6e3;color:#1b1230}
 html[data-theme='day'] body header{background:rgba(255,255,255,.96);box-shadow:0 2px 18px rgba(60,20,110,.12)}
 html[data-theme='day'] body .logo{background:linear-gradient(90deg,#006d9e,#7b2ff7 55%,#b8006e);-webkit-background-clip:text;background-clip:text;filter:none}
 html[data-theme='day'] body .logo-img,html[data-theme='day'] body .hero-img{animation:none;border-color:#c4007e;box-shadow:0 6px 24px rgba(123,47,247,.30),0 0 0 4px rgba(255,255,255,.75)}
-html[data-theme='day'] body .navlinks a{color:#3d3460}
-html[data-theme='day'] body .navlinks a:hover,html[data-theme='day'] body .navlinks a.active{color:#b8006e;text-shadow:none}
+html[data-theme='day'] body .navlinks a{color:#3d3460;background:none!important;-webkit-text-fill-color:#3d3460!important;filter:none!important;text-shadow:none!important}
+html[data-theme='day'] body .navlinks a:hover,html[data-theme='day'] body .navlinks a.active{color:#b8006e;-webkit-text-fill-color:#b8006e!important;text-shadow:none}
+html[data-theme='day'] body .stk-triste{background:#e8e8f2;color:#555578}
 html[data-theme='day'] body nav a:active,html[data-theme='day'] body .nav a:active,html[data-theme='day'] body header a:active{color:#b8006e!important;text-shadow:none!important}
 html[data-theme='day'] body #ri-theme-btn{background:#ffffff;border:1px solid rgba(90,40,160,.35);color:#1b1230;box-shadow:0 2px 10px rgba(60,20,110,.14)}
 html[data-theme='day'] body .hero-logo{background:linear-gradient(180deg,#006d9e 5%,#7b2ff7 55%,#b8006e 95%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 3px 10px rgba(123,47,247,.25))}
@@ -1896,7 +1897,7 @@ function vc(v){document.getElementById("visitCount").textContent=Number(v).toLoc
 sb.channel("visits-live").on("postgres_changes",{event:"UPDATE",schema:"public",table:"visits"},p=>{if(p.new&&p.new.count!=null)vc(p.new.count)}).subscribe();
 setInterval(async()=>{try{const{data}=await sb.from("visits").select("count").eq("id",1).single();if(data&&data.count!=null)vc(data.count)}catch(e){}},30000);
 </script>
-<script defer src="bots-ar.js?v=244"></script>
+<script defer src="bots-ar.js?v=245"></script>
 <script defer src="shorts.js?v=9"></script>
 <script>
 /* App instalable Radio Intensa: boton flotante, no toca nada mas */
