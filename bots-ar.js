@@ -1435,3 +1435,109 @@ document.addEventListener('click',function(e){
  fondo.style.display='flex';
 });
 }catch(e){}})();
+
+/* ===== ESTA SONANDO: tema actual + anterior, disco girando (1/1/2027) =====
+   Lee el titulo del automatico por detras (sin marca visible) y lo muestra
+   en la barra integrada del hero. Todo con guardas: si falta algo, no rompe. */
+(function(){
+try{
+ var elAct=document.getElementById('temaActual');
+ var elAnt=document.getElementById('temaAnterior');
+ var elArt=document.getElementById('temaArtista');
+ var disco=document.getElementById('disco');
+ var player=disco?disco.closest('.player'):null;
+ /* ecualizador de barritas estilo djinn */
+ try{
+  var eq=document.getElementById('eqTema');
+  if(eq&&!eq.children.length){
+   for(var i=0;i<18;i++){var b=document.createElement('span');b.style.animationDelay=(i*0.07)+'s';eq.appendChild(b);}
+  }
+ }catch(e){}
+ if(!elAct||!elAnt) return;
+ /* logo en el disquito */
+ try{
+  var di=document.getElementById('discoImg'), lh=document.getElementById('logoH');
+  if(di&&lh&&lh.src&&!di.src) di.src=lh.src;
+ }catch(e){}
+ /* disco gira solo cuando suena */
+ function girar(on){ if(disco) disco.classList.toggle('girando',!!on); if(player) player.classList.toggle('sonando',!!on); }
+ try{
+  if(typeof audio!=='undefined'&&audio&&audio.addEventListener){
+   audio.addEventListener('play',function(){girar(true)});
+   audio.addEventListener('playing',function(){girar(true)});
+   audio.addEventListener('pause',function(){girar(false)});
+   audio.addEventListener('ended',function(){girar(false)});
+   girar(!audio.paused);
+  }
+ }catch(e){}
+ /* texto que se desplaza si no entra */
+ function poner(el,texto){
+  el.classList.remove('scroll'); el.style.animationDuration='';
+  el.textContent=texto;
+  var caja=el.parentElement;
+  if(caja&&el.scrollWidth>caja.clientWidth+4){
+   el.textContent=texto+'   ✦   '+texto+'   ✦   ';
+   el.style.animationDuration=Math.max(8,Math.round(el.scrollWidth/55))+'s';
+   el.classList.add('scroll');
+  }
+ }
+ /* filtro: solo titulos que parecen tema */
+ function esTema(t){
+  if(!t) return false;
+  t=String(t).trim();
+  if(t.length<3) return false;
+  if(/\.(mp3|wav|m4a|aac|ogg|opus|flac|wma)$/i.test(t)) return false;
+  if(/https?:|www\./i.test(t)) return false;
+  var limpio=t.toLowerCase().replace(/[^a-záéíóúñ ]/gi,'').trim();
+  var junto=limpio.replace(/ /g,'');
+  if(junto==='nuestrosueño'||junto==='nuestrosueno'||junto==='radiointensa'||
+     junto==='intensa'||junto==='envivo') return false;
+  if(/^(tanda|placa|publicidad|separador|jingle|cortina|promo|aviso|id|locuci)/i.test(t)) return false;
+  return true;
+ }
+ var actual='', anterior='';
+ function nuevoTitulo(t){
+  t=String(t||'').trim().replace(/\s+/g,' ')
+     .replace(/\s*\((lyric oficial|official (video|audio|music video)[^)]*|video oficial[^)]*|remastered[^)]*)\)/ig,'').trim();
+  if(!esTema(t)||t===actual) return;
+  if(actual) anterior=actual;
+  actual=t;
+  var p=t.split(' - '), artista='Radio Intensa', tema=t;
+  if(p.length>2&&p[0].trim().toLowerCase()===p[1].trim().toLowerCase()) p.splice(1,1);
+  if(p.length>2&&/official$/i.test(p[0].trim())) p.shift();
+  if(p.length>1){ artista=p[0].trim(); tema=p.slice(1).join(' - ').trim(); }
+  poner(elAct,tema);
+  if(elArt) poner(elArt,artista);
+  if(anterior) poner(elAnt,'Recién sonó: ♪ '+anterior);
+ }
+ /* conexion en vivo con reconexion automatica */
+ var es=null, reintento=null;
+ function conectar(){
+  try{
+   if(typeof EventSource==='undefined') return;
+   es=new EventSource('https://api.zeno.fm/mounts/metadata/subscribe/oyazo5oex4ytv');
+   es.onmessage=function(ev){
+    try{
+     var d=JSON.parse(ev.data);
+     if(d&&d.streamTitle) nuevoTitulo(d.streamTitle);
+    }catch(e){}
+   };
+   es.onerror=function(){
+    /* EventSource reintenta solo; si cerro del todo, reconectar a mano */
+    try{
+     if(es&&es.readyState===2&&!reintento){
+      reintento=setTimeout(function(){reintento=null;conectar();},10000);
+     }
+    }catch(e){}
+   };
+  }catch(e){}
+ }
+ conectar();
+ /* al volver a la pestaña, si la conexion murio, revivirla */
+ try{
+  document.addEventListener('visibilitychange',function(){
+   if(!document.hidden&&(!es||es.readyState===2)&&!reintento) conectar();
+  });
+ }catch(e){}
+}catch(e){}
+})();
