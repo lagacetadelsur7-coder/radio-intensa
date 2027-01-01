@@ -79,8 +79,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,7,15,.88);backdrop-fil
 @keyframes livePulse{0%,100%{box-shadow:0 0 10px #ff2fd6,0 0 18px rgba(0,229,255,.6);transform:scale(1)}50%{box-shadow:0 0 22px #ff2fd6,0 0 36px rgba(0,229,255,.95);transform:scale(1.05)}}
 .live-dot{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff;animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.35}}
-#shareSlot{display:flex;justify-content:center;align-items:center;margin:18px 0 6px;min-height:42px}
-#wave{display:block;margin:14px auto 6px;max-width:640px;width:100%;height:110px}
+#shareSlot{display:flex;justify-content:center;align-items:center;margin:18px 0 0;min-height:42px}
 .player{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:8px;flex-wrap:wrap}
 .btn-play{width:74px;height:74px;border-radius:50%;border:2px solid #ff2fd6;background:linear-gradient(135deg,#ff2fd6,#00e5ff);color:#fff;font-size:1.9rem;cursor:pointer;box-shadow:0 0 18px #ff2fd6,0 0 28px rgba(0,229,255,.7);transition:transform .15s}
   color:var(--cyan);font-size:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;
@@ -95,7 +94,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,7,15,.88);backdrop-fil
 .vol{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}
 .vol input{accent-color:var(--cyan);width:110px}
 /* AHORA SUENA: barra integrada estilo djinn v5 horizontal (1/1/2027) */
-.player{position:relative;overflow:hidden;max-width:920px;margin:10px auto 0;padding:18px 22px;
+.player{position:relative;overflow:hidden;max-width:920px;margin:22px auto 0;padding:18px 22px;
   border:2px solid #ff2ea6;border-radius:28px;color:#fff;font-family:Montserrat,system-ui,Arial,sans-serif;
   background:radial-gradient(circle at 15% 0%,rgba(123,46,255,.53),transparent 45%),
     radial-gradient(circle at 88% 12%,rgba(255,46,166,.47),transparent 42%),
@@ -135,7 +134,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,7,15,.88);backdrop-fil
 .player .vol input::-moz-range-track{height:10px;border-radius:999px;background:linear-gradient(90deg,#00ff66,#39ff14,#b6ff00);box-shadow:0 0 14px rgba(57,255,20,.95)}
 .player .vol input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#39ff14;border:3px solid #eaffea;box-shadow:0 0 16px rgba(57,255,20,1);cursor:pointer}
 @media(max-width:640px){
-  .player{gap:10px;padding:14px 14px;border-radius:22px}
+  .player{gap:10px;padding:14px 14px;border-radius:22px;margin-top:18px}
+  #shareSlot{margin-top:16px}
   .disco{width:76px;height:76px}
   .disco img{width:46px;height:46px}
   .btn-play{width:56px;height:56px;font-size:1.4rem}
@@ -530,7 +530,6 @@ footer .visits{border:2px solid var(--cyan);
   <div class="hero-logo">RADIO<br>INTENSA</div>
   <div class="dir-top"><b>Silvy Sultani</b> · Productora y Directora</div>
   <div id="shareSlot"></div>
-  <canvas id="wave"></canvas>
   <div class="player">
     <div class="disco" id="disco" aria-hidden="true"><img id="discoImg" alt=""></div>
     <button class="btn-play" id="playBtn" title="Reproducir / Pausar">▶</button>
@@ -664,26 +663,6 @@ playBtn.onclick = togglePlay; bigPlay.onclick = togglePlay;
 document.getElementById("vol").oninput = e => audio.volume = e.target.value/100;
 audio.volume = 1;
 audio.onended = ()=>setPlaying(false); audio.onpause = ()=>setPlaying(false);
-/* ============ WAVEFORM ============ */
-const cv = document.getElementById("wave"), ctx = cv.getContext("2d");
-function sizeWave(){ cv.width = cv.clientWidth; cv.height = 110; }
-window.addEventListener("resize", sizeWave); sizeWave();
-const bars = new Array(90).fill(0).map(()=>Math.random());
-(function drawWave(){
-  if(document.hidden){ requestAnimationFrame(drawWave); return; }
-  ctx.clearRect(0,0,cv.width,cv.height);
-  const n = bars.length, bw = cv.width/n;
-  for(let i=0;i<n;i++){
-    const target = playing ? (0.25 + Math.random()*0.75) : 0.06;
-    bars[i] += (target - bars[i])*0.25;
-    const h = bars[i]*cv.height;
-    const g = ctx.createLinearGradient(0,cv.height/2-h/2,0,cv.height/2+h/2);
-    g.addColorStop(0,"#00e5ff"); g.addColorStop(1,"#ff2fd6");
-    ctx.fillStyle = g;
-    ctx.fillRect(i*bw+1, cv.height/2-h/2, Math.max(1,bw-2), h);
-  }
-  requestAnimationFrame(drawWave);
-})();
 /* ============ CHAT ============ */
 const messagesEl = document.getElementById("messages");
 const typingEl = document.getElementById("typing");
