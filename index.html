@@ -240,7 +240,7 @@ h2.sec::before{content:"";display:inline-block;width:26px;height:3px;margin-righ
   font-size:16px;line-height:1.4;color:#f4f6ff;animation:fadein .25s;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 @keyframes fadein{from{opacity:0;transform:translateY(6px)}}
 .msg .nick{font-weight:800;font-size:14px;letter-spacing:.8px;margin-bottom:3px;text-shadow:0 0 10px currentColor}.msg .nick{cursor:pointer}.msg .nick:hover{text-decoration:underline}.msg .nick:active{opacity:.7}
-.msg .time{font-size:11px;color:var(--muted);margin-left:8px;font-weight:400}
+.msg .time{font-size:12px;color:#c9cbe8;opacity:.9;margin-left:8px;font-weight:600;letter-spacing:0;text-shadow:none;white-space:nowrap}
 .msg.bot{border-left:3px solid var(--magenta)}
 .msg.me{align-self:flex-end;flex-direction:row-reverse;background:rgba(0,229,255,.14);border:1px solid rgba(0,229,255,.4)}
 .typing{font-size:13px;color:var(--muted);font-style:italic;min-height:20px;padding:0 18px}
@@ -724,7 +724,8 @@ function faceFor(nick, g){
 const botNicks = new Set(["Abril Montes", "Agustina Luna", "Ailén", "Ailín", "Aitana", "Aixa", "Alan", "Aldana", "Alejandra", "Alex", "Alma Pereyra", "Antonella", "Antonia", "Ariadna", "Aymara", "Azul", "Bastián", "Bauty", "Belén", "Bianca", "Braian Toledo", "Brenda", "Brisa", "Bruno", "Camila Duarte", "Candela", "Catalina", "Cintia", "Ciro", "Daiana", "Daniela", "Dante Leguizamón", "Deborah", "Delfina", "Denis", "Dylan", "Débora Paz", "Eitan", "El Bomba", "El Chaqueño", "El Chino", "El Chubutense", "El Chueco", "El Colo", "El Colorado", "El Cordobés", "El Correntino", "El Enano", "El Entrerriano", "El Flaco", "El Formoseño", "El Fueguino", "El Gallego", "El Gordo", "El Jujeño", "El Mago", "El Mendocino", "El Misionero", "El Mudo", "El Negro Sosa", "El Neuquino", "El Pampeano", "El Pela", "El Petiso", "El Pibe", "El Porteño", "El Puntano", "El Riojano", "El Rionegrino", "El Ruso", "El Salteño", "El Santafesino", "El Santiagueño", "El Santiagueño Paz", "El Tano", "El Tucu", "El Turco", "El Viejo", "El Zurdo", "Eliana", "Elio", "Elías", "Emma Núñez", "Ezequiel", "Ezio", "Fabricio", "Fiamma", "Florencia", "Francisca", "Gael", "Gastón", "Gino", "Giovanna", "Ian", "Iara", "Indira", "Iván", "Jazmín Duarte", "Jimena", "Joaco", "Josefina Quirós", "Julieta Roldán", "Julián", "Karen", "Kevin", "Kiara", "Lautaro Giménez", "León", "Lisandro", "Lola", "Luciana", "Ludmila", "Macarena", "Maitena", "Malena", "Martina Cejas", "Mauro", "Melina", "Micaela Torres", "Milagros Ferrer", "Milena", "Mili", "Mora", "Morena Acosta", "Máximo Paz", "Nadia", "Nahiara", "Nazareno", "Nerea", "Nicol", "Nicolás", "Noah", "Noelia", "Olivia", "Oriana", "Paloma", "Paula Andrada", "Pilar Benítez", "Priscila", "Radio Intensa", "Ramiro", "Renata", "Renzo", "Rocío", "Romeo", "Romi", "Salma", "Samira", "Santino", "Sasha", "Sharon", "Sofía Ledesma", "Sol", "Tamara", "Teo", "Thiago", "Tiziano", "Tomás", "Ulises", "Uma", "Uriel", "Valentino", "Vera", "Victoria", "Violeta Soria", "Ximena", "Yael", "Yago", "Yamila", "Zoe", "Ámbar"]);
 function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function fmtTime(ts){
-  try{ return new Date(ts).toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"}); }
+  try{ if(!ts) return ""; const d=new Date(ts); if(isNaN(d)) return "";
+    return "· "+d.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}); }
   catch(e){ return ""; }
 }
 const GIF_URLS = [
