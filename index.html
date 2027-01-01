@@ -24,7 +24,7 @@
 <link rel="preload" as="script" href="img-fix.js?v=6">
 <link rel="preload" as="script" href="bots-extra.js?v=12">
 <link rel="preload" as="script" href="bots-extra2.js?v=1">
-<link rel="preload" as="script" href="bots-ar.js?v=236">
+<link rel="preload" as="script" href="bots-ar.js?v=237">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600;700&family=Dancing+Script:wght@700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><noscript><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600;700&family=Dancing+Script:wght@700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet"></noscript></noscript>
 <script>try{var _t=localStorage.getItem('ri-theme');if(_t==='day')document.documentElement.setAttribute('data-theme','day');}catch(e){}</script>
@@ -79,6 +79,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,7,15,.88);backdrop-fil
 @keyframes livePulse{0%,100%{box-shadow:0 0 10px #ff2fd6,0 0 18px rgba(0,229,255,.6);transform:scale(1)}50%{box-shadow:0 0 22px #ff2fd6,0 0 36px rgba(0,229,255,.95);transform:scale(1.05)}}
 .live-dot{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff;animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.35}}
+#shareSlot{display:flex;justify-content:center;align-items:center;margin:18px 0 6px;min-height:42px}
 #wave{display:block;margin:14px auto 6px;max-width:640px;width:100%;height:110px}
 .player{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:8px;flex-wrap:wrap}
 .btn-play{width:74px;height:74px;border-radius:50%;border:2px solid #ff2fd6;background:linear-gradient(135deg,#ff2fd6,#00e5ff);color:#fff;font-size:1.9rem;cursor:pointer;box-shadow:0 0 18px #ff2fd6,0 0 28px rgba(0,229,255,.7);transition:transform .15s}
@@ -127,8 +128,12 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,7,15,.88);backdrop-fil
   border:3px solid rgba(255,255,255,.8);border-radius:999px;padding:15px 40px;font-size:21px;font-weight:900;
   font-family:Montserrat,Arial,sans-serif;text-shadow:0 2px 8px rgba(0,0,0,.53);
   box-shadow:0 0 30px rgba(255,46,166,.67),0 0 46px rgba(0,229,255,.47)}
-.player .vol{color:#ffe3f6;font-weight:700}
-.player .vol input{accent-color:#ff2ea6;width:140px}
+.player .vol{color:#39ff14;font-weight:800;font-size:16px;margin-top:14px;text-shadow:0 0 10px rgba(57,255,20,.8)}
+.player .vol input{accent-color:#39ff14;width:195px;height:28px;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent}
+.player .vol input::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:linear-gradient(90deg,#00ff66,#39ff14,#b6ff00);box-shadow:0 0 14px rgba(57,255,20,.95),0 0 26px rgba(0,255,102,.55)}
+.player .vol input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:#39ff14;border:3px solid #eaffea;box-shadow:0 0 16px rgba(57,255,20,1),0 0 30px rgba(57,255,20,.7);cursor:pointer}
+.player .vol input::-moz-range-track{height:10px;border-radius:999px;background:linear-gradient(90deg,#00ff66,#39ff14,#b6ff00);box-shadow:0 0 14px rgba(57,255,20,.95)}
+.player .vol input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#39ff14;border:3px solid #eaffea;box-shadow:0 0 16px rgba(57,255,20,1);cursor:pointer}
 @media(max-width:640px){
   .player{gap:10px;padding:14px 14px;border-radius:22px}
   .disco{width:76px;height:76px}
@@ -139,7 +144,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,7,15,.88);backdrop-fil
   .tema-artista{font-size:24px}
   .player-ctrl{flex:1 1 100%;order:5}
   .player .btn-big{width:100%;padding:13px 20px;font-size:18px}
-  .player .vol input{width:180px}
+  .player .vol{margin-top:16px}
+  .player .vol input{width:min(230px,68vw)}
 }
 .gear{background:none;border:1px solid var(--border);color:var(--muted);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:16px}
 .gear:hover{color:var(--cyan);border-color:var(--cyan)}
@@ -523,7 +529,7 @@ footer .visits{border:2px solid var(--cyan);
   <img decoding="async" fetchpriority="high" id="logoHero" class="hero-img" alt="Logo Radio Intensa"><script>document.getElementById('logoHero').src=document.getElementById('logoH').src</script>
   <div class="hero-logo">RADIO<br>INTENSA</div>
   <div class="dir-top"><b>Silvy Sultani</b> · Productora y Directora</div>
-  <div><span class="live-badge"><span class="live-dot"></span>EN VIVO</span></div>
+  <div id="shareSlot"></div>
   <canvas id="wave"></canvas>
   <div class="player">
     <div class="disco" id="disco" aria-hidden="true"><img id="discoImg" alt=""></div>
@@ -1911,7 +1917,7 @@ function vc(v){document.getElementById("visitCount").textContent=Number(v).toLoc
 sb.channel("visits-live").on("postgres_changes",{event:"UPDATE",schema:"public",table:"visits"},p=>{if(p.new&&p.new.count!=null)vc(p.new.count)}).subscribe();
 setInterval(async()=>{try{const{data}=await sb.from("visits").select("count").eq("id",1).single();if(data&&data.count!=null)vc(data.count)}catch(e){}},30000);
 </script>
-<script defer src="bots-ar.js?v=236"></script>
+<script defer src="bots-ar.js?v=237"></script>
 <script defer src="shorts.js?v=9"></script>
 <script>
 /* App instalable Radio Intensa: boton flotante, no toca nada mas */

@@ -1165,11 +1165,9 @@ function abrirPanel(){
  setTimeout(function(){ document.addEventListener('click',fuera,true); },50);
 }
 b.onclick=abrirPanel;
-function ubicar(){var mob=window.matchMedia('(max-width:640px)').matches;
- var destino=mob?document.querySelector('.live-badge'):document.querySelector('.vol');
- if(destino&&destino.parentNode){if(mob){destino.parentNode.insertBefore(b,destino.nextSibling);b.style.margin='10px auto 0';b.style.display='block'}
- else{destino.parentNode.insertBefore(b,destino.nextSibling);b.style.margin='0 0 0 12px';b.style.display='inline-block'}}}
-ubicar();window.addEventListener('resize',ubicar);
+function ubicar(){var destino=document.getElementById('shareSlot');
+ if(destino){destino.appendChild(b);b.style.margin='0';b.style.display='inline-block'}}
+ubicar();
 }catch(e){}})();
 
 /* Formulario de contacto */
