@@ -1458,7 +1458,23 @@ try{
   if(di&&lh&&lh.src&&!di.src) di.src=lh.src;
  }catch(e){}
  /* disco gira solo cuando suena */
- function girar(on){ if(disco) disco.classList.toggle('girando',!!on); if(player) player.classList.toggle('sonando',!!on); }
+ var girandoAhora=null;
+ function girar(on){
+  on=!!on;
+  if(on===girandoAhora) return;
+  girandoAhora=on;
+  if(disco) disco.classList.toggle('girando',on);
+  if(player) player.classList.toggle('sonando',on);
+ }
+ /* anti-tilde (1/1/2027): si la barra no se ve, pausar disco y
+    ecualizador para no gastar GPU/CPU del celular en vano */
+ try{
+  if(player&&typeof IntersectionObserver!=='undefined'){
+   new IntersectionObserver(function(entradas){
+    player.classList.toggle('fuera',!entradas[0].isIntersecting);
+   },{threshold:0.05}).observe(player);
+  }
+ }catch(e){}
  try{
   if(typeof audio!=='undefined'&&audio&&audio.addEventListener){
    audio.addEventListener('play',function(){girar(true)});
@@ -1473,10 +1489,13 @@ try{
   el.classList.remove('scroll'); el.style.animationDuration='';
   el.textContent=texto;
   var caja=el.parentElement;
-  if(caja&&el.scrollWidth>caja.clientWidth+4){
-   el.textContent=texto+'   ✦   '+texto+'   ✦   ';
-   el.style.animationDuration=Math.max(8,Math.round(el.scrollWidth/55))+'s';
-   el.classList.add('scroll');
+  if(caja){
+   var ancho=el.scrollWidth;
+   if(ancho>caja.clientWidth+4){
+    el.textContent=texto+'   ✦   '+texto+'   ✦   ';
+    el.style.animationDuration=Math.max(8,Math.round(ancho*2/55))+'s';
+    el.classList.add('scroll');
+   }
   }
  }
  /* filtro: solo titulos que parecen tema */
@@ -1500,7 +1519,7 @@ try{
     Dalma - Titulo» queda «La Conga, Sergio Dalma - Titulo». */
  function limpiarTitulo(t){
   t=String(t||'').replace(/\s+/g,' ').trim()
-     .replace(/\s*\((lyric oficial|lyrics? oficial|official (video|audio|music video|lyric video)[^)]*|video oficial[^)]*|audio oficial[^)]*|remastered[^)]*)\)/ig,'')
+     .replace(/\s*\((lyric oficial|lyrics? oficial|letra|lyrics?|official (video|audio|music video|lyric video)[^)]*|video oficial[^)]*|audio oficial[^)]*|remastered[^)]*)\)/ig,'')
      .replace(/\s+-\s*$/,'').trim();
   var partes=t.split(' - ').map(function(x){return x.trim()}).filter(Boolean);
   var out=[];
@@ -1528,15 +1547,18 @@ try{
  }
  /* «Recien sono» quieto, en lista legible sin marquesina (v6):
     hasta 3 temas en la barra horizontal, con salto de linea normal. */
+ var historialHtml=null;
  function mostrarHistorial(){
-  if(!historial.length){ elAnt.innerHTML=''; return; }
-  elAnt.innerHTML='<b>RECIÉN SONÓ</b>'+historial.map(function(h){
+  var html=historial.length?'<b>RECIÉN SONÓ</b>'+historial.map(function(h){
    return '<span class="ant-tema">♪ '+escapar(h)+'</span>';
-  }).join('');
+  }).join(''):'';
+  if(html===historialHtml) return;
+  historialHtml=html;
+  elAnt.innerHTML=html;
  }
  function agregarHistorial(t){
   t=limpiarTitulo(t);
-  if(!t||!esTema(t)||t===actual) return;
+  if(!t||!esTema(t)) return; /* sin guarda t===actual: nuevoTitulo agrega el tema que termina antes de cambiar actual */
   historial=historial.filter(function(h){return h!==t});
   historial.unshift(t);
   historial=historial.slice(0,3);

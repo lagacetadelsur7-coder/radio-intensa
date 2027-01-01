@@ -24,7 +24,7 @@
 <link rel="preload" as="script" href="img-fix.js?v=6">
 <link rel="preload" as="script" href="bots-extra.js?v=12">
 <link rel="preload" as="script" href="bots-extra2.js?v=1">
-<link rel="preload" as="script" href="bots-ar.js?v=240">
+<link rel="preload" as="script" href="bots-ar.js?v=241">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600;700&family=Dancing+Script:wght@700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><noscript><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600;700&family=Dancing+Script:wght@700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet"></noscript></noscript>
 <script>try{var _t=localStorage.getItem('ri-theme');if(_t==='day')document.documentElement.setAttribute('data-theme','day');}catch(e){}</script>
@@ -49,17 +49,13 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,7,15,.88);backdrop-fil
   background:linear-gradient(90deg,var(--cyan),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 0 12px rgba(0,229,255,.45))}
 .logo-img{width:38px;height:38px;border-radius:50%;flex:none;border:2px solid #7df9ff;
+  box-shadow:0 0 10px rgba(0,229,255,.9),0 0 26px rgba(0,229,255,.5),0 0 60px rgba(0,229,255,.25);
   animation:logoNeon 2.8s ease-in-out infinite}
-@keyframes logoNeon{0%,100%{border-color:#7df9ff;
-    box-shadow:0 0 10px rgba(0,229,255,.9),0 0 26px rgba(0,229,255,.5),0 0 60px rgba(0,229,255,.25)}
-  50%{border-color:#ff7ae0;
-    box-shadow:0 0 10px rgba(255,47,214,.9),0 0 26px rgba(255,47,214,.5),0 0 60px rgba(255,47,214,.25)}}
+@keyframes logoNeon{0%,100%{border-color:#7df9ff}50%{border-color:#ff7ae0}}
 .hero-img{width:150px;height:150px;border-radius:50%;margin:0 auto 18px;display:block;border:3px solid #7df9ff;
+  box-shadow:0 0 18px rgba(0,229,255,.9),0 0 55px rgba(0,229,255,.5),0 0 110px rgba(0,229,255,.28);
   animation:logoGlow 4s ease-in-out infinite}
-@keyframes logoGlow{0%,100%{border-color:#7df9ff;
-    box-shadow:0 0 18px rgba(0,229,255,.9),0 0 55px rgba(0,229,255,.5),0 0 110px rgba(0,229,255,.28)}
-  50%{border-color:#ff7ae0;
-    box-shadow:0 0 18px rgba(255,47,214,.9),0 0 55px rgba(255,47,214,.5),0 0 110px rgba(255,47,214,.28)}}
+@keyframes logoGlow{0%,100%{border-color:#7df9ff}50%{border-color:#ff7ae0}}
 .navlinks{display:flex;gap:26px;font-weight:600;letter-spacing:1.5px;font-size:14px}
 .navlinks a{color:var(--muted);transition:.2s}
 .navlinks a:hover,.navlinks a.active{color:var(--cyan);text-shadow:0 0 10px rgba(0,229,255,.7)}
@@ -80,8 +76,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,7,15,.88);backdrop-fil
 .btn-play{width:74px;height:74px;border-radius:50%;border:2px solid #ff2fd6;background:linear-gradient(135deg,#ff2fd6,#00e5ff);color:#fff;font-size:1.9rem;cursor:pointer;box-shadow:0 0 18px #ff2fd6,0 0 28px rgba(0,229,255,.7);transition:transform .15s}
   color:var(--cyan);font-size:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;
   transition:.2s;animation:playNeon 2.4s ease-in-out infinite}
-@keyframes playNeon{0%,100%{box-shadow:0 0 18px rgba(255,47,214,.35),inset 0 0 18px rgba(0,229,255,.14)}
-  50%{box-shadow:0 0 38px rgba(255,47,214,.7),inset 0 0 24px rgba(0,229,255,.25)}}
+@keyframes playNeon{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 .btn-play:hover{transform:scale(1.06)}
 .btn-big{background:linear-gradient(90deg,#ff2fd6,#c4009e);border:2px solid var(--cyan);color:#fff;font-weight:700;font-size:17px;
   letter-spacing:1.5px;padding:15px 34px;border-radius:12px;cursor:pointer;
@@ -97,11 +92,12 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,7,15,.88);backdrop-fil
     radial-gradient(circle at 50% 115%,rgba(0,229,255,.33),transparent 52%),
     linear-gradient(160deg,#12072e,#2b0a4a 55%,#160a2e);
   box-shadow:0 0 34px rgba(255,46,166,.4),0 0 80px rgba(123,46,255,.27)}
-.disco{width:136px;height:136px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+.disco{width:136px;height:136px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;will-change:transform;transform:translateZ(0);backface-visibility:hidden;
   border:3px solid #00e5ff;box-shadow:0 0 28px rgba(0,229,255,.53),0 0 50px rgba(255,46,166,.33);
   background:repeating-radial-gradient(circle,#160a2e 0 5px,#24104d 5px 10px)}
 .disco img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #ff2ea6;background:#160a2e}
 .disco.girando{animation:discoGira 5s linear infinite}
+.player.fuera .disco.girando,.player.fuera .eq span{animation-play-state:paused}
 @keyframes discoGira{to{transform:rotate(360deg)}}
 .temas{flex:1 1 260px;min-width:0;text-align:left}
 .tema-label{font-size:12.5px;font-weight:900;letter-spacing:.30em;color:#bffcff;margin-bottom:2px}
@@ -113,9 +109,9 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,7,15,.88);backdrop-fil
 .tema-artista{font-family:'Dancing Script',cursive;font-size:30px;font-weight:700;color:#ffe3f6;
   text-shadow:0 0 12px #ff2ea6;line-height:1.15}
 .eq{display:flex;gap:4px;align-items:flex-end;height:24px;margin:5px 0 3px}
-.eq span{width:6px;border-radius:5px;background:linear-gradient(#00e5ff,#ff2ea6);height:6px}
-.player.sonando .eq span{animation:eqBarra .7s ease-in-out infinite alternate}
-@keyframes eqBarra{from{height:6px}to{height:23px}}
+.eq span{width:6px;border-radius:5px;background:linear-gradient(#00e5ff,#ff2ea6);height:23px;transform:scaleY(.26);transform-origin:bottom}
+.player.sonando .eq span{animation:eqBarra .7s ease-in-out infinite alternate;will-change:transform}
+@keyframes eqBarra{from{transform:scaleY(.26)}to{transform:scaleY(1)}}
 .tema-ant{font-size:14px;font-weight:700;color:#e9dcff;margin-top:7px;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
 .tema-ant b{color:#00e5ff;letter-spacing:.14em;font-size:12px}
 .tema-ant .ant-tema{display:block;white-space:normal}
@@ -1877,7 +1873,7 @@ function vc(v){document.getElementById("visitCount").textContent=Number(v).toLoc
 sb.channel("visits-live").on("postgres_changes",{event:"UPDATE",schema:"public",table:"visits"},p=>{if(p.new&&p.new.count!=null)vc(p.new.count)}).subscribe();
 setInterval(async()=>{try{const{data}=await sb.from("visits").select("count").eq("id",1).single();if(data&&data.count!=null)vc(data.count)}catch(e){}},30000);
 </script>
-<script defer src="bots-ar.js?v=240"></script>
+<script defer src="bots-ar.js?v=241"></script>
 <script defer src="shorts.js?v=9"></script>
 <script>
 /* App instalable Radio Intensa: boton flotante, no toca nada mas */
