@@ -1457,14 +1457,27 @@ try{
   var di=document.getElementById('discoImg'), lh=document.getElementById('logoH');
   if(di&&lh&&lh.src&&!di.src) di.src=lh.src;
  }catch(e){}
- /* disco gira solo cuando suena */
- var girandoAhora=null;
+ /* disco gira solo cuando suena (1/1/2027, arreglo «no me gira»):
+    el giro se deriva SIEMPRE del estado real del audio, sin guarda
+    de estado que pueda desincronizarse, y un vigia liviano de 1 s
+    autocorrige clases y pausa-por-fuera-de-pantalla. Asi, si el
+    audio esta sonando y la barra se ve, el disco gira si o si. */
  function girar(on){
   on=!!on;
-  if(on===girandoAhora) return;
-  girandoAhora=on;
   if(disco) disco.classList.toggle('girando',on);
   if(player) player.classList.toggle('sonando',on);
+ }
+ function sincronizarGiro(){
+  try{
+   if(typeof audio!=='undefined'&&audio) girar(!audio.paused&&!audio.ended);
+  }catch(e){}
+  try{
+   if(player&&player.getBoundingClientRect){
+    var r=player.getBoundingClientRect();
+    var visible=r.bottom>0&&r.top<(window.innerHeight||0);
+    player.classList.toggle('fuera',!visible);
+   }
+  }catch(e){}
  }
  /* anti-tilde (1/1/2027): si la barra no se ve, pausar disco y
     ecualizador para no gastar GPU/CPU del celular en vano */
@@ -1477,12 +1490,27 @@ try{
  }catch(e){}
  try{
   if(typeof audio!=='undefined'&&audio&&audio.addEventListener){
-   audio.addEventListener('play',function(){girar(true)});
-   audio.addEventListener('playing',function(){girar(true)});
-   audio.addEventListener('pause',function(){girar(false)});
-   audio.addEventListener('ended',function(){girar(false)});
-   girar(!audio.paused);
+   audio.addEventListener('play',sincronizarGiro);
+   audio.addEventListener('playing',sincronizarGiro);
+   audio.addEventListener('pause',sincronizarGiro);
+   audio.addEventListener('ended',sincronizarGiro);
   }
+  /* al tocar Escuchar/Pausar, sincronizar tambien a mano por si el
+     evento del audio tarda o no llega */
+  ['playBtn','bigPlay'].forEach(function(id){
+   var b=document.getElementById(id);
+   if(b&&b.addEventListener) b.addEventListener('click',function(){
+    setTimeout(sincronizarGiro,350);
+    setTimeout(sincronizarGiro,1200);
+   });
+  });
+  document.addEventListener('visibilitychange',function(){
+   if(!document.hidden) sincronizarGiro();
+  });
+  /* vigia de 1 s: barato (solo alterna clases) y garantiza que el
+     disco nunca quede quieto sonando ni girando en pausa */
+  setInterval(function(){ if(!document.hidden) sincronizarGiro(); },1000);
+  sincronizarGiro();
  }catch(e){}
  /* texto que se desplaza si no entra */
  function poner(el,texto){

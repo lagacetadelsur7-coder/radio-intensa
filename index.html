@@ -24,7 +24,7 @@
 <link rel="preload" as="script" href="img-fix.js?v=6">
 <link rel="preload" as="script" href="bots-extra.js?v=12">
 <link rel="preload" as="script" href="bots-extra2.js?v=1">
-<link rel="preload" as="script" href="bots-ar.js?v=241">
+<link rel="preload" as="script" href="bots-ar.js?v=242">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600;700&family=Dancing+Script:wght@700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><noscript><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600;700&family=Dancing+Script:wght@700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet"></noscript></noscript>
 <script>try{var _t=localStorage.getItem('ri-theme');if(_t==='day')document.documentElement.setAttribute('data-theme','day');}catch(e){}</script>
@@ -92,13 +92,13 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,7,15,.88);backdrop-fil
     radial-gradient(circle at 50% 115%,rgba(0,229,255,.33),transparent 52%),
     linear-gradient(160deg,#12072e,#2b0a4a 55%,#160a2e);
   box-shadow:0 0 34px rgba(255,46,166,.4),0 0 80px rgba(123,46,255,.27)}
-.disco{width:136px;height:136px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;will-change:transform;transform:translateZ(0);backface-visibility:hidden;
+.disco{width:136px;height:136px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;will-change:transform;backface-visibility:hidden;
   border:3px solid #00e5ff;box-shadow:0 0 28px rgba(0,229,255,.53),0 0 50px rgba(255,46,166,.33);
   background:repeating-radial-gradient(circle,#160a2e 0 5px,#24104d 5px 10px)}
 .disco img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #ff2ea6;background:#160a2e}
-.disco.girando{animation:discoGira 5s linear infinite}
+.disco.girando{animation:discoGira 5s linear infinite;animation-play-state:running}
 .player.fuera .disco.girando,.player.fuera .eq span{animation-play-state:paused}
-@keyframes discoGira{to{transform:rotate(360deg)}}
+@keyframes discoGira{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .temas{flex:1 1 260px;min-width:0;text-align:left}
 .tema-label{font-size:12.5px;font-weight:900;letter-spacing:.30em;color:#bffcff;margin-bottom:2px}
 .tema-linea{overflow:hidden;white-space:nowrap;line-height:1.25}
@@ -1873,7 +1873,7 @@ function vc(v){document.getElementById("visitCount").textContent=Number(v).toLoc
 sb.channel("visits-live").on("postgres_changes",{event:"UPDATE",schema:"public",table:"visits"},p=>{if(p.new&&p.new.count!=null)vc(p.new.count)}).subscribe();
 setInterval(async()=>{try{const{data}=await sb.from("visits").select("count").eq("id",1).single();if(data&&data.count!=null)vc(data.count)}catch(e){}},30000);
 </script>
-<script defer src="bots-ar.js?v=241"></script>
+<script defer src="bots-ar.js?v=242"></script>
 <script defer src="shorts.js?v=9"></script>
 <script>
 /* App instalable Radio Intensa: boton flotante, no toca nada mas */
