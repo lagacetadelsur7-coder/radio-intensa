@@ -24,7 +24,7 @@
 <link rel="preload" as="script" href="img-fix.js?v=6">
 <link rel="preload" as="script" href="bots-extra.js?v=12">
 <link rel="preload" as="script" href="bots-extra2.js?v=1">
-<link rel="preload" as="script" href="bots-ar.js?v=239">
+<link rel="preload" as="script" href="bots-ar.js?v=240">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600;700&family=Dancing+Script:wght@700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><noscript><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600;700&family=Dancing+Script:wght@700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet"></noscript></noscript>
 <script>try{var _t=localStorage.getItem('ri-theme');if(_t==='day')document.documentElement.setAttribute('data-theme','day');}catch(e){}</script>
@@ -97,10 +97,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,7,15,.88);backdrop-fil
     radial-gradient(circle at 50% 115%,rgba(0,229,255,.33),transparent 52%),
     linear-gradient(160deg,#12072e,#2b0a4a 55%,#160a2e);
   box-shadow:0 0 34px rgba(255,46,166,.4),0 0 80px rgba(123,46,255,.27)}
-.disco{width:104px;height:104px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+.disco{width:136px;height:136px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
   border:3px solid #00e5ff;box-shadow:0 0 28px rgba(0,229,255,.53),0 0 50px rgba(255,46,166,.33);
   background:repeating-radial-gradient(circle,#160a2e 0 5px,#24104d 5px 10px)}
-.disco img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid #ff2ea6;background:#160a2e}
+.disco img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #ff2ea6;background:#160a2e}
 .disco.girando{animation:discoGira 5s linear infinite}
 @keyframes discoGira{to{transform:rotate(360deg)}}
 .temas{flex:1 1 260px;min-width:0;text-align:left}
@@ -116,8 +116,9 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,7,15,.88);backdrop-fil
 .eq span{width:6px;border-radius:5px;background:linear-gradient(#00e5ff,#ff2ea6);height:6px}
 .player.sonando .eq span{animation:eqBarra .7s ease-in-out infinite alternate}
 @keyframes eqBarra{from{height:6px}to{height:23px}}
-.tema-ant{font-size:14px;font-weight:700;color:#e9dcff;margin-top:3px}
-.tema-ant b{color:#00e5ff;letter-spacing:.08em}
+.tema-ant{font-size:14px;font-weight:700;color:#e9dcff;margin-top:7px;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+.tema-ant b{color:#00e5ff;letter-spacing:.14em;font-size:12px}
+.tema-ant .ant-tema{display:block;white-space:normal}
 .player-ctrl{display:flex;flex-direction:column;align-items:center;gap:12px;flex:0 0 auto}
 .player .btn-big{background:linear-gradient(90deg,#ff2ea6,#ff7ad9 35%,#7b9bff 70%,#00e5ff);
   border:3px solid rgba(255,255,255,.8);border-radius:999px;padding:15px 40px;font-size:21px;font-weight:900;
@@ -132,8 +133,9 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,7,15,.88);backdrop-fil
 @media(max-width:640px){
   .player{gap:10px;padding:14px 14px;border-radius:22px;margin-top:27px}
   #shareSlot{margin-top:16px}
-  .disco{width:76px;height:76px}
-  .disco img{width:46px;height:46px}
+  .disco{width:96px;height:96px}
+  .disco img{width:68px;height:68px}
+  .tema-ant{font-size:13px}
   .btn-play{width:56px;height:56px;font-size:1.4rem}
   .temas{flex:1 1 160px}
   .tema-actual{font-size:19px}
@@ -525,7 +527,7 @@ footer .visits{border:2px solid var(--cyan);
       <div class="tema-linea tema-actual"><span id="temaActual">Cargando tema…</span></div>
       <div class="tema-linea tema-artista"><span id="temaArtista">Radio Intensa</span></div>
       <div class="eq" id="eqTema" aria-hidden="true"></div>
-      <div class="tema-linea tema-ant"><span id="temaAnterior"></span></div>
+      <div class="tema-ant" id="temaAnterior"></div>
     </div>
     <div class="player-ctrl">
       <button class="btn-big" id="bigPlay">▶ Escuchar</button>
@@ -1875,7 +1877,7 @@ function vc(v){document.getElementById("visitCount").textContent=Number(v).toLoc
 sb.channel("visits-live").on("postgres_changes",{event:"UPDATE",schema:"public",table:"visits"},p=>{if(p.new&&p.new.count!=null)vc(p.new.count)}).subscribe();
 setInterval(async()=>{try{const{data}=await sb.from("visits").select("count").eq("id",1).single();if(data&&data.count!=null)vc(data.count)}catch(e){}},30000);
 </script>
-<script defer src="bots-ar.js?v=239"></script>
+<script defer src="bots-ar.js?v=240"></script>
 <script defer src="shorts.js?v=9"></script>
 <script>
 /* App instalable Radio Intensa: boton flotante, no toca nada mas */

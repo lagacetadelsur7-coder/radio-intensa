@@ -1493,18 +1493,67 @@ try{
   if(/^(tanda|placa|publicidad|separador|jingle|cortina|promo|aviso|id|locuci)/i.test(t)) return false;
   return true;
  }
- var actual='', anterior='';
+ var actual='', historial=[];
+ /* limpieza fuerte de titulos (correccion v6 djinn/Lali, 1/1/2027):
+    quita «(Lyric Oficial)»/«(Video Oficial)» y nombres duplicados que
+    vienen de la etiqueta de Zeno, ej. «La Conga - La Conga, Sergio
+    Dalma - Titulo» queda «La Conga, Sergio Dalma - Titulo». */
+ function limpiarTitulo(t){
+  t=String(t||'').replace(/\s+/g,' ').trim()
+     .replace(/\s*\((lyric oficial|lyrics? oficial|official (video|audio|music video|lyric video)[^)]*|video oficial[^)]*|audio oficial[^)]*|remastered[^)]*)\)/ig,'')
+     .replace(/\s+-\s*$/,'').trim();
+  var partes=t.split(' - ').map(function(x){return x.trim()}).filter(Boolean);
+  var out=[];
+  partes.forEach(function(parte){
+   var low=parte.toLowerCase(), absorbida=false;
+   for(var i=0;i<out.length;i++){
+    var o=out[i].toLowerCase();
+    if(low===o){ absorbida=true; break; }
+    /* la parte nueva es la version completa de una anterior
+       («La Conga, Sergio Dalma» sobre «La Conga»): quedarse con la completa */
+    if(low.indexOf(o+',')===0||low.indexOf(o+' &')===0||low.indexOf(o+' y ')===0){
+     out[i]=parte; absorbida=true; break;
+    }
+    /* la parte nueva ya esta contenida en una anterior: descartarla */
+    if(o.indexOf(low+',')===0||o.indexOf(low+' &')===0||o.indexOf(low+' y ')===0){
+     absorbida=true; break;
+    }
+   }
+   if(!absorbida) out.push(parte);
+  });
+  return out.join(' - ');
+ }
+ function escapar(t){
+  return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ }
+ /* «Recien sono» quieto, en lista legible sin marquesina (v6):
+    hasta 3 temas en la barra horizontal, con salto de linea normal. */
+ function mostrarHistorial(){
+  if(!historial.length){ elAnt.innerHTML=''; return; }
+  elAnt.innerHTML='<b>RECIÉN SONÓ</b>'+historial.map(function(h){
+   return '<span class="ant-tema">♪ '+escapar(h)+'</span>';
+  }).join('');
+ }
+ function agregarHistorial(t){
+  t=limpiarTitulo(t);
+  if(!t||!esTema(t)||t===actual) return;
+  historial=historial.filter(function(h){return h!==t});
+  historial.unshift(t);
+  historial=historial.slice(0,3);
+ }
  /* persistencia: el «Recien sono» sobrevive al refresco (1/1/2027).
     El endpoint solo manda el tema actual al conectar; sin guardar, el
-    anterior quedaba vacio hasta el proximo cambio con la pagina abierta. */
+    anterior quedaba vacio hasta el proximo cambio con la pagina abierta.
+    Formato nuevo {a,p,h,t}: h = historial (hasta 3), p = primero de h
+    por compatibilidad; se lee tambien el formato viejo {a,p,t}. */
  var CLAVE='ri-tema-guardado';
  function guardar(){
-  try{ localStorage.setItem(CLAVE,JSON.stringify({a:actual,p:anterior,t:Date.now()})); }catch(e){}
+  try{ localStorage.setItem(CLAVE,JSON.stringify({a:actual,p:historial[0]||'',h:historial,t:Date.now()})); }catch(e){}
  }
  function cargar(){
   try{
    var g=JSON.parse(localStorage.getItem(CLAVE)||'null');
-   if(g&&typeof g.a==='string'&&esTema(g.a)){
+   if(g&&(typeof g.a==='string'||Array.isArray(g.h)||typeof g.p==='string')){
     /* si lo guardado es muy viejo (>12 h) no sirve como «recien sono» */
     if(g.t&&Date.now()-g.t>12*3600*1000) return null;
     return g;
@@ -1513,25 +1562,25 @@ try{
   return null;
  }
  var guardado=cargar();
- /* mostrar ya el anterior guardado, sin esperar al primer mensaje */
- if(guardado&&guardado.p&&esTema(guardado.p)){
-  anterior=guardado.p;
-  poner(elAnt,'Recién sonó: ♪ '+anterior);
+ /* mostrar ya el historial guardado, sin esperar al primer mensaje */
+ if(guardado){
+  var previos=Array.isArray(guardado.h)?guardado.h.slice().reverse()
+             :(guardado.p?[guardado.p]:[]);
+  previos.forEach(function(h){ agregarHistorial(h); });
+  mostrarHistorial();
  }
  function nuevoTitulo(t){
-  t=String(t||'').trim().replace(/\s+/g,' ')
-     .replace(/\s*\((lyric oficial|official (video|audio|music video)[^)]*|video oficial[^)]*|remastered[^)]*)\)/ig,'').trim();
+  t=limpiarTitulo(t);
   if(!esTema(t)||t===actual) return;
-  if(actual) anterior=actual;
-  else if(guardado&&guardado.a&&guardado.a!==t) anterior=guardado.a;
+  if(actual) agregarHistorial(actual);
+  else if(guardado&&guardado.a&&limpiarTitulo(guardado.a)!==t) agregarHistorial(guardado.a);
   actual=t;
+  historial=historial.filter(function(h){return h!==actual});
   var p=t.split(' - '), artista='Radio Intensa', tema=t;
-  if(p.length>2&&p[0].trim().toLowerCase()===p[1].trim().toLowerCase()) p.splice(1,1);
-  if(p.length>2&&/official$/i.test(p[0].trim())) p.shift();
   if(p.length>1){ artista=p[0].trim(); tema=p.slice(1).join(' - ').trim(); }
   poner(elAct,tema);
   if(elArt) poner(elArt,artista);
-  if(anterior) poner(elAnt,'Recién sonó: ♪ '+anterior);
+  mostrarHistorial();
   guardar();
  }
  /* conexion en vivo con reconexion automatica + repregunta de respaldo
