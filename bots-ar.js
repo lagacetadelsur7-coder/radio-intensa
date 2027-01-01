@@ -1494,11 +1494,36 @@ try{
   return true;
  }
  var actual='', anterior='';
+ /* persistencia: el «Recien sono» sobrevive al refresco (1/1/2027).
+    El endpoint solo manda el tema actual al conectar; sin guardar, el
+    anterior quedaba vacio hasta el proximo cambio con la pagina abierta. */
+ var CLAVE='ri-tema-guardado';
+ function guardar(){
+  try{ localStorage.setItem(CLAVE,JSON.stringify({a:actual,p:anterior,t:Date.now()})); }catch(e){}
+ }
+ function cargar(){
+  try{
+   var g=JSON.parse(localStorage.getItem(CLAVE)||'null');
+   if(g&&typeof g.a==='string'&&esTema(g.a)){
+    /* si lo guardado es muy viejo (>12 h) no sirve como «recien sono» */
+    if(g.t&&Date.now()-g.t>12*3600*1000) return null;
+    return g;
+   }
+  }catch(e){}
+  return null;
+ }
+ var guardado=cargar();
+ /* mostrar ya el anterior guardado, sin esperar al primer mensaje */
+ if(guardado&&guardado.p&&esTema(guardado.p)){
+  anterior=guardado.p;
+  poner(elAnt,'Recién sonó: ♪ '+anterior);
+ }
  function nuevoTitulo(t){
   t=String(t||'').trim().replace(/\s+/g,' ')
      .replace(/\s*\((lyric oficial|official (video|audio|music video)[^)]*|video oficial[^)]*|remastered[^)]*)\)/ig,'').trim();
   if(!esTema(t)||t===actual) return;
   if(actual) anterior=actual;
+  else if(guardado&&guardado.a&&guardado.a!==t) anterior=guardado.a;
   actual=t;
   var p=t.split(' - '), artista='Radio Intensa', tema=t;
   if(p.length>2&&p[0].trim().toLowerCase()===p[1].trim().toLowerCase()) p.splice(1,1);
@@ -1507,6 +1532,7 @@ try{
   poner(elAct,tema);
   if(elArt) poner(elArt,artista);
   if(anterior) poner(elAnt,'Recién sonó: ♪ '+anterior);
+  guardar();
  }
  /* conexion en vivo con reconexion automatica */
  var es=null, reintento=null;
