@@ -533,9 +533,10 @@ window.AR_MSGS = {
   try{
     var P = window.EXTRA_PERSONAS||[];
     P.forEach(function(p){ personas.push(p); });
-    Object.assign(botGender, window.EXTRA_GENDERS||{});
+    window.botGender = window.botGender || {}; Object.assign(window.botGender, window.EXTRA_GENDERS||{});
+    try{ if(typeof GFEM!=="undefined") Object.keys(window.botGender).forEach(function(n){ if(window.botGender[n]==="f" && GFEM.indexOf(n)<0) GFEM.push(n); }); }catch(e){}
     P.forEach(function(p){ botNicks.add(p.nick); botNickSet.add(p.nick); });
-    Object.assign(window.NICK_PROFILES||{}, window.EXTRA_PROFILES||{});
+    window.NICK_PROFILES = window.NICK_PROFILES || {}; Object.assign(window.NICK_PROFILES, window.EXTRA_PROFILES||{});
     if(window.AR_MSGS) Object.keys(window.AR_MSGS).forEach(function(n){
       var per=null; personas.forEach(function(x){ if(x.nick===n) per=x; });
       if(per && window.AR_MSGS[n].length) per.msgs = per.msgs.concat(window.AR_MSGS[n]);

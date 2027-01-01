@@ -17,11 +17,10 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://stream.zeno.fm">
 <link rel="preconnect" href="https://static.wixstatic.com">
-<link rel="preconnect" href="https://files.catbox.moe">
 <link rel="preconnect" href="https://lhatspnvxujisxyigvbp.supabase.co">
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
 <link rel="preload" as="script" href="img-fix.js?v=7">
-<link rel="preload" as="script" href="bots-ar.js?v=243">
+<link rel="preload" as="script" href="bots-ar.js?v=244">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600;700&family=Dancing+Script:wght@700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600;700&family=Dancing+Script:wght@700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet"></noscript>
 <script>try{var _t=localStorage.getItem('ri-theme');if(_t==='day')document.documentElement.setAttribute('data-theme','day');}catch(e){}</script>
@@ -674,7 +673,7 @@ try{ myGender=localStorage.getItem("ri_gender")||""; myFace=localStorage.getItem
 if(myGender){ document.querySelectorAll(".gbtn").forEach(function(x){ if(x.getAttribute("data-g")===myGender) x.classList.add("sel"); }); }
 function faceFor(nick, g){
   if(nick==="Radio Intensa"){ try{ const li=document.getElementById("logoH"); if(li&&li.src) return '<img loading="lazy" decoding="async" src="'+li.src+'" alt="Radio Intensa">'; }catch(e){} return "📻"; }
-  if(/^lali$/i.test(nick||""))return'<img loading="lazy" decoding="async" src="https://files.catbox.moe/mdxf0e.jpg">';
+  if(/^lali$/i.test(nick||""))return'<img loading="lazy" decoding="async" src="https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/djinn/lali-avatar-liviana-2027-01-01.webp">';
   if(/^c[eé]sar$/i.test(nick||""))return'<img loading="lazy" decoding="async" src="https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/djinn/cesar-joker7-liviana-2027-01-01.webp">';
   const pool = g==="f" ? F_FACES : g==="m" ? M_FACES : N_FACES;
   const s = String(nick||"");
@@ -709,7 +708,7 @@ function giphyFull(g){ return (g.images && g.images.fixed_height && g.images.fix
 const STICKERS = {
   ":vivo:": '<span class="stk stk-vivo">🔴 EN VIVO</span>', ":intensa:": '<span class="stk stk-intensa">⚡INTENSA⚡</span>', ":temazo:": '<span class="stk stk-temazo">🎵 TEMAZO</span>', ":aguante:": '<span class="stk stk-aguante">💪 AGUANTE INTENSA</span>',
 ":bravo:": '<span class="stk stk-bravo">👏 BRAVO</span>', ":genio:": '<span class="stk stk-genio">🧠 GENIO</span>', ":fuego:": '<span class="stk stk-fuego">🔥 FUEGO</span>', ":amor:": '<span class="stk stk-amor">❤️ AMOR</span>', ":fiesta:": '<span class="stk stk-fiesta">🎉 FIESTA</span>', ":noche:": '<span class="stk stk-noche">🌙 BUENAS NOCHES</span>', ":mate:": '<span class="stk stk-mate">🧉 MATES</span>', ":musica:": '<span class="stk stk-musica">🎶 MÚSICA</span>', ":aplausos:": '<span class="stk stk-aplausos">👏 APLAUSOS</span>', ":idolo:": '<span class="stk stk-idolo">⭐ ÍDOLO</span>', ":gracias:": '<span class="stk stk-gracias">🙏 GRACIAS</span>', ":saludos:": '<span class="stk stk-saludos">👋 SALUDOS</span>', ":bienvenido:": '<span class="stk stk-bienvenido">🎊 BIENVENIDO</span>', ":feliz:": '<span class="stk stk-feliz">😄 FELIZ</span>', ":fuerza:": '<span class="stk stk-fuerza">💪 FUERZA</span>', ":exito:": '<span class="stk stk-exito">🚀 ÉXITO</span>', ":risa:": '<span class="stk stk-risa">😂 JAJA</span>', ":corazon:": '<span class="stk stk-corazon">💖 CORAZÓN</span>', ":triste:": '<span class="stk stk-triste">😢 TRISTE</span>', ":dale:": '<span class="stk stk-dale">🙌 DALE</span>',
-":lali:": '<span class="stk stk-lali"><img loading="lazy" decoding="async" src="https://files.catbox.moe/mdxf0e.jpg" alt="Lali">LALI</span>'
+":lali:": '<span class="stk stk-lali"><img loading="lazy" decoding="async" src="https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/djinn/lali-avatar-liviana-2027-01-01.webp" alt="Lali">LALI</span>'
 };
 function ytId(h){
   let m=h.match(/[?&]v=([A-Za-z0-9_-]{11})/);
@@ -1377,6 +1376,7 @@ function buildBotText(m, per, pool){
   }catch(e){ return ""; }
 }
 window.maybeAutoReply = function(m){
+  return; /* RETIRADO 1/1/2027: los bots automaticos no responden solos; solo escena dirigida (poster externo) */
   try{
     if(!botsOn || !amLeader()) return;
     if(!m || m.nick==='__borrado__' || m.nick==='__conectados__' || m.nick==='__app_instalada__' || botNickSet.has(m.nick)) return;
@@ -1549,7 +1549,7 @@ window.maybeAutoReply = function(m){
     if(q.has("bots")) history.replaceState(null,"",location.pathname);
   }catch(e){}
 })();
-let botsOn = localStorage.getItem("ri_bots") !== "off";
+let botsOn = false; /* RETIRO DEFINITIVO 1/1/2027 (orden de Ce): sin bots automaticos, cartelera ni horoscopo; solo escena dirigida */
 /* Elección de líder: solo una pestaña publica los bots */
 const tabId = Math.random().toString(36).slice(2);
 function amLeader(){
@@ -1564,7 +1564,7 @@ function amLeader(){
 function claimLeadership(){
   try{ localStorage.setItem("ri_bot_leader", JSON.stringify({id:tabId, ts:Date.now()})); }catch(e){}
 }
-setInterval(()=>{ if(botsOn && amLeader()) claimLeadership(); }, 5000);
+/* liderazgo de bots retirado 1/1/2027: ninguna pestana publica sola */
 function botLoop(){
   const delay = 30000 + Math.random()*45000;
   setTimeout(async ()=>{
@@ -1609,14 +1609,14 @@ function botLoop(){
     botLoop();
   }, delay);
 }
-setTimeout(botLoop, 12000);
+/* botLoop retirado 1/1/2027: no se programa */
 /* ===== CARTELERA OFICIAL: avisos de programas ===== */
 const CARTELERA = [
   {n:"Vecinos", d:5, h:22, mi:30, cond:"Silvy Sultani", lug:"R\u00edo Cuarto, C\u00f3rdoba, Argentina", img:"https://static.wixstatic.com/media/cef22d_88f299ecc7d24a989b6be416c2eaa88b~mv2.png/v1/fill/w_480,h_240,al_c,q_80/cef22d_88f299ecc7d24a989b6be416c2eaa88b~mv2.jpg", eh:23, emi:30},
   {n:"So Ham", d:1, h:14, mi:0, cond:"Helena", lug:"Espa\u00f1a", img:"https://static.wixstatic.com/media/cef22d_68b9ff1b235b413bb1c3ce063404c124~mv2.jpg/v1/fill/w_480,h_240,al_c,q_75,enc_auto/cef22d_68b9ff1b235b413bb1c3ce063404c124~mv2.jpg", eh:15, emi:0},
   {n:"Mucho por Vivir", d:3, h:17, mi:30, cond:"Benjam\u00edn", lug:"R\u00edo Cuarto, C\u00f3rdoba, Argentina", img:"https://static.wixstatic.com/media/cef22d_fc018dc70faa44829d47f2a60eb60ffa~mv2.jpg/v1/fill/w_480,h_240,al_c,q_75,enc_auto/cef22d_fc018dc70faa44829d47f2a60eb60ffa~mv2.jpg", eh:18, emi:30},
   {n:"El Div\u00e1n", d:2, h:22, mi:30, cond:"Silvy Sultani", lug:"R\u00edo Cuarto, C\u00f3rdoba, Argentina", img:"https://static.wixstatic.com/media/cef22d_931834a29e564767bcb49615745f83cf~mv2.png/v1/fill/w_480,h_240,al_c,q_80/cef22d_931834a29e564767bcb49615745f83cf~mv2.jpg", eh:23, emi:30},
-  {n:"La m\u00fasica callada", d:3, h:22, mi:0, cond:"Mar\u00eda Ester Baz\u00e1n y Alberto Testa", lug:"Villa Mercedes, San Luis, Argentina", img:(window.RI_COVER||"https://files.catbox.moe/gt19vd.jpg"), eh:23, emi:0}
+  {n:"La m\u00fasica callada", d:3, h:22, mi:0, cond:"Mar\u00eda Ester Baz\u00e1n y Alberto Testa", lug:"Villa Mercedes, San Luis, Argentina", img:(window.RI_COVER||"https://lhatspnvxujisxyigvbp.supabase.co/storage/v1/object/public/chat-imagenes/djinn/musica-callada-liviana-2027-01-01.webp"), eh:23, emi:0}
 ];
 const DIAS_N = ["domingo","lunes","martes","mi\u00e9rcoles","jueves","viernes","s\u00e1bado"];
 function fmtFalta(ms){
@@ -1680,8 +1680,7 @@ function carteleraTick(){
     if(changed){ try{ localStorage.setItem("ri_cartelera", JSON.stringify(last)); }catch(e){} }
   }catch(e){}
 }
-setInterval(carteleraTick, 60000);
-setTimeout(carteleraTick, 15000);
+/* cartelera programada SUSPENDIDA (oct/2026) y retirada 1/1/2027: no se programa */
 /* ============ HORÓSCOPO CADA 15 MIN ============ */
 const HOROSCOPO=[
 ["Aries","\u2648","Aries: arranc\u00e1 el d\u00eda con todo. Tu energ\u00eda abre caminos, pero cont\u00e1 hasta tres antes de responder. \u{0001F525}"],
@@ -1724,7 +1723,7 @@ function horoscopoTick(){
     try{ localStorage.setItem("ri_horoscopo", JSON.stringify({slot:slot, idx:idx+1})); }catch(e){}
   }catch(e){}
 }
-setInterval(horoscopoTick, 60000);
+/* horoscopo programado SUSPENDIDO (oct/2026) y retirado 1/1/2027: no se programa */
 /* La música callada: misma imagen en grilla y en eventos */
 (function(){ const a=document.getElementById("imgMusicaCallada"), b=document.getElementById("evMusicaCallada"); if(a&&b&&a.src) b.src=a.src; })();
 /* ============ EMOJIS / GIFS / STICKERS ============ */
@@ -1774,7 +1773,7 @@ function togglePicker(mode){
 }
 document.getElementById("emojiBtn").onclick = function(){ togglePicker("emoji"); };
 document.getElementById("gifBtn").onclick = function(){ togglePicker("gif"); };
-document.getElementById("stkBtn").onclick = function(){ togglePicker("stk"); };
+var _stkBtn = document.getElementById("stkBtn"); if(_stkBtn) _stkBtn.onclick = function(){ togglePicker("stk"); };
 /* ============ ABRIR SIEMPRE ARRIBA ============ */
 if("scrollRestoration" in history){ history.scrollRestoration = "manual"; }
 window.addEventListener("load", ()=>{ window.scrollTo(0,0); });
@@ -1789,7 +1788,7 @@ function vc(v){document.getElementById("visitCount").textContent=Number(v).toLoc
 sb.channel("visits-live").on("postgres_changes",{event:"UPDATE",schema:"public",table:"visits"},p=>{if(p.new&&p.new.count!=null)vc(p.new.count)}).subscribe();
 setInterval(async()=>{try{const{data}=await sb.from("visits").select("count").eq("id",1).single();if(data&&data.count!=null)vc(data.count)}catch(e){}},30000);
 </script>
-<script defer src="bots-ar.js?v=243"></script>
+<script defer src="bots-ar.js?v=244"></script>
 <script defer src="shorts.js?v=9"></script>
 <script>
 /* App instalable Radio Intensa: boton flotante, no toca nada mas */
